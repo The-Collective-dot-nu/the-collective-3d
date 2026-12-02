@@ -13,7 +13,7 @@ key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=d64(f["salt"]), iter
 open_box = lambda box: json.loads(AESGCM(key).decrypt(d64(box["iv"]), d64(box["data"]), None))
 try: open_box(f["check"])
 except Exception: sys.exit("wrong password")
-TEASER_WORDS = 40   # keep equal to encrypt.py
+TEASER_WORDS = 60   # keep equal to encrypt.py
 def teaser(v): words = " ".join(v.get("paras", [])).split(); return " ".join(words[:TEASER_WORDS]) + (" …" if len(words) > TEASER_WORDS else "")
 for k, box in f["items"].items(): box["teaser"] = teaser(open_box(box))
 json.dump(f, open(OUT, "w")); print("site/backstage.json:", len(f["items"]), "previews added")

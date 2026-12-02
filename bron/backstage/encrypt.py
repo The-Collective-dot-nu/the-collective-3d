@@ -18,7 +18,7 @@ b64 = lambda b: base64.b64encode(b).decode()
 out = {"salt": b64(salt), "iter": ITER, "check": None, "items": {}}
 def seal(obj): iv = secrets.token_bytes(12); return {"iv": b64(iv), "data": b64(AESGCM(key).encrypt(iv, json.dumps(obj).encode(), None))}
 out["check"] = seal("ok")   # lets the page tell a wrong password from a missing text
-TEASER_WORDS = 40   # the start of each text stays readable, as a faded preview on the Backstage page (Maarten, 2 Dec 2026); the rest only opens with the password
+TEASER_WORDS = 60   # the start of each text stays readable, as a faded preview on the Backstage page (Maarten, 2 Dec 2026); the rest only opens with the password
 def teaser(v): words = " ".join(v.get("paras", [])).split(); return " ".join(words[:TEASER_WORDS]) + (" …" if len(words) > TEASER_WORDS else "")
 for k, v in items.items(): out["items"][k] = dict(seal(v), teaser=teaser(v))
 json.dump(out, open(os.path.join(REPO, "site", "backstage.json"), "w")); print("site/backstage.json:", len(items), "texts from", os.path.basename(src))

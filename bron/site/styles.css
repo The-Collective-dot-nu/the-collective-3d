@@ -458,11 +458,11 @@ p, ul, h1, h2 { margin: 0; }
 .door__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
 .door__barin { position: relative; max-width: 72rem; margin: 0 auto; padding: var(--nav-top) var(--gutter) 0; min-height: var(--door-bar); box-sizing: border-box; display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
 .door__brand { margin: 0; font: 500 .6875rem/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--color-text); white-space: nowrap; }
-.door__tabs { position: relative; display: flex; gap: clamp(12px, 2vw, 26px); align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+.door__tabs { position: relative; display: flex; gap: clamp(12px, 2vw, 26px); overflow-x: auto; scrollbar-width: none; }
 .door__tabs::-webkit-scrollbar { display: none; }
-.door__tab { all: unset; cursor: pointer; position: relative; display: flex; align-items: center; gap: 6px; font: 400 .85rem/1 var(--font-sans); color: var(--color-text-muted); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+.door__tab { all: unset; cursor: pointer; position: relative; display: flex; align-items: center; gap: 6px; font: 400 .85rem/1 var(--font-sans); color: var(--color-text-muted); white-space: nowrap; padding: .55rem 0 .6rem; transition: color var(--dur-fast) var(--ease-out); }   /* the line sits just under the word */
 .door__tab:hover, .door__tab[aria-selected="true"] { color: var(--color-text); }
-.door__ink { position: absolute; left: 0; bottom: 0; width: 0; height: 2px; border-radius: 2px; background: var(--color-highlight); pointer-events: none; transition: transform .5s var(--ease-out), width .5s var(--ease-out); }   /* one line, slides to the chosen tab */
+.door__ink { position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; border-radius: 2px; background: var(--color-highlight); pointer-events: none; transition: transform .5s var(--ease-out), width .5s var(--ease-out); }   /* one line, slides to the chosen tab */
 .door__ink.is-still { transition: none; }
 .door__tab:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .door__tab.is-lens::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--color-highlight); }   /* a part that solves the lens problem */
@@ -506,9 +506,11 @@ p, ul, h1, h2 { margin: 0; }
 .door__side { position: sticky; top: var(--space-l); display: grid; gap: var(--space-l); padding-top: .4rem; }
 .door .inst__detail { margin-top: 0; }
 .door .inst__name { font-size: 1.5rem; margin-bottom: var(--space-2xs); }
-.door__what { margin: 0; font: italic 400 1.05rem/1.35 var(--font-serif); color: var(--color-text); }
-.door__teaser { position: relative; margin-top: var(--space-m); max-height: 6.4em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 15%, transparent 95%); mask-image: linear-gradient(#000 15%, transparent 95%); user-select: none; }   /* the start of the pass text, fading out */
-.door__teaser .drawer__text { color: var(--color-text); }
+.door__teaser { position: relative; margin-top: var(--space-xs); max-height: calc(var(--leading-body) * 1em * 7); overflow: hidden; }   /* one paragraph: what the method is, running on into the pass text */
+.door__teaser:has(.door__peek) { -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }   /* fading out once it runs into the pass text */
+.door__teaser.is-open { max-height: none; -webkit-mask-image: none; mask-image: none; }
+.door__teaser .drawer__text, .door__about { color: var(--color-text); }
+.door__peek { color: var(--color-body); user-select: none; }
 .door__teaser + .lockline { margin-top: var(--space-2xs); }
 .lockline { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .55em; margin-top: var(--space-m); font: 400 var(--text-ui)/1.3 var(--font-sans); color: var(--color-text-muted); }
 .lockline span { text-decoration: underline; text-decoration-color: var(--color-line-soft); text-underline-offset: 4px; }
@@ -557,7 +559,7 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) {
   .door { --door-bar: calc(var(--nav-top) + 92px); }
   .door__barin { flex-wrap: wrap; row-gap: 0; padding-top: calc(var(--nav-top) + 4px); }
-  .door__brand { order: 1; } .door__end { order: 2; } .door__tabs { order: 3; flex: 0 0 100%; height: 44px; margin: 6px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .door__brand { order: 1; } .door__end { order: 2; } .door__tabs { order: 3; flex: 0 0 100%; margin: 2px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .door__pass { padding: .5rem .8rem; }
   .door__grid, .door__lower { grid-template-columns: minmax(0, 1fr); }
   .door__groups--cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }   /* phones: Plan's columns become rows like the other parts */
