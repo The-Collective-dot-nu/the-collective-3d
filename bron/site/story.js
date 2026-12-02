@@ -73,37 +73,38 @@
   const CAM2 = NARROW ? frame(orchBox, V(0, 0.62, 1), 40, 0.84) : K([0, 3.2, 25], [0, 2.4, -4], 38);   // the closer view of frame 2, reused by Blueprint, Means and the dimensions; phones look down a little more, so the orchestra fills the width instead of a thin strip
   const oneByOne = (t, s, t0 = 0.6, step = 0.8) => { const i = Math.floor((s - t0) / step); return t.env || t.conductor || i < 0 || i > 3 || t.section === SECT[i] || (i === 0 && (t.section === "Harp" || t.section === "Piano")); };   // the whole orchestra first, then section by section (harp and piano with the strings), then all again: never the conductor alone
   const condStandBox = box(lessen.getObjectByName("Dirigent (partituur)"));
-  const FW_STEP = 2;   // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
+  const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
+    // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
   const LINE_HOLD = 2.4, TW_DUR = 0.3;   // "It isn't": one line per step and one thing happening with it, each held LINE_HOLD seconds (Kai: calmer, one thing per sentence)
   const SECTION_STEP = 0.8;   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
-    { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: LINE_HOLD, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
-    { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
-    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
-    { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
-    { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
-    { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
+    { id: "t1", panel: "twist", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
+    { id: "t2", panel: "twist", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
+    { id: "t3", panel: "twist", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
+    { id: "t4", panel: "twist", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
+    { id: "t6", panel: "twist", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
+    { id: "t5", panel: "twist", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
     { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
     { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
     { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
     { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
-    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
+    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 3.4, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
     { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
     { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
     // Frame 4: Plan
     { id: "plan", name: "Plan", ch: 2, cam: NARROW ? abovePanel(frame(boardBox, V(0.62, 0.2, 1), 40, 1.25, 0.2), 155, 0.6) : frame(boardBox, V(0.62, 0.2, 1), 40, 1.9, 0.2), panel: "plan" },   // phones: close on the board, above the panel
     // Frame 5: Blueprint
-    { id: "b1", more: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
-    { id: "b2", more: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
-    { id: "b3", more: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: frame(orchBox, V(0, 0.75, 1), 42, 0.74), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
-    { id: "b4", more: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
+    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
+    { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
+    { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: frame(orchBox, V(0, 0.75, 1), 42, 0.74), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
+    { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
     // Frame 6: Means
-    { id: "m1", more: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
-    { id: "m2", more: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2, panel: "means", glow: 1, caption: "Their instruments" },
-    { id: "m3", more: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), panel: "means", booth: 1, caption: "And the budget that keeps them playing" },
+    { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
+    { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2, panel: "means", glow: 1, caption: "Their instruments" },
+    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), panel: "means", booth: 1, caption: "And the budget that keeps them playing" },
     // Frame 7: Orchestration
     { id: "orch", name: "Orchestration", ch: 5, cam: frame(condBox, V(0.1, 0.22, 1), 34, 1.7, 0.1), panel: "orchestration", focus: t => t.env || t.conductor || (t.stand && t.condStand) },
     // Frame 8: the two dimensions
@@ -170,12 +171,12 @@
   const beats = {}; document.querySelectorAll("[data-beat]").forEach(el => (beats[el.dataset.beat] = el));
   const panels = {}; document.querySelectorAll("[data-panel]").forEach(el => (panels[el.dataset.panel] = el));
   const caption = $("#caption"), capText = $("#captionText");
-  const shade = $("#shade"), fore = $("#fore"), problems = $("#problems");
+  const shade = $("#shade"), fore = $("#fore"), veil = $("#veil"), problems = $("#problems"); let backstageTo = null, hinted = false;
   let scrollRest = 0; const setProblemsScroll = () => { document.documentElement.style.setProperty("--problems-scroll", problems.scrollTop + "px");   // phones: the framework above the list scrolls along
     fwEl.classList.add("is-scrolling"); clearTimeout(scrollRest); scrollRest = setTimeout(() => fwEl.classList.remove("is-scrolling"), 150); };
   problems.addEventListener("scroll", setProblemsScroll, { passive: true });
   const tlNav = $("[data-timeline]"), tlBar = $("[data-timeline-bar]"), tlLabel = $("[data-timeline-label]"), tlSkip = $("[data-timeline-skip]"), tlPrev = $("[data-timeline-prev]"), tlPlay = $("[data-timeline-play]");
-  const collEl = $("#coll"), meetBtn = $("#meet");
+  const collEl = $("#coll"), meetBtn = $("#meet"), fwBtn = $("#toFw");
   const fwGlass = $("[data-fw-glass]");
   // "It isn't": each step shows one more line (S.lines), and one thing happens with it (t1-t6)
   const showLines = S => { const n = S.lines ?? 4; lineEls.forEach(li => li.classList.toggle("is-shown", +li.dataset.line <= n)); };
@@ -280,13 +281,16 @@
     fwEl.classList.toggle("is-on", !!S.fw); fwEl.classList.toggle("is-side", S.fw === "side"); fwEl.classList.toggle("is-coll", S.fw === "coll");
     if (!S.coll) meetFrom = null;   // leaving the About page in any way forgets where the button was pressed
     collEl.classList.toggle("is-on", !!S.coll); collEl.classList.toggle("is-overlay", !!S.coll && meetFrom !== null);   // opened with the button: a page over the story, with a cross
-    meetBtn.classList.toggle("is-hidden", !!S.coll);
+    meetBtn.classList.toggle("is-hidden", !!S.coll); fwBtn.classList.toggle("is-hidden", !!S.problems); fwBtn.classList.toggle("is-alone", !!S.coll);   // The Framework hides where it leads
     const fresh = S.fw === "big" && !reduceMQ.matches ? [...(S.show || "")].filter(k => !fwShown.has(k)) : [];
     flyClear(); fwShown = new Set(S.fw ? S.show || "" : "");
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);
       if (on && fresh.length === 1 && fresh[0] === k) { g.style.opacity = 0; if (k === "o") drawArc(false); flyIn(g, () => { g.style.opacity = 1; if (k === "o") drawArc(true, true); }); return; }   // one new part: its name first, big
       g.style.opacity = on ? 1 : 0; if (k === "o") drawArc(!!S.fw && on, S.fw === "big"); });
-    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore);
+    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel && S.panel !== "twist");   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
+    if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openProblem >= 0 || openPart) return; const c = cards[0], g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one card, then one part, light up briefly
+      c.classList.add("is-hint"); setTimeout(() => g.classList.add("is-hint"), 900); setTimeout(() => { c.classList.remove("is-hint"); g.classList.remove("is-hint"); }, 3400); }, reduceMQ.matches ? 0 : 2200); }
+    if (S.problems && backstageTo) { const k = backstageTo; backstageTo = null; setTimeout(() => { if (STOPS[at].problems) openPartFn(k); }, reduceMQ.matches ? 0 : 1400); }   // Backstage on a story card: the part opens once the problems are there
     const n = segOf(at), lastSeg = n === SEGS.length - 1;
     segBtns.forEach((b, k) => { b.setAttribute("aria-current", k === n ? "step" : "false"); b.tabIndex = k === n ? 0 : -1; segFills[k].style.transform = `scaleX(${k < n ? 1 : 0})`; });
     if (tlBar.contains(document.activeElement) && document.activeElement !== segBtns[n]) segBtns[n].focus({ preventScroll: true });   // focus follows only if it is already in the bar
@@ -305,15 +309,18 @@
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
       c.innerHTML = `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`;
       c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", "k " + (pos === here ? "is-now" : pos < here ? "is-seen" : "is-later")); });
-      panel.prepend(c); }); }
+      const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
     const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";
-    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); }
+    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
   let stepFills = [];
   function panelSteps(S) {
     const q = S.seq && S.panel && SEQS[S.seq]; if (!S.panel) return;
     const P = panels[S.panel], more = P.querySelector("[data-panel-more]"), steps = P.querySelector("[data-panel-steps]");
+    const b = q ? S.bar : 99;   // the card builds up with the steps (Kai): header and compass, then the title, then the text
+    P.querySelectorAll("[data-build]").forEach(el => { const later = +el.dataset.build > b, was = el.classList.contains("is-later");
+      el.classList.toggle("is-later", later); if (was && !later && P.classList.contains("is-on")) { el.classList.remove("step-in"); void el.offsetWidth; el.classList.add("step-in"); } });
     if (!q) { more.innerHTML = steps.innerHTML = ""; steps.dataset.seq = ""; stepFills = []; return; }
     if (steps.dataset.seq !== S.seq) { steps.dataset.seq = S.seq; more.innerHTML = "";
       steps.innerHTML = q.bars.map((_, b) => `<button class="panel__step" type="button" data-step="${b}" aria-label="Step ${b + 1}"><span><i></i></span></button>`).join("");
@@ -416,7 +423,7 @@
         case "open": shape({ lp: 300, out: 0.8 }, 0.05); later(1500, {}, 1.0); break;   // from far away, then the orchestra opens up
         case "t2": shape({}); break;   // Different roles: the sound follows the section that lights up (tick, on the same clock as the light)
         case "t3": shape({ sg: 10, pf: 300, pg: 5 }, 0.4); break;   // Different capabilities: warmer and brighter, like the glow
-        case "t4": shape({ sg: 6, pf: 300, pg: 3, dl: 0.03, dr: 0.004, wob: 0.009 }, 0.4); break;   // Different perspectives: each ear hears it differently
+        case "t4": shape({ sg: 6, pf: 300, pg: 3, l: 1, r: 0.55 }, 0.4); later(1200, { sg: 6, pf: 300, pg: 3, l: 0.55, r: 1 }, 0.6); break;   // Different perspectives: the sound leans to one side, then the other. No delay or wobble here: moving a delay bends the pitch, which sounded as sour as the off stop (Kai)
         case "t6": shape({ out: 1.45 }, 0.2); later(1000, {}, 1.0); break;   // One performance: everything back in place, with a swell
         case "b3": shape({ r: 0.08, pf: 1500, pg: 5 }, 0.4); break;   // one melody line: left
         case "b4": shape({ l: 0.08, pf: 1500, pg: 5 }, 0.4); later(2200, { pf: 1500, pg: 3 }, 0.8); break;   // the second line right, then both
@@ -704,6 +711,11 @@
     if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
+  document.querySelectorAll(".pref").forEach(w => { const on = v => { const c = w.closest(".panel").querySelector(".compass"); if (!c) return;   // a part named in a card lights up in its compass (Kai)
+    c.querySelectorAll(".k").forEach(g => g.classList.toggle("is-ref", v && (g.dataset.k === w.dataset.ref || (w.dataset.ref === "r" || w.dataset.ref === "c") && g.dataset.k === "rc"))); };
+    w.addEventListener("pointerenter", () => on(true)); w.addEventListener("pointerleave", () => on(false)); });
+  document.querySelectorAll("[data-backstage]").forEach(b => b.addEventListener("click", () => { backstageTo = b.dataset.backstage; meetFrom = null; goTo(idx("problems")); }));   // Backstage (Kai): to the problems and the framework, with this part open
+  fwBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; meetFrom = null; goTo(idx("problems")); });   // The Framework (Kai): straight to the problems and the framework
   meetBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; if (!STOPS[at].coll) meetFrom = at; goTo(idx("c0")); });
   const leaveColl = () => { const back = meetFrom; meetFrom = null; if (back !== null) goTo(back); else step(-1); };
   document.addEventListener("click", e => {

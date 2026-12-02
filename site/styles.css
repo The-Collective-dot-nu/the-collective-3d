@@ -15,7 +15,7 @@
   --font-serif: "EB Garamond", Garamond, Georgia, serif; --font-sans: "Restart Soft", "Figtree", ui-sans-serif, system-ui, sans-serif;
   --text-ui: .75rem; --text-body: var(--text-ui); --leading-body: 1.6; --text-lede: clamp(1.05rem, 1.45vw, 1.4rem); --text-beat: clamp(1.5rem, 2.3vw, 2.25rem); --text-h3: 1.45rem; --text-h3-sm: 1.25rem;
   --space-3xs: .25rem; --space-2xs: .4rem; --space-xs: .6rem; --space-s: .85rem; --space-m: 1.25rem; --space-l: 1.75rem;
-  --gutter: clamp(20px, 7vw, 120px); --nav-top: calc(20px + env(safe-area-inset-top, 0px)); --brand-nudge: 9.5px; --beat-width: 46rem; --panel-width: 25rem; --panel-offset: 72px; --timeline-offset: 30px; --space-segment: 4px; --problems-top: max(84px, calc((100vh - 2.3rem - var(--problems-fw-size) * .875) / 2)); --problems-fw-size: min(52vh, 36vw);
+  --gutter: clamp(20px, 7vw, 120px); --nav-top: calc(20px + env(safe-area-inset-top, 0px)); --brand-nudge: 9.5px; --beat-width: 46rem; --panel-width: 25rem; --panel-offset: 72px; --timeline-offset: 30px; --space-segment: 4px; --problems-hint: 1.6rem; --problems-top: max(84px, calc((100vh - 2.3rem - var(--problems-hint) - var(--problems-fw-size) * .875) / 2)); --problems-fw-size: min(52vh, 36vw);
   --radius-glass: 18px; --radius-pill: 999px; --blur-glass: blur(18px) saturate(1.15);
   --shadow-glass: 0 20px 50px -30px rgb(0 0 0 / .6); --shadow-text: 0 1px 30px rgb(var(--rgb-shadow) / .45);
   --ease-out: cubic-bezier(.16, .84, .24, 1); --ease-in-out: cubic-bezier(.4, 0, .6, 1);
@@ -32,6 +32,9 @@ p, ul, h1, h2 { margin: 0; }
 .floor { position: absolute; inset: auto 0 0 0; height: 22vh; pointer-events: none; background: linear-gradient(to top, rgb(var(--rgb-shadow) / .55), rgb(var(--rgb-shadow) / 0)); }
 .shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-slow) ease; background: rgb(var(--rgb-shadow) / .55); }
 .shade.is-on { opacity: 1; }
+.veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; background: linear-gradient(to right, rgb(var(--rgb-shadow) / .5), rgb(var(--rgb-shadow) / .18) 38%, transparent 62%); }   /* the card's side of the scene dims a little as the card comes in */
+.veil.is-on { opacity: 1; transition: opacity 1.1s ease .85s; }
+@media (max-width: 720px) { .veil { background: linear-gradient(to top, rgb(var(--rgb-shadow) / .55), rgb(var(--rgb-shadow) / .15) 45%, transparent 65%); } }
 .fore { position: absolute; inset: auto 0 0 0; height: 55vh; pointer-events: none; opacity: 0; transition: opacity var(--dur-slow) ease;   /* a dark foreground: the audience recedes */
   background: linear-gradient(to top, var(--color-ground-deep), rgb(16 10 7 / .78) 45%, rgb(16 10 7 / 0));   /* as dark as the deepest shadow on the red bowl, not blurred */
   -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); }
@@ -80,7 +83,7 @@ p, ul, h1, h2 { margin: 0; }
   padding: var(--space-m); opacity: 0; visibility: hidden; transform: translate3d(0, 18px, 0) scale(.98);
   transition: opacity .45s ease, transform .55s var(--ease-in-out), visibility 0s linear .55s;
 }
-.panel.is-on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .7s ease .45s, transform var(--dur-slow) var(--ease-out) .45s, visibility 0s; }   /* the camera and the caption first, the panel just after */
+.panel.is-on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .7s ease .95s, transform var(--dur-slow) var(--ease-out) .95s, visibility 0s; }   /* the camera and the caption first, a short rest, then the panel (Kai: eyes to the card) */
 .panel > * { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }
 .panel.is-on > * { opacity: 1; transform: none; transition: opacity var(--dur-base) ease, transform .7s var(--ease-out); }
 .panel.is-on > :nth-child(1) { transition-delay: calc(var(--stagger) * 2); }
@@ -207,7 +210,7 @@ p, ul, h1, h2 { margin: 0; }
   left: 50%; top: 56%; width: min(64vh, 82vw); height: auto; transform: translate(-50%, -50%);
   transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s linear .7s; }
 .fw.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s; }
-.fw.is-side { left: 72%; top: calc(var(--problems-top) + 2.3rem + var(--problems-fw-size) * .4375); width: var(--problems-fw-size); }   /* top level with the first problem */
+.fw.is-side { left: 72%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .4375); width: var(--problems-fw-size); }   /* top level with the first problem */
 .fw-glass { position: absolute; z-index: 3; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 0;   /* the diagram's circle as glass, like the panels; story.js keeps it on the circle */
   background: var(--color-glass); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); }
 .fw > circle { fill: none; }   /* the glass behind it is the fill */
@@ -266,7 +269,7 @@ p, ul, h1, h2 { margin: 0; }
   .fw.is-side.is-scrolling { transition: opacity .7s ease, visibility 0s; }   /* follows the finger directly while scrolling */
   .problems__head { font-size: var(--text-h3-sm); }
   .problems__head--fw { left: 50%; transform: translate(-50%, calc(-1 * var(--problems-scroll, 0px))); }
-  .problems { grid-template-columns: 1fr; padding-top: calc(var(--problems-top) + 2.3rem + var(--problems-fw-size) * .875 + 44px); }   /* below the framework */
+  .problems { grid-template-columns: 1fr; padding-top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 44px); }   /* below the framework */
   .problems { bottom: calc(var(--timeline-offset) + 52px); padding-bottom: var(--space-m);   /* the list scrolls above the timeline, not behind it */
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
   .problems__col { display: grid; }
@@ -311,6 +314,8 @@ p, ul, h1, h2 { margin: 0; }
 .coll__copy { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }   /* "Copy" on hover, "Copied" after a click */
 .coll__mail:hover .coll__copy, .coll__mail:focus-visible .coll__copy, .coll__mail.is-copied .coll__copy { opacity: 1; transform: none; }
 .meet { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); }
+.meet--fw { right: calc(var(--gutter) + 5.6rem); transition: right .5s var(--ease-out), color .3s ease, border-color .3s ease, opacity .5s ease; }
+.meet--fw.is-alone { right: var(--gutter); }   /* on the About page it takes the place of About us */   /* The Framework: straight to the problems and the framework (Kai), left of About us */
 .meet:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .meet.is-hidden { opacity: 0; pointer-events: none; }
 .is-loading .meet { opacity: 0; pointer-events: none; }
@@ -390,12 +395,9 @@ p, ul, h1, h2 { margin: 0; }
 .backstage__msg { margin-top: var(--space-2xs); font: 400 var(--text-ui)/1.4 var(--font-sans); color: var(--color-highlight); min-height: 1em; }
 
 /* ---- sound: a speaker beside About us, and once the site is ready a small question bottom right ---- */
-.sound { all: unset; box-sizing: border-box; cursor: pointer; position: fixed; z-index: 4; top: var(--nav-top); right: calc(var(--gutter) + 5.6rem); width: 2rem; height: 2rem; display: grid; place-items: center;
-  border-radius: 50%; color: var(--color-text); opacity: .82; transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease; }
-.sound:hover { opacity: 1; color: var(--color-highlight); } .sound:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-.sound svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.timeline .sound { margin-left: 4px; }   /* the speaker sits in the player bar, right of Next (Kai: all controls together) */
+.sound svg { width: 15px; height: 15px; stroke-width: 1.4; }
 .sound .sound__spk { fill: currentColor; stroke: none; } .sound .sound__on { display: none; } .sound.is-on .sound__on { display: block; } .sound.is-on .sound__off { display: none; }
-.is-loading .sound { opacity: 0; pointer-events: none; }
 .sound-ask { position: absolute; z-index: 5; right: var(--gutter); bottom: calc(var(--timeline-offset) - 10px); display: flex; align-items: center; gap: var(--space-2xs); padding: 6px 6px 6px 16px;
   border-radius: var(--radius-pill); background: rgb(var(--rgb-shadow) / .42); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); border: 1px solid var(--panel-border); box-shadow: var(--shadow-glass);
   opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .5s ease, transform .6s var(--ease-out), visibility 0s linear .6s; }
@@ -404,7 +406,7 @@ p, ul, h1, h2 { margin: 0; }
 .sound-ask button { all: unset; cursor: pointer; padding: .5rem .85rem; border-radius: var(--radius-pill); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text); border: 1px solid var(--color-line-soft); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .sound-ask button[data-sound-yes] { background: var(--color-text); color: var(--palette-shadow); border-color: var(--color-text); }
 .sound-ask button:hover { border-color: var(--color-highlight); } .sound-ask button:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-@media (max-width: 720px) { .sound { right: calc(var(--gutter) + 5.4rem); } .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: calc(var(--timeline-offset) + 52px); } .sound-ask.is-on { transform: translate(-50%, 0); } }
+@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: calc(var(--timeline-offset) + 52px); } .sound-ask.is-on { transform: translate(-50%, 0); } }
 
 /* ---- the instruments per part (Kai): in a part's panel on the problems stop; a small picture and the methods light each other; the deeper text sits behind the Backstage pass ---- */
 .inst__lead { margin: 0; font: italic 400 1rem/1.3 var(--font-serif); color: var(--color-highlight); }
@@ -481,3 +483,38 @@ p, ul, h1, h2 { margin: 0; }
 }
 .door__lock.backstage__form { display: block; margin-top: 0; } .door__row input { flex: 1 1 auto; }
 .door.glass { border-radius: 0; border: 0; }
+
+/* ---- the cards build up with their steps (Kai): header and compass, then the title, then the text; how the part relates to the rest; Backstage ---- */
+.panel [data-build].is-later { display: none; }
+.panel .step-in { animation: step-in .8s var(--ease-out) .55s backwards; }
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } }
+.panel__rel { margin-top: var(--space-s); padding-top: var(--space-s); border-top: 1px solid var(--color-line-soft); font: italic 400 1rem/1.4 var(--font-serif); color: var(--color-text); }
+.panel__back { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; margin-top: var(--space-s); padding: .45rem .75rem;
+  font: 500 .72rem/1 var(--font-sans); letter-spacing: .04em; color: var(--color-text); border: 1px solid var(--color-line); border-radius: var(--radius-pill); transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.panel__back::after { content: "\2192"; }
+.panel__back:hover { color: var(--color-highlight); border-color: var(--color-highlight); }
+.panel__back:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+.panel--steps { width: min(15rem, calc(100vw - 2 * var(--gutter))); padding: var(--space-s) var(--space-m); }   /* "It isn't": no part of the framework, only a quiet name and a bar per step */
+.panel__kicker--quiet { margin-bottom: 0; color: var(--color-text-muted); }
+@media (max-width: 720px) { .panel__rel { font-size: .86rem; margin-top: var(--space-2xs); padding-top: var(--space-2xs); } .panel__back { margin-top: var(--space-2xs); } .panel--steps { width: auto; } }
+@media (prefers-reduced-motion: reduce) { .panel .step-in { animation: none; } .veil, .veil.is-on { transition: none; } }
+.pref { font-weight: 400; font-style: normal; color: var(--palette-vermilion); cursor: default; }   /* a part of the framework named in a card; hovering it lights it in the compass */
+.compass .is-ref .part { fill: rgb(241 64 11 / .28); stroke: var(--color-highlight); stroke-width: 1.6; } .compass .is-ref .arc { stroke: var(--color-highlight); stroke-width: 2; } .compass .is-ref .tip { fill: var(--color-highlight); }
+/* the call to action on the problems stop (Kai): one quiet line under each heading; the first time, one card and one part light up briefly */
+.problems__hint { margin: calc(-1 * var(--space-xs) + 2px) 0 calc(var(--problems-hint) - 1.15rem); font: italic 400 .95rem/1.2 var(--font-serif); color: var(--color-text-muted); text-shadow: var(--shadow-text); }
+.problems__hint--fw { position: absolute; left: 72%; top: calc(var(--problems-top) + 2.3rem - var(--space-xs) + 2px); transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: opacity .8s ease .6s; }
+.problems.is-on .problems__hint--fw { opacity: 1; }
+.prob.is-hint { animation: hint-card 2.2s ease; }
+@keyframes hint-card { 30%, 60% { border-color: var(--color-highlight); background-color: var(--panel-fill); } }
+.fw .k.is-hint .part { animation: hint-part 2.2s ease; }
+@keyframes hint-part { 30%, 60% { stroke: var(--color-highlight); fill: rgb(241 64 11 / .25); } }
+@media (max-width: 720px) { .problems__hint--fw { left: 50%; transform: translate(-50%, calc(-1 * var(--problems-scroll, 0px))); } }
+@media (prefers-reduced-motion: reduce) { .prob.is-hint, .fw .k.is-hint .part { animation: none; } }
+/* About us: the two of us (Kai), small round portraits in black and white with a name and one line, as on the slide */
+.coll__team { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); padding-top: var(--space-m); margin-bottom: 24px; border-top: 1px solid var(--color-line-soft); }
+.coll__person { margin: 0; display: flex; align-items: center; gap: var(--space-s); }
+.coll__person img { flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 1px solid var(--panel-border); filter: grayscale(1) contrast(1.02); }
+.coll__person b { display: block; margin-bottom: .3rem; font: 500 .7rem/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--color-text); }
+.coll__person span { display: block; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
+@media (max-width: 720px) { .coll__team { grid-template-columns: 1fr; gap: var(--space-xs); padding-top: var(--space-s); margin-bottom: 16px; } .coll__person img { width: 48px; height: 48px; } .coll__person span { font-size: .72rem; line-height: 1.35; } }
+.pref--soft { color: inherit; font-style: inherit; text-decoration: underline dotted rgb(241 64 11 / .8); text-decoration-thickness: 1px; text-underline-offset: 3px; }   /* a part named indirectly ("design", "goals"): a dotted line, it lights the same part */

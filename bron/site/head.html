@@ -18,6 +18,7 @@
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="floor" aria-hidden="true"></div>
   <div class="shade" id="shade" aria-hidden="true"></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
   <div class="fore" id="fore" aria-hidden="true"></div>
 
   <div class="beats">
@@ -51,39 +52,54 @@
   <svg class="fw" id="fw" viewBox="0 0 640 560" role="img" aria-label="The framework: Plan, Blueprint and Means as three bands; Run and Change as two columns through them; Orchestration as a circle around everything"></svg>
 
   <div class="panels">
+    <aside class="panel panel--steps glass" data-panel="twist" aria-label="The complexity">
+      <p class="panel__kicker panel__kicker--quiet">The complexity</p>
+    </aside>
     <aside class="panel glass" data-panel="plan" aria-label="Plan">
       <p class="panel__kicker">Plan &middot; the piece</p>
       <p class="panel__title">What we choose to play and leave out.</p>
       <p class="panel__body">Your strategy, turned into this year&rsquo;s budget and a change portfolio for the years ahead.</p>
+      <p class="panel__rel">Every design choice in the <b class="pref" data-ref="b">Blueprint</b> and every hour of the <b class="pref" data-ref="m">Means</b> is weighed against the <b class="pref" data-ref="p">Plan</b>. Without it, the loudest request plays first.</p>
+      <button class="panel__back" type="button" data-backstage="p">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="blueprint" aria-label="Blueprint">
-      <p class="panel__kicker">Blueprint &middot; the score</p>
-      <p class="panel__title">Turning the piece into parts every section can play.</p>
-      <p class="panel__body">How value flows through your business, data and technology, and what it must grow into.</p>
+      <p class="panel__kicker" data-build="0">Blueprint &middot; the score</p>
+      <p class="panel__title" data-build="1">Turning the piece into parts every section can play.</p>
+      <p class="panel__body" data-build="2">How value flows through your business, data and technology, and what it must grow into.</p>
+      <p class="panel__rel" data-build="3"><b class="pref" data-ref="b">Blueprint</b> and <b class="pref" data-ref="p">Plan</b> sharpen each other: each round of <span class="pref pref--soft" data-ref="b">design</span> makes the <span class="pref pref--soft" data-ref="p">goals</span> clearer, and the <span class="pref pref--soft" data-ref="p">goals</span> decide what to <span class="pref pref--soft" data-ref="b">design</span> next.</p>
+      <button class="panel__back" type="button" data-backstage="b">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="means" aria-label="Means">
-      <p class="panel__kicker">Means &middot; the orchestra</p>
-      <p class="panel__title">The musicians, their instruments, and the budget that keeps them playing.</p>
-      <p class="panel__body">People, skills, tools and funding: who and what you have to run today and change for tomorrow.</p>
+      <p class="panel__kicker" data-build="0">Means &middot; the orchestra</p>
+      <p class="panel__title" data-build="1">The musicians, their instruments, and the budget that keeps them playing.</p>
+      <p class="panel__body" data-build="2">People, skills, tools and funding: who and what you have to run today and change for tomorrow.</p>
+      <p class="panel__rel" data-build="2"><b class="pref" data-ref="r">Run</b> and <b class="pref" data-ref="c">Change</b> play with the same <span class="pref pref--soft" data-ref="m">people</span>. Fixed <span class="pref pref--soft" data-ref="m">teams</span> per <span class="pref pref--soft" data-ref="b">value stream</span> keep what they learn; a new band for every project doesn&rsquo;t.</p>
+      <button class="panel__back" type="button" data-backstage="m">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="orchestration" aria-label="Orchestration">
       <p class="panel__kicker">Orchestration &middot; the conductor</p>
       <p class="panel__title">Keeping every part in time, and the whole in tune.</p>
       <p class="panel__body">Leadership that decides what starts, what stops, and who gets the people when run and change collide.</p>
+      <p class="panel__rel"><b class="pref" data-ref="o">Orchestration</b> keeps <b class="pref" data-ref="p">Plan</b>, <b class="pref" data-ref="b">Blueprint</b> and <b class="pref" data-ref="m">Means</b> turning as one circle, in a steady <span class="pref pref--soft" data-ref="o">rhythm</span>. Teams decide what can be undone; <span class="pref pref--soft" data-ref="o">the top decides</span> what can&rsquo;t.</p>
+      <button class="panel__back" type="button" data-backstage="o">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="dims" aria-label="Run and Change">
       <p class="panel__kicker">Run and Change &middot; tonight and next season</p>
       <p class="panel__title">Tonight’s concert has to be perfect. But if that is all we play, next season the hall stays silent.</p>
       <p class="panel__extra" id="dimsLate">So while tonight&rsquo;s concert plays, next season&rsquo;s symphony is already in rehearsal.</p>
       <p class="panel__org"><b class="org-run">Run: keep today&rsquo;s value flowing, with stable value streams steered by function.</b><b class="org-chg" id="dimsOrgC">Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end.</b></p>
+      <p class="panel__rel" data-build="1"><b class="pref" data-ref="r">Run</b> is owned by function, <b class="pref" data-ref="c">Change</b> by value stream, and both draw on the same <b class="pref" data-ref="m">Means</b>. The <b class="pref" data-ref="p">Plan</b> decides who goes first when they collide.</p>
+      <button class="panel__back" type="button" data-backstage="r">Backstage</button>
     </aside>
   </div>
 
   <div class="caption" id="caption" aria-live="polite"><span class="caption__text" id="captionText"></span></div>
   <section class="problems" id="problems" aria-label="Problems companies recognise">
     <p class="problems__head problems__head--fw">Our framework</p>
+    <p class="problems__hint problems__hint--fw">Or open a part of the framework.</p>
     <div class="problems__col" data-problems-list>
       <p class="problems__head">Problems we see</p>
+      <p class="problems__hint">Pick a problem to see where it goes wrong.</p>
     </div>
   </section>
   <!-- side panels: a problem (from the left) and a framework part (from the right); filled from content.js -->
@@ -119,6 +135,10 @@
           <p>Advice that never reaches the stage is just noise. We stay until it plays: in Run and in Change.</p>
         </div>
       </div>
+      <div class="coll__team">
+        <figure class="coll__person"><img src="__TEAM:maarten.jpg__" alt="Maarten Stienstra" width="160" height="160" loading="lazy" decoding="async"><figcaption><b>Maarten Stienstra</b><span>Shows where the plan and the daily work drift apart, for what you do today and what you want next.</span></figcaption></figure>
+        <figure class="coll__person"><img src="__TEAM:kai.jpg__" alt="Kai Jacobse" width="160" height="160" loading="lazy" decoding="async"><figcaption><b>Kai Jacobse</b><span>Works where the plan meets the people: keeping today running, while making what is next actually happen.</span></figcaption></figure>
+      </div>
       <footer class="coll__cta">
         <p class="coll__ask">Sounds familiar?</p>
         <a class="coll__btn" data-mailto href="#">Let&rsquo;s talk</a>
@@ -127,8 +147,8 @@
     </div>
   </section>
   <button class="brand" type="button" data-brand aria-label="The Collective, back to the start">The Collective</button>
+  <button class="meet meet--fw" id="toFw" type="button">The Framework</button>
   <button class="meet" id="meet" type="button">About us</button>
-  <button class="sound" type="button" data-sound aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="sound__spk" d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z"/><path class="sound__on" d="M10.5 5.6a3.4 3.4 0 0 1 0 4.8M12.3 3.8a6 6 0 0 1 0 8.4"/><path class="sound__off" d="M10.6 6l3.6 4M14.2 6l-3.6 4"/></svg></button>
   <div class="sound-ask" data-sound-ask role="dialog" aria-label="Sound"><p>Sound on?</p><button type="button" data-sound-yes>Yes</button><button type="button" data-sound-no>No</button></div>
   <nav class="timeline" data-timeline aria-label="Story">
     <span class="timeline__label" data-timeline-label>The concert</span>
@@ -136,6 +156,7 @@
     <button class="timeline__btn timeline__btn--play" type="button" data-timeline-play aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 4v8M10.5 4v8"/><path class="i-play" d="M5.5 3.8L12 8L5.5 12.2z"/></svg></button>
     <span class="timeline__bar" data-timeline-bar></span>
     <button class="timeline__btn timeline__skip" type="button" data-timeline-skip aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></button>
+    <button class="timeline__btn sound" type="button" data-sound aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="sound__spk" d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z"/><path class="sound__on" d="M10.5 5.6a3.4 3.4 0 0 1 0 4.8M12.3 3.8a6 6 0 0 1 0 8.4"/><path class="sound__off" d="M10.6 6l3.6 4M14.2 6l-3.6 4"/></svg></button>
   </nav>
   <div class="loading" id="loading" aria-hidden="true">Musicians arriving…</div>
   <div class="loader" id="loader" role="status" aria-live="polite">
