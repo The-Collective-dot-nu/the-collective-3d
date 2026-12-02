@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=32bc4cf0">
+<link rel="stylesheet" href="site/styles.css?v=d7967df6">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -1669,13 +1669,15 @@
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
-  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows across them, capabilities
-  // over them and the data that flows between them, all without names. Pressing a capability draws lines to its process, data and tech, one by one.
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
+  // spread over them and the data that flows between them. Pointing at a capability opens it: process, data and tech appear inside, one by one.
   // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard). flows: route "right-down" or "down-right".
   const BLUEPRINT_MAP = {
-    domains: "Functional domains", layers: ["Process", "Data", "Tech"],
-    hint: "Press a capability to see the process, data and tech behind it.",
-    caps: [{ id: "a", col: 0, rows: [0, 1], gold: true }, { id: "b", col: 1, rows: [1, 2] }, { id: "c", col: 2, rows: [1, 1], gold: true }, { id: "d", col: 2, rows: [2, 2] }, { id: "e", col: 3, rows: [3, 3] }],
+    domains: ["Domain 1", "Domain 2", "Domain 3", "Domain 4"], streams: [["Value", "stream 1"], ["Value", "stream 2"], ["Value", "stream 3"], ["Value", "stream 4"]],
+    layers: ["Process", "Data", "Tech"],
+    hint: "Point at a capability to see the process, data and tech inside it.",
+    caps: [{ id: "a", n: "Capability A", col: 0, rows: [0, 1], gold: true }, { id: "b", n: "Capability B", col: 1, rows: [1, 2] }, { id: "c", n: "Capability C", col: 2, rows: [1, 1], gold: true },
+      { id: "d", n: "Capability D", col: 2, rows: [2, 2] }, { id: "e", n: "Capability E", col: 3, rows: [3, 3] }],
     flows: [{ from: "a", to: "e", route: "right-down" }, { from: "b", to: "e", route: "down-right" }],
   };
 
@@ -2407,21 +2409,22 @@
       g("goals", 92, 0, 72, 236, G.map(y => nd(104, y - 12, 48, 24, "Goal")).join(""), 128, 18);
       g("initiatives", 200, 0, 64, 236, I.map(([y, gs, , r, syn]) => gs.length ? `<circle class="nd${syn ? " is-hl" : ""}" cx="232" cy="${y}" r="${r}"/>` : `<circle class="orph" cx="232" cy="${y}" r="${r}"/>`).join(""), 232, 18);
       g("choose", 302, 0, 96, 236, B.map(([y, n], i) => nd(312, y - 13, 76, 26, n, i === 3 ? "stroke:rgb(241 64 11 / .55)" : "")).join(""), 350, 18);
-    } else if (key === "b") {   // Maarten: functional domains across, value streams as arrows, capabilities over them, no names; pressing one draws lines to its process, data and tech
-      const B = BLUEPRINT_MAP, CW = 64, CG = 4, Y0 = 26, RH = 36, RG = 6, W = 4 * CW + 3 * CG, cx = i => i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2, BOT = ry(3) + RH + 4;
-      const box = c => { const x = cx(c.col) + 8, y = ry(c.rows[0]) + 7; return { x, y, w: CW - 16, h: ry(c.rows[1]) + RH - 7 - y }; }, at = id => B.caps.find(c => c.id === id);
-      out.push(`<text class="stn sm" x="${W / 2}" y="8" text-anchor="middle">${esc(B.domains.toUpperCase())}</text>` + [0, 1, 2, 3].map(i => `<rect class="dom" x="${cx(i)}" y="14" width="${CW}" height="${BOT - 14}" rx="5"/>`).join(""));   // the domains: always there
-      out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${[0, 1, 2, 3].map(j => { const y = ry(j), m = rc(j); return `<path class="vs" d="M-4 ${y}H${W - 6}L${W + 6} ${m}L${W - 6} ${y + RH}H-4L4 ${m}z"/>`; }).join("")}</g>`);   // value streams: arrows across every domain
+    } else if (key === "b") {   // Maarten: functional domains across, value streams as arrows down the side, capabilities over them; pointing at one opens it (process, data, tech)
+      const B = BLUEPRINT_MAP, X0 = 80, CW = 76, CG = 4, Y0 = 24, RH = 40, RG = 4, cx = i => X0 + i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2;
+      const box = c => { const x = cx(c.col) + 6, y = ry(c.rows[0]) + 6; return { x, y, w: CW - 12, h: ry(c.rows[1]) + RH - 6 - y }; }, at = id => B.caps.find(c => c.id === id);
+      out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
+      out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => { const y = ry(j), m = rc(j);
+        return `<rect class="vs" x="${X0}" y="${y}" width="${cx(3) + CW - X0}" height="${RH}" rx="5"/><path class="vsa" d="M0 ${y + 3}H64L74 ${m}L64 ${y + RH - 3}H0L7 ${m}z"/><text class="lbl vsl" x="12" y="${m - 2}">${esc(n[0])}</text><text class="lbl vsl" x="12" y="${m + 9}">${esc(n[1])}</text>`; }).join("")}</g>`);   // value streams: arrow-shaped boxes at the side, a band across
       let L = B.flows.map(f => { const a = box(at(f.from)), b = box(at(f.to)), c = at(f.from), t = at(f.to); let d, tip, sx, sy;
         if (f.route === "right-down") { sx = a.x + a.w; sy = rc(c.rows[0]); const tx = b.x + b.w / 2; d = `M${sx} ${sy}H${tx}V${b.y - 5}`; tip = `M${tx - 4} ${b.y - 6}L${tx} ${b.y - 1}L${tx + 4} ${b.y - 6}z`; }
         else { sx = a.x + a.w / 2; sy = a.y + a.h; const ty = rc(t.rows[0]); d = `M${sx} ${sy}V${ty}H${b.x - 5}`; tip = `M${b.x - 6} ${ty - 4}L${b.x - 1} ${ty}L${b.x - 6} ${ty + 4}z`; }
         return `<g class="flow" data-from="${f.from}" data-to="${f.to}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/><circle class="flow__port" cx="${sx}" cy="${sy}" r="3"/></g>`; }).join("");
-      const LX = W + 34, LW = 400 - LX, LH = 30, LG = 14, LY0 = (Y0 + BOT) / 2 - (3 * LH + 2 * LG) / 2;   // the three layers, right of the domains
-      L += `<g class="bplinks"></g>` + B.caps.map(c => { const r = box(c); return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="Capability"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/></g>`; }).join("");
-      L += B.layers.map((n, i) => { const y = LY0 + i * (LH + LG); return `<g class="layer" data-layer="${i}"><rect x="${LX}" y="${y}" width="${LW}" height="${LH}" rx="5"/><text class="stn sm" x="${LX + LW / 2}" y="${y + LH / 2 + 3}" text-anchor="middle">${esc(n.toUpperCase())}</text></g>`; }).join("");
+      L += B.caps.map(c => { const r = box(c);
+        return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/><text class="lbl" x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 3}" text-anchor="middle">${esc(c.n)}</text></g>`; }).join("");
       out.push(`<g class="ts" data-st="layers"><rect class="halo" rx="6"/>${L}</g>`);
-      const ly = BOT + 16;
-      out.push(`<g class="ts" data-st="choice"><rect class="halo" rx="6"/><rect class="cell is-gold" x="0" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="18" y="${ly + 7}">differentiation: build</text><rect class="cell" x="${cx(2)}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${cx(2) + 18}" y="${ly + 7}">standard: off the shelf</text></g>`);
+      const ly = ry(4) + 14;
+      out.push(`<g class="ts" data-st="choice"><rect class="halo" rx="6"/><rect class="cell is-gold" x="${X0}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${X0 + 18}" y="${ly + 7}">differentiation: build</text><rect class="cell" x="${cx(2)}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${cx(2) + 18}" y="${ly + 7}">standard: off the shelf</text></g>`);
+      out.push(`<g class="nest" data-top="0" data-bottom="${ry(4) - RG + 2}" aria-hidden="true"></g>`);   // the opened capability, drawn over everything, kept inside the domains
     } else if (key === "m") {
       let pot = `<text class="stn sm" x="300" y="22" text-anchor="middle">RUN | CHANGE</text>`; [["People", .7], ["Skills", .6], ["Tools", .75], ["Money", .8], ["Partners", .45]].forEach(([n, r], j) => { const y = 32 + j * 20; pot += `<text class="lbl" x="118" y="${y + 10}">${n}</text><rect class="pot-run" x="186" y="${y}" width="${(208 * r - 2).toFixed(0)}" height="12" rx="2"/><rect class="pot-change" x="${(186 + 208 * r).toFixed(0)}" y="${y}" width="${(208 * (1 - r)).toFixed(0)}" height="12" rx="2"/>`; });
       g("pot", 4, 4, 392, 128, pot, 12, 22, "start");
@@ -2589,20 +2592,28 @@
     const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
     if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
   door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
-  /* the Blueprint picture (Maarten): pressing a capability lights it and its flows, and draws lines to the process, data and tech blocks, one by one */
+  /* the Blueprint picture (Maarten): pointing at a capability opens it in place: a larger box with process, data and tech nested inside, appearing one by one */
   let capOn = null;
   function capShow(g) {
     if (g === capOn) return; capHide(); if (!g) return; capOn = g;
-    const svg = g.ownerSVGElement, r = g.querySelector("rect"), x = +r.getAttribute("x") + +r.getAttribute("width"), y = +r.getAttribute("y") + +r.getAttribute("height") / 2, links = svg.querySelector(".bplinks");
-    svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === g.dataset.cap || f.dataset.to === g.dataset.cap));
-    links.innerHTML = [...svg.querySelectorAll(".layer rect")].map((b, i) => { const bx = +b.getAttribute("x"), by = +b.getAttribute("y") + +b.getAttribute("height") / 2, k = Math.max(24, (bx - x) / 2);
-      return `<path class="bplink" style="--i:${i}" pathLength="1" d="M${x} ${y}C${x + k} ${y} ${bx - k} ${by} ${bx} ${by}"/>`; }).join("");
-    requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("is-linked")));   // the lines draw themselves; each block lights as its line arrives
+    const svg = g.ownerSVGElement, nest = svg.querySelector(".nest"), r = g.querySelector("rect"), C = BLUEPRINT_MAP.caps.find(c => c.id === g.dataset.cap), vb = svg.viewBox.baseVal;
+    const W = 112, RH2 = 20, GAP = 5, H = 26 + 3 * RH2 + 2 * GAP + 8, rx = +r.getAttribute("x"), ry0 = +r.getAttribute("y"), rw = +r.getAttribute("width"), rh = +r.getAttribute("height");
+    const x = Math.min(rx, vb.x + vb.width - W), y = Math.max(+nest.dataset.top, Math.min(ry0, +nest.dataset.bottom - H));
+    const from = `translate(${(rx - x).toFixed(1)}px, ${(ry0 - y).toFixed(1)}px) scale(${(rw / W).toFixed(3)}, ${(rh / H).toFixed(3)})`;   // it starts as the capability itself and grows open
+    nest.innerHTML = `<rect class="nest__box" x="${x}" y="${y}" width="${W}" height="${H}" rx="6" style="--from: ${from}"/><text class="lbl nest__name" x="${x + 9}" y="${y + 16}">${esc(C.n)}</text>`
+      + BLUEPRINT_MAP.layers.map((n, i) => { const yy = y + 26 + i * (RH2 + GAP); return `<g class="nest__row" style="--i:${i}"><rect x="${x + 8}" y="${yy}" width="${W - 16}" height="${RH2}" rx="4"/><text class="stn sm" x="${x + 16}" y="${yy + RH2 / 2 + 3}">${esc(n.toUpperCase())}</text></g>`; }).join("");
+    svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === C.id || f.dataset.to === C.id));
+    requestAnimationFrame(() => requestAnimationFrame(() => nest.classList.add("is-on")));
   }
-  function capHide() { if (!capOn) return; const svg = capOn.ownerSVGElement;
-    svg.classList.remove("has-cap", "is-linked"); capOn.classList.remove("is-on"); svg.querySelectorAll(".flow.is-on").forEach(f => f.classList.remove("is-on")); svg.querySelector(".bplinks").innerHTML = ""; capOn = null; }
-  door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { g === capOn ? capHide() : capShow(g); return; } if (capOn && !e.target.closest(".inst__score")) capHide(); });   // a press shows it, a second press or a press elsewhere hides it
-  door.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".cap"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g === capOn ? capHide() : capShow(g); } });
+  function capHide() { if (!capOn) return; const svg = capOn.ownerSVGElement, nest = svg.querySelector(".nest");
+    svg.classList.remove("has-cap"); capOn.classList.remove("is-on"); svg.querySelectorAll(".flow.is-on").forEach(f => f.classList.remove("is-on")); nest.classList.remove("is-on"); nest.innerHTML = ""; capOn = null; }
+  let lastTouch = -1e9; const byMouse = e => e.pointerType === "mouse" && performance.now() - lastTouch > 900;   // after a tap the browser sends mouse events of its own: they must not close it again
+  door.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") lastTouch = performance.now(); }, true);
+  door.addEventListener("pointerover", e => { if (byMouse(e)) capShow(e.target.closest(".cap")); });
+  door.addEventListener("pointerout", e => { if (byMouse(e) && capOn && !(e.relatedTarget && capOn.contains(e.relatedTarget))) capHide(); });
+  door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { if (g !== capOn) capShow(g); return; } if (capOn && !e.target.closest(".inst__score")) capHide(); });   // phones: a tap opens it, a tap elsewhere closes it
+  door.addEventListener("focusin", e => { const g = e.target.closest(".cap"); if (g) capShow(g); });
+  door.addEventListener("focusout", e => { if (capOn && e.target === capOn) capHide(); });
   door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
     const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");

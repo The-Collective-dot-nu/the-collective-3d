@@ -77,13 +77,15 @@
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
-  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows across them, capabilities
-  // over them and the data that flows between them, all without names. Pressing a capability draws lines to its process, data and tech, one by one.
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
+  // spread over them and the data that flows between them. Pointing at a capability opens it: process, data and tech appear inside, one by one.
   // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard). flows: route "right-down" or "down-right".
   const BLUEPRINT_MAP = {
-    domains: "Functional domains", layers: ["Process", "Data", "Tech"],
-    hint: "Press a capability to see the process, data and tech behind it.",
-    caps: [{ id: "a", col: 0, rows: [0, 1], gold: true }, { id: "b", col: 1, rows: [1, 2] }, { id: "c", col: 2, rows: [1, 1], gold: true }, { id: "d", col: 2, rows: [2, 2] }, { id: "e", col: 3, rows: [3, 3] }],
+    domains: ["Domain 1", "Domain 2", "Domain 3", "Domain 4"], streams: [["Value", "stream 1"], ["Value", "stream 2"], ["Value", "stream 3"], ["Value", "stream 4"]],
+    layers: ["Process", "Data", "Tech"],
+    hint: "Point at a capability to see the process, data and tech inside it.",
+    caps: [{ id: "a", n: "Capability A", col: 0, rows: [0, 1], gold: true }, { id: "b", n: "Capability B", col: 1, rows: [1, 2] }, { id: "c", n: "Capability C", col: 2, rows: [1, 1], gold: true },
+      { id: "d", n: "Capability D", col: 2, rows: [2, 2] }, { id: "e", n: "Capability E", col: 3, rows: [3, 3] }],
     flows: [{ from: "a", to: "e", route: "right-down" }, { from: "b", to: "e", route: "down-right" }],
   };
 

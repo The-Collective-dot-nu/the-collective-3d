@@ -448,21 +448,15 @@ p, ul, h1, h2 { margin: 0; }
 /* the Blueprint picture (Maarten): domains across, value streams down, capabilities over them; a card unfolds what a capability runs on */
 .score { position: relative; }
 .inst__score .dom { fill: rgb(var(--rgb-paper) / .035); }
-.inst__score .vs { fill: rgb(var(--rgb-paper) / .07); stroke: rgb(var(--rgb-paper) / .22); stroke-width: 1; stroke-linejoin: round; }   /* value streams: arrows across the domains */
+.inst__score .vs { fill: rgb(var(--rgb-paper) / .04); }
+.inst__score .vsa { fill: rgb(var(--rgb-paper) / .08); stroke: rgb(var(--rgb-paper) / .28); stroke-width: 1; stroke-linejoin: round; }   /* value streams: arrow-shaped boxes at the side */
+.inst__score .vsl { fill: var(--color-text-muted); }
+.inst__score .ts.is-lit .vsl { fill: var(--color-highlight); }
 .inst__score .cap { cursor: pointer; outline: none; transition: opacity var(--dur-fast) ease; }
 .inst__score .cap rect { fill: rgb(var(--rgb-paper) / .08); stroke: rgb(var(--rgb-paper) / .35); stroke-width: 1; transition: stroke var(--dur-fast) ease, fill var(--dur-fast) ease; }
 .inst__score .cap.is-gold rect { fill: rgb(252 232 216 / .2); stroke: rgb(252 232 216 / .6); }
 .inst__score .cap:hover rect, .inst__score .cap.is-on rect, .inst__score .cap:focus-visible rect { stroke: var(--color-highlight); stroke-width: 1.6; }
 .inst__score .cap.is-on rect { fill: rgb(252 232 216 / .3); }
-.inst__score .layer rect { fill: transparent; stroke: rgb(var(--rgb-paper) / .25); stroke-dasharray: 3 3; transition: fill .4s ease, stroke .4s ease; }
-.inst__score .layer text { transition: fill .4s ease; }
-.inst__score .bplink { fill: none; stroke: var(--color-highlight); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.inst__score.is-linked .bplink { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--ease-out) calc(var(--i) * .28s); }   /* process, data, tech: one line after another */
-.inst__score.is-linked .layer rect { stroke: var(--color-highlight); stroke-dasharray: none; fill: rgb(252 232 216 / .14); }
-.inst__score.is-linked .layer text { fill: var(--color-highlight); }
-.inst__score.is-linked .layer[data-layer="0"] rect, .inst__score.is-linked .layer[data-layer="0"] text { transition-delay: .4s; }
-.inst__score.is-linked .layer[data-layer="1"] rect, .inst__score.is-linked .layer[data-layer="1"] text { transition-delay: .68s; }
-.inst__score.is-linked .layer[data-layer="2"] rect, .inst__score.is-linked .layer[data-layer="2"] text { transition-delay: .96s; }
 .inst__score.has-cap .cap:not(.is-on) { opacity: .45; }
 .inst__score.has-cap .ts[data-st="layers"] { opacity: 1; }
 .inst__score.is-dim .ts[data-st="stream"]:not(.is-lit) { opacity: .55; }   /* the value stream arrows stay readable behind the capabilities */   /* the capabilities stay lit while one is pointed at */
@@ -472,7 +466,17 @@ p, ul, h1, h2 { margin: 0; }
 .inst__score .flow.is-on .flow__line { stroke: var(--color-highlight); } .inst__score .flow.is-on .flow__tip { fill: var(--color-highlight); }
 .inst__score.has-cap .flow:not(.is-on) { opacity: .35; }
 .score__hint { margin: calc(-1 * var(--s3) + var(--s1)) 0 var(--s3); font-size: .85rem; }
-@media (prefers-reduced-motion: reduce) { .inst__score.is-linked .bplink { transition: none; } }
+.inst__score .nest { pointer-events: none; }
+.inst__score .nest__box { transform: var(--from); transform-box: fill-box; transform-origin: 0 0; }
+.inst__score .nest.is-on .nest__box { transform: none; transition: transform .45s var(--ease-out); }   /* the capability grows open in place */
+.inst__score .nest__name { opacity: 0; } .inst__score .nest.is-on .nest__name { opacity: 1; transition: opacity .25s ease .2s; }
+.inst__score .nest__box { fill: rgb(28 16 12 / .96); stroke: var(--color-highlight); stroke-width: 1.4; }
+.inst__score .nest__name { fill: var(--color-text); }
+.inst__score .nest__row { opacity: 0; transform: translateY(4px); transform-box: fill-box; }
+.inst__score .nest__row rect { fill: rgb(252 232 216 / .12); stroke: rgb(252 232 216 / .55); stroke-width: 1; }
+.inst__score .nest__row text { fill: var(--color-highlight); }
+.inst__score .nest.is-on .nest__row { opacity: 1; transform: none; transition: opacity .3s ease calc(.18s + var(--i) * .16s), transform .4s var(--ease-out) calc(.18s + var(--i) * .16s); }   /* process, data, tech: one by one */
+@media (prefers-reduced-motion: reduce) { .inst__score .nest.is-on .nest__box, .inst__score .nest.is-on .nest__name, .inst__score .nest.is-on .nest__row { transition: none; } }
 
 /* ---- Backstage (Kai, option B; Maarten 2 Dec 2026): the card unfolds into a full-screen page (clip-path from the card's rectangle). A bar on top (Backstage, the part tabs,
    the Backstage pass, the cross); per tab the repertoire left and the chosen method right, below how the part plays with the others and the problems it helps solve ---- */
