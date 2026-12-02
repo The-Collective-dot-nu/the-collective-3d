@@ -538,7 +538,8 @@ p, ul, h1, h2 { margin: 0; }
 .door__main { --score-h: min(28vh, calc(100vh - 600px)); --score-w: min(100%, 40rem, calc(var(--score-h) * var(--ar, 1.7))); }   /* the picture is never taller than a share of the screen, so the bar, the picture and the methods fit on a desktop screen together; --ar comes from the picture */
 .door .inst__score { width: var(--score-w); height: auto; margin: 0 0 var(--s4); }   /* never taller than a share of the screen, so the bar, the picture and the methods fit on a desktop screen together */
 .door .inst__chip { font-size: .8rem; }
-.door__side { position: sticky; top: var(--s3); display: grid; gap: var(--s2); }
+.door__side { align-self: stretch; display: flex; flex-direction: column; gap: var(--s4); }   /* as tall as the picture and the methods: the method on top, level with the picture; how it connects and the problems at the bottom, level with the last methods (no dividers, Maarten) */
+.door__side > .door__more:first-of-type { margin-top: auto; }
 .door .inst__detail { margin-top: 0; }
 .door .inst__name { font-size: 1.5rem; line-height: 1; margin: -.08em 0 var(--s2); }   /* its letters start on the picture's top line */
 .door .inst__detail { min-height: 0; }
@@ -555,7 +556,7 @@ p, ul, h1, h2 { margin: 0; }
 .door__deep .drawer__h { margin-top: 0; } .door__deep .drawer__text + .drawer__text { margin-top: var(--space-s); }
 .door .inst__deep:not(:empty) { margin-top: var(--s3); }
 /* the right column under the pass: how the part connects, and the problems it helps solve; a hairline and an eyebrow each */
-.door__more { padding-top: var(--s2); border-top: 1px solid var(--panel-border); }
+.door__more { margin: 0; }
 .door__more .drawer__h { margin: 0 0 var(--s1); }
 .door__problist { display: grid; justify-items: start; gap: 4px; }
 .door__prob { all: unset; cursor: pointer; position: relative; padding: .1rem 0 .1rem 1.1rem; font: 400 var(--text-body)/1.45 var(--font-sans); color: var(--color-text); transition: color var(--dur-fast) ease; }   /* a quiet list: one line each */
@@ -564,7 +565,7 @@ p, ul, h1, h2 { margin: 0; }
 .door__prob.is-on, .door__prob.is-on::before { color: var(--color-highlight); }
 .door__prob:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
 /* the lens: one problem on top of the page; its parts marked in the tabs */
-.lens { margin-bottom: var(--s4); padding: var(--s3); border: 1px solid var(--panel-border); border-radius: var(--radius-glass); background: rgb(252 232 216 / .05); }
+.lens { margin-bottom: var(--s4); padding: var(--s3); border-radius: var(--radius-glass); background: rgb(252 232 216 / .07); }   /* a soft field, no border */
 .lens__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
 .lens__kicker { margin: 0; font: 500 .62rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); }
 .lens__clear { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5em; font: 400 var(--text-ui)/1 var(--font-sans); color: var(--color-text-muted); }
@@ -577,7 +578,7 @@ p, ul, h1, h2 { margin: 0; }
 .lens__part { all: unset; cursor: pointer; padding: .38rem .75rem; border: 1px solid var(--panel-border); border-radius: var(--radius-pill); font: 400 .78rem/1.2 var(--font-sans); color: var(--color-text); }
 .lens__part:hover { border-color: var(--color-highlight); } .lens__part.is-here { background: var(--color-highlight); color: var(--palette-shadow); border-color: var(--color-highlight); }
 .lens__part:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-.lens .door__deep:not(:empty) { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--panel-border); }
+.lens .door__deep:not(:empty) { margin-top: var(--s3); }
 @media (max-width: 720px) {
   .door { --door-bar: calc(var(--nav-top) + 92px); }
   .door__barin { flex-wrap: wrap; row-gap: 0; padding-top: calc(var(--nav-top) + 4px); }
