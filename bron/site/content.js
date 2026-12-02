@@ -72,6 +72,9 @@
       org: "Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end." },
   };
 
+  // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title; Run and Change share one tab
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today’s work flow, while we rehearse what comes next?" };
+
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
   const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we play from. Alone a fragment; in the framework, one piece.", hint: "Point at a method to see where it plays." };

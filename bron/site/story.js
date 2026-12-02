@@ -575,7 +575,8 @@
   { const find = el => { const box = el.closest(".inst"); return box && { box, T: INSTRUMENTS[box.dataset.inst] }; };
     const light = (box, st, ids) => { const sc = box.querySelector(".inst__score"), ch = box.querySelector(".inst__chips");
       sc.classList.toggle("is-dim", !!st); sc.querySelectorAll(".ts").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st)));
-      ch.classList.toggle("is-dim", !!ids); ch.querySelectorAll(".inst__chip").forEach(c => c.classList.toggle("is-lit", !!ids && ids.includes(c.dataset.i))); };
+      ch.classList.toggle("is-dim", !!ids); ch.querySelectorAll(".inst__chip").forEach(c => c.classList.toggle("is-lit", !!ids && ids.includes(c.dataset.i)));
+      ch.querySelectorAll(".door__group").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st))); };   // Backstage: the stage names over the methods light with the picture
     const rest = ({ box, T }) => { const sel = box.dataset.sel && T.instruments.find(x => x.id === box.dataset.sel); light(box, sel ? sel.st : null, null); };
     const hover = e => { const f = e.target.closest && find(e.target); if (!f) return; const c = e.target.closest(".inst__chip"), g = e.target.closest(".ts");
       if (c) { const x = f.T.instruments.find(i => i.id === c.dataset.i); light(f.box, x.st, [x.id]); }
@@ -644,10 +645,13 @@
   function doorFill(t) {
     doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { const on = b.dataset.doorTab === t; b.setAttribute("aria-selected", on); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 24, behavior: "smooth" }); });   // phones: the chosen tab scrolls into the row
-    body.innerHTML = lensHTML() + `<div class="inst door__grid" data-inst="${key}">
-        <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
+    const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
+    const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
+    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2></header>
+      <div class="inst door__grid" data-inst="${key}">
+        <div class="door__main"><h3 class="drawer__h door__replabel">${esc(INSTRUMENTS_TEXT.label)}</h3><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
           <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-          <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
+          <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
       </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
     duetLight(null);

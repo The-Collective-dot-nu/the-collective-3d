@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=ccaeab6c">
+<link rel="stylesheet" href="site/styles.css?v=c2c7e2be">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -1664,6 +1664,9 @@
       org: "Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end." },
   };
 
+  // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title; Run and Change share one tab
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today’s work flow, while we rehearse what comes next?" };
+
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
   const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we play from. Alone a fragment; in the framework, one piece.", hint: "Point at a method to see where it plays." };
@@ -2422,7 +2425,8 @@
   { const find = el => { const box = el.closest(".inst"); return box && { box, T: INSTRUMENTS[box.dataset.inst] }; };
     const light = (box, st, ids) => { const sc = box.querySelector(".inst__score"), ch = box.querySelector(".inst__chips");
       sc.classList.toggle("is-dim", !!st); sc.querySelectorAll(".ts").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st)));
-      ch.classList.toggle("is-dim", !!ids); ch.querySelectorAll(".inst__chip").forEach(c => c.classList.toggle("is-lit", !!ids && ids.includes(c.dataset.i))); };
+      ch.classList.toggle("is-dim", !!ids); ch.querySelectorAll(".inst__chip").forEach(c => c.classList.toggle("is-lit", !!ids && ids.includes(c.dataset.i)));
+      ch.querySelectorAll(".door__group").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st))); };   // Backstage: the stage names over the methods light with the picture
     const rest = ({ box, T }) => { const sel = box.dataset.sel && T.instruments.find(x => x.id === box.dataset.sel); light(box, sel ? sel.st : null, null); };
     const hover = e => { const f = e.target.closest && find(e.target); if (!f) return; const c = e.target.closest(".inst__chip"), g = e.target.closest(".ts");
       if (c) { const x = f.T.instruments.find(i => i.id === c.dataset.i); light(f.box, x.st, [x.id]); }
@@ -2491,10 +2495,13 @@
   function doorFill(t) {
     doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { const on = b.dataset.doorTab === t; b.setAttribute("aria-selected", on); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 24, behavior: "smooth" }); });   // phones: the chosen tab scrolls into the row
-    body.innerHTML = lensHTML() + `<div class="inst door__grid" data-inst="${key}">
-        <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
+    const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
+    const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
+    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2></header>
+      <div class="inst door__grid" data-inst="${key}">
+        <div class="door__main"><h3 class="drawer__h door__replabel">${esc(INSTRUMENTS_TEXT.label)}</h3><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
           <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-          <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
+          <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
       </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
     duetLight(null);
