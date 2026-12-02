@@ -550,10 +550,10 @@
       out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
       out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => { const y = ry(j), m = rc(j);
         return `<rect class="vs" x="${X0}" y="${y}" width="${cx(3) + CW - X0}" height="${RH}" rx="5"/><path class="vsa" d="M0 ${y + 3}H64L74 ${m}L64 ${y + RH - 3}H0L7 ${m}z"/><text class="lbl vsl" x="12" y="${m - 2}">${esc(n[0])}</text><text class="lbl vsl" x="12" y="${m + 9}">${esc(n[1])}</text>`; }).join("")}</g>`);   // value streams: arrow-shaped boxes at the side, a band across
-      let L = B.flows.map(f => { const a = box(at(f.from)), b = box(at(f.to)), c = at(f.from), t = at(f.to); let d, tip, sx, sy;
-        if (f.route === "right-down") { sx = a.x + a.w; sy = rc(c.rows[0]); const tx = b.x + b.w / 2; d = `M${sx} ${sy}H${tx}V${b.y - 5}`; tip = `M${tx - 4} ${b.y - 6}L${tx} ${b.y - 1}L${tx + 4} ${b.y - 6}z`; }
-        else { sx = a.x + a.w / 2; sy = a.y + a.h; const ty = rc(t.rows[0]); d = `M${sx} ${sy}V${ty}H${b.x - 5}`; tip = `M${b.x - 6} ${ty - 4}L${b.x - 1} ${ty}L${b.x - 6} ${ty + 4}z`; }
-        return `<g class="flow" data-from="${f.from}" data-to="${f.to}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/><circle class="flow__port" cx="${sx}" cy="${sy}" r="3"/></g>`; }).join("");
+      let L = B.sequence.slice(1).map((id, k) => { const f = B.sequence[k], a = box(at(f)), b = box(at(id)), ay = a.y + a.h / 2, by = b.y + b.h / 2; let d, tip;   // sequential process lines: each capability hands on to the next
+        if (at(id).col === at(f).col) { const x = a.x + a.w / 2; d = `M${x} ${a.y + a.h}V${b.y - 5}`; tip = `M${x - 4} ${b.y - 6}L${x} ${b.y - 1}L${x + 4} ${b.y - 6}z`; }
+        else { const mx = (a.x + a.w + b.x) / 2; d = `M${a.x + a.w} ${ay}H${mx}V${by}H${b.x - 5}`; tip = `M${b.x - 6} ${by - 4}L${b.x - 1} ${by}L${b.x - 6} ${by + 4}z`; }
+        return `<g class="flow" data-from="${f}" data-to="${id}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/></g>`; }).join("");
       L += B.caps.map(c => { const r = box(c);
         return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/><text class="lbl" x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 3}" text-anchor="middle">${esc(c.n)}</text></g>`; }).join("");
       out.push(`<g class="ts" data-st="layers"><rect class="halo" rx="6"/>${L}</g>`);

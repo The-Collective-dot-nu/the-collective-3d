@@ -78,15 +78,15 @@
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
   // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
-  // spread over them and the data that flows between them. Pointing at a capability opens it: process, data and tech appear inside, one by one.
-  // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard). flows: route "right-down" or "down-right".
+  // spread over them and the process that runs through them in sequence. Pointing at a capability opens it: process, data and tech appear inside, one by one.
+  // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard).
   const BLUEPRINT_MAP = {
     domains: ["Domain 1", "Domain 2", "Domain 3", "Domain 4"], streams: [["Value", "stream 1"], ["Value", "stream 2"], ["Value", "stream 3"], ["Value", "stream 4"]],
     layers: ["Process", "Data", "Tech"],
     hint: "Point at a capability to see the process, data and tech inside it.",
     caps: [{ id: "a", n: "Capability A", col: 0, rows: [0, 1], gold: true }, { id: "b", n: "Capability B", col: 1, rows: [1, 2] }, { id: "c", n: "Capability C", col: 2, rows: [1, 1], gold: true },
       { id: "d", n: "Capability D", col: 2, rows: [2, 2] }, { id: "e", n: "Capability E", col: 3, rows: [3, 3] }],
-    flows: [{ from: "a", to: "e", route: "right-down" }, { from: "b", to: "e", route: "down-right" }],
+    sequence: ["a", "b", "c", "d", "e"],   // the process runs through the capabilities in this order: one line from each to the next
   };
 
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
