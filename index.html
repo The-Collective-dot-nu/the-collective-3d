@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=bdc98129">
+<link rel="stylesheet" href="site/styles.css?v=18726853">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -1669,6 +1669,34 @@
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as rows, capabilities spread over them,
+  // and the data that flows between them. Pointing at a capability shows, one by one, the process, data, need and tech behind it (DRAFT examples, Maarten 2 Dec 2026).
+  // col: domain index; rows: [first, last] value stream; gold: differentiation (else standard). flows: route "right-down" (along the first row, then down) or "down-right".
+  const BLUEPRINT_MAP = {
+    domains: ["Purchasing", "Logistics", "Sales", "Finance"],
+    streams: [["Concept", "to market"], ["Procure", "to pay"], ["Order", "to cash"], ["Record", "to report"]],
+    layers: [["process", "Process"], ["data", "Data"], ["need", "Need"], ["tech", "Tech"]],
+    hint: "Point at a capability to see the process, data, need and tech behind it.",
+    caps: [
+      { id: "cost", n: ["Set cost", "price"], col: 0, rows: [0, 1], gold: true,
+        process: "Calculate the cost price per item from purchase price, freight and handling.", data: "Supplier prices, freight rates, the item master.",
+        need: "One cost price that purchasing, sales and finance all use.", tech: "ERP costing, fed by the supplier portal." },
+      { id: "stock", n: ["Manage", "stock"], col: 1, rows: [1, 2],
+        process: "Receive, store, count and issue goods.", data: "Stock levels and every stock movement, per location.",
+        need: "Know what is where, right now.", tech: "Warehouse management system and scanners." },
+      { id: "demand", n: ["Forecast", "demand"], col: 2, rows: [1, 1], gold: true,
+        process: "Turn sales history and plans into the expected demand per item.", data: "Sales history, promotions, seasons.",
+        need: "Buy enough, not too much.", tech: "A planning tool on top of the ERP." },
+      { id: "orders", n: ["Take", "orders"], col: 2, rows: [2, 2],
+        process: "Take, check and confirm customer orders.", data: "Customers, prices, available stock.",
+        need: "Promise only what we can deliver.", tech: "Webshop and order entry in the ERP." },
+      { id: "value", n: ["Value", "stock"], col: 3, rows: [3, 3],
+        process: "Value the stock for the books, every month.", data: "Cost prices times stock movements.",
+        need: "A stock value finance can sign off without manual fixes.", tech: "ERP finance, the monthly close." },
+    ],
+    flows: [{ from: "cost", to: "value", label: "cost price", route: "right-down" }, { from: "stock", to: "value", label: "stock movement", route: "down-right" }],
+  };
+
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
   const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we play from. Alone a fragment; in the framework, one piece.", hint: "Point at a method to see where it plays." };
@@ -1703,8 +1731,8 @@
     {"id": "tshirt","n": "T-shirt sizing","st": ["choose"],
    "w": "S, M, L, XL instead of precise estimates."},
     {"id": "nnl","n": "Now, Next, Later","st": ["choose"],
-   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "stream","name": "Value stream"},
-    {"k": "layers","name": "Business, data, tech"},
+   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "layers","name": "Capabilities"},
+    {"k": "stream","name": "Value streams"},
     {"k": "choice","name": "Choice"}],
    "instruments": [{"id": "vsm","n": "Value stream mapping","st": ["stream"],
    "w": "Lean: draw how value flows to the customer, step by step."},
@@ -1714,10 +1742,10 @@
    "w": "The customer's journey above the line, the work that makes it happen below."},
     {"id": "leak","n": "The value leak","st": ["stream","layers"],
    "w": "Find where value leaks and say it in one sentence: because, who, so."},
-    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
-   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "cap","n": "Business capability map","st": ["layers"],
    "w": "What the organisation must be able to do, independent of who or which system."},
+    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
+   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "links","n": "Counting the hand-offs","st": ["layers"],
    "w": "Four systems have six possible links, seven have twenty-one."},
     {"id": "core","n": "Differentiation or standard","st": ["choice"],
@@ -2397,13 +2425,20 @@
       g("goals", 92, 0, 72, 236, G.map(y => nd(104, y - 12, 48, 24, "Goal")).join(""), 128, 18);
       g("initiatives", 200, 0, 64, 236, I.map(([y, gs, , r, syn]) => gs.length ? `<circle class="nd${syn ? " is-hl" : ""}" cx="232" cy="${y}" r="${r}"/>` : `<circle class="orph" cx="232" cy="${y}" r="${r}"/>`).join(""), 232, 18);
       g("choose", 302, 0, 96, 236, B.map(([y, n], i) => nd(312, y - 13, 76, 26, n, i === 3 ? "stroke:rgb(241 64 11 / .55)" : "")).join(""), 350, 18);
-    } else if (key === "b") {
-      let ch = ""; for (let i = 0; i < 5; i++) { const x = 118 + i * 56; ch += `<path class="nd${i === 2 ? " is-leak" : ""}" d="M${x} 34h48l8 13-8 13h-48l8-13z"/>`; }
-      g("stream", 4, 4, 392, 66, ch, 12, 52, "start");
-      let ly = ""; ["BUSINESS", "DATA", "TECH"].forEach((n, j) => { const y = 90 + j * 30; ly += `<text class="stn sm" x="12" y="${y + 10}">${n}</text>`; for (let i = 0; i < 5; i++) ly += `<rect class="cell${i === 2 ? " is-leak" : j < 2 || i === 1 ? " is-gold" : ""}" x="${126 + i * 56}" y="${y}" width="44" height="14" rx="2"/>`; });
-      ly += `<path class="leakline" d="M238 64V170"/>`;
-      g("layers", 4, 76, 392, 104, ly, 12, 82, "start");
-      g("choice", 4, 186, 392, 46, `<rect class="cell is-gold" x="126" y="204" width="14" height="14" rx="2"/><text class="lbl" x="146" y="215">differentiation: build</text><rect class="cell" x="266" y="204" width="14" height="14" rx="2"/><text class="lbl" x="286" y="215">standard: off the shelf</text>`, 12, 215, "start");
+    } else if (key === "b") {   // Maarten: functional domains across, value streams down, capabilities spread over them; pointing at one unfolds its process, data, need and tech
+      const B = BLUEPRINT_MAP, X0 = 80, CW = 76, CG = 4, Y0 = 24, RH = 40, RG = 4, cx = i => X0 + i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2;
+      const box = c => { const x = cx(c.col) + 6, y = ry(c.rows[0]) + 6; return { x, y, w: CW - 12, h: ry(c.rows[1]) + RH - 6 - y }; }, at = id => B.caps.find(c => c.id === id);
+      out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
+      out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => `<rect class="vs" x="0" y="${ry(j)}" width="${cx(3) + CW}" height="${RH}" rx="5"/><text class="stn sm" x="8" y="${rc(j) - 2}">${esc(n[0].toUpperCase())}</text><text class="stn sm" x="8" y="${rc(j) + 9}">${esc(n[1].toUpperCase())}</text>`).join("")}</g>`);
+      let L = B.flows.map(f => { const a = box(at(f.from)), b = box(at(f.to)), c = at(f.from), t = at(f.to); let d, tip, lx, ly, sx, sy;
+        if (f.route === "right-down") { sx = a.x + a.w; sy = rc(c.rows[0]); const tx = b.x + b.w / 2; d = `M${sx} ${sy}H${tx}V${b.y - 5}`; tip = `M${tx - 4} ${b.y - 6}L${tx} ${b.y - 1}L${tx + 4} ${b.y - 6}z`; lx = sx + 9; ly = sy - 5; }
+        else { sx = a.x + a.w / 2; sy = a.y + a.h; const ty = rc(t.rows[0]); d = `M${sx} ${sy}V${ty}H${b.x - 5}`; tip = `M${b.x - 6} ${ty - 4}L${b.x - 1} ${ty}L${b.x - 6} ${ty + 4}z`; lx = sx + 8; ly = ty - 5; }
+        return `<g class="flow" data-from="${f.from}" data-to="${f.to}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/><circle class="flow__port" cx="${sx}" cy="${sy}" r="3"/><text class="flow__lbl" x="${lx}" y="${ly}">${esc(f.label)}</text></g>`; }).join("");
+      L += B.caps.map(c => { const r = box(c), mid = r.y + r.h / 2;
+        return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n.join(" "))}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/><text class="lbl" x="${r.x + r.w / 2}" y="${mid - 2}" text-anchor="middle">${esc(c.n[0])}</text><text class="lbl" x="${r.x + r.w / 2}" y="${mid + 9}" text-anchor="middle">${esc(c.n[1])}</text></g>`; }).join("");
+      out.push(`<g class="ts" data-st="layers"><rect class="halo" rx="6"/>${L}</g>`);
+      const ly = ry(4) + 14;
+      out.push(`<g class="ts" data-st="choice"><rect class="halo" rx="6"/><text class="stn sm" x="8" y="${ly + 7}">CHOICE</text><rect class="cell is-gold" x="${X0}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${X0 + 18}" y="${ly + 7}">differentiation: build</text><rect class="cell" x="${cx(2)}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${cx(2) + 18}" y="${ly + 7}">standard: off the shelf</text></g>`);
     } else if (key === "m") {
       let pot = `<text class="stn sm" x="300" y="22" text-anchor="middle">RUN | CHANGE</text>`; [["People", .7], ["Skills", .6], ["Tools", .75], ["Money", .8], ["Partners", .45]].forEach(([n, r], j) => { const y = 32 + j * 20; pot += `<text class="lbl" x="118" y="${y + 10}">${n}</text><rect class="pot-run" x="186" y="${y}" width="${(208 * r - 2).toFixed(0)}" height="12" rx="2"/><rect class="pot-change" x="${(186 + 208 * r).toFixed(0)}" y="${y}" width="${(208 * (1 - r)).toFixed(0)}" height="12" rx="2"/>`; });
       g("pot", 4, 4, 392, 128, pot, 12, 22, "start");
@@ -2496,7 +2531,7 @@
     door.querySelectorAll(".duet").forEach(li => li.classList.toggle("is-lit", li.dataset.duet === o));
   }
   function doorFill(t) {
-    doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
+    capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { b.setAttribute("aria-selected", b.dataset.doorTab === t); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); });
     inkTo(door.classList.contains("is-on"));
     const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
@@ -2504,7 +2539,8 @@
     body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
-          <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
+          <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" role="group" aria-label="Blueprint: capabilities across functions and value streams">${instSVG(key)}</svg><div class="bpcard" aria-live="polite"></div>` : `<svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>`}</div>
+          ${key === "b" ? `<p class="inst__hint score__hint">${esc(BLUEPRINT_MAP.hint)}</p>` : ""}
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
       </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
@@ -2570,6 +2606,27 @@
     const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
     if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
   door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
+  /* the Blueprint picture (Maarten): pointing at a capability lights it and its flows, and a card beside it unfolds process, data, need and tech, one by one */
+  let capOn = null;
+  function capShow(g) {
+    if (g === capOn) return; capHide(); if (!g) return; capOn = g;
+    const svg = g.ownerSVGElement, wrap = svg.parentNode, card = wrap.querySelector(".bpcard"), C = BLUEPRINT_MAP.caps.find(c => c.id === g.dataset.cap);
+    svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === C.id || f.dataset.to === C.id));
+    card.innerHTML = `<p class="bpcard__name">${esc(C.n.join(" "))}</p>` + BLUEPRINT_MAP.layers.map(([k, n], i) => `<div class="bpcard__row" style="--i:${i}"><span class="bpcard__k">${esc(n)}</span><span class="bpcard__v">${esc(C[k])}</span></div>`).join("");
+    const wr = wrap.getBoundingClientRect(), cr = g.getBoundingClientRect(), right = cr.left + cr.width / 2 < wr.left + wr.width / 2;   // the card stands on the other half of the picture
+    card.classList.toggle("is-right", right); card.classList.add("is-shown", "is-measure");
+    const top = Math.max(0, Math.min(cr.top - wr.top, wr.height - card.offsetHeight)); card.classList.remove("is-measure"); card.style.top = top + "px";   // placed for its full height, then it grows
+    requestAnimationFrame(() => card.classList.add("is-on"));
+  }
+  function capHide() { if (!capOn) return; const svg = capOn.ownerSVGElement, card = svg.parentNode.querySelector(".bpcard");
+    svg.classList.remove("has-cap"); capOn.classList.remove("is-on"); svg.querySelectorAll(".flow.is-on").forEach(f => f.classList.remove("is-on")); card.classList.remove("is-on", "is-shown"); capOn = null; }
+  let lastTouch = -1e9; const byMouse = e => e.pointerType === "mouse" && performance.now() - lastTouch > 900;   // after a tap the browser sends mouse events of its own: they must not hide the card again
+  door.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") lastTouch = performance.now(); }, true);
+  door.addEventListener("pointerover", e => { if (byMouse(e)) capShow(e.target.closest(".cap")); });
+  door.addEventListener("pointerout", e => { if (byMouse(e) && capOn && !(e.relatedTarget && capOn.contains(e.relatedTarget))) capHide(); });
+  door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { if (g !== capOn) capShow(g); return; } if (capOn && !e.target.closest(".bpcard")) capHide(); });   // phones: a tap shows it, a tap elsewhere hides it
+  door.addEventListener("focusin", e => { const g = e.target.closest(".cap"); if (g) capShow(g); });
+  door.addEventListener("focusout", e => { if (capOn && e.target === capOn) capHide(); });
   door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
     const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");

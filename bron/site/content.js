@@ -77,6 +77,34 @@
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as rows, capabilities spread over them,
+  // and the data that flows between them. Pointing at a capability shows, one by one, the process, data, need and tech behind it (DRAFT examples, Maarten 2 Dec 2026).
+  // col: domain index; rows: [first, last] value stream; gold: differentiation (else standard). flows: route "right-down" (along the first row, then down) or "down-right".
+  const BLUEPRINT_MAP = {
+    domains: ["Purchasing", "Logistics", "Sales", "Finance"],
+    streams: [["Concept", "to market"], ["Procure", "to pay"], ["Order", "to cash"], ["Record", "to report"]],
+    layers: [["process", "Process"], ["data", "Data"], ["need", "Need"], ["tech", "Tech"]],
+    hint: "Point at a capability to see the process, data, need and tech behind it.",
+    caps: [
+      { id: "cost", n: ["Set cost", "price"], col: 0, rows: [0, 1], gold: true,
+        process: "Calculate the cost price per item from purchase price, freight and handling.", data: "Supplier prices, freight rates, the item master.",
+        need: "One cost price that purchasing, sales and finance all use.", tech: "ERP costing, fed by the supplier portal." },
+      { id: "stock", n: ["Manage", "stock"], col: 1, rows: [1, 2],
+        process: "Receive, store, count and issue goods.", data: "Stock levels and every stock movement, per location.",
+        need: "Know what is where, right now.", tech: "Warehouse management system and scanners." },
+      { id: "demand", n: ["Forecast", "demand"], col: 2, rows: [1, 1], gold: true,
+        process: "Turn sales history and plans into the expected demand per item.", data: "Sales history, promotions, seasons.",
+        need: "Buy enough, not too much.", tech: "A planning tool on top of the ERP." },
+      { id: "orders", n: ["Take", "orders"], col: 2, rows: [2, 2],
+        process: "Take, check and confirm customer orders.", data: "Customers, prices, available stock.",
+        need: "Promise only what we can deliver.", tech: "Webshop and order entry in the ERP." },
+      { id: "value", n: ["Value", "stock"], col: 3, rows: [3, 3],
+        process: "Value the stock for the books, every month.", data: "Cost prices times stock movements.",
+        need: "A stock value finance can sign off without manual fixes.", tech: "ERP finance, the monthly close." },
+    ],
+    flows: [{ from: "cost", to: "value", label: "cost price", route: "right-down" }, { from: "stock", to: "value", label: "stock movement", route: "down-right" }],
+  };
+
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
   const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we play from. Alone a fragment; in the framework, one piece.", hint: "Point at a method to see where it plays." };
@@ -111,8 +139,8 @@
     {"id": "tshirt","n": "T-shirt sizing","st": ["choose"],
    "w": "S, M, L, XL instead of precise estimates."},
     {"id": "nnl","n": "Now, Next, Later","st": ["choose"],
-   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "stream","name": "Value stream"},
-    {"k": "layers","name": "Business, data, tech"},
+   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "layers","name": "Capabilities"},
+    {"k": "stream","name": "Value streams"},
     {"k": "choice","name": "Choice"}],
    "instruments": [{"id": "vsm","n": "Value stream mapping","st": ["stream"],
    "w": "Lean: draw how value flows to the customer, step by step."},
@@ -122,10 +150,10 @@
    "w": "The customer's journey above the line, the work that makes it happen below."},
     {"id": "leak","n": "The value leak","st": ["stream","layers"],
    "w": "Find where value leaks and say it in one sentence: because, who, so."},
-    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
-   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "cap","n": "Business capability map","st": ["layers"],
    "w": "What the organisation must be able to do, independent of who or which system."},
+    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
+   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "links","n": "Counting the hand-offs","st": ["layers"],
    "w": "Four systems have six possible links, seven have twenty-one."},
     {"id": "core","n": "Differentiation or standard","st": ["choice"],
