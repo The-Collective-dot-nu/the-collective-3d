@@ -102,8 +102,11 @@ else:
         name = os.path.basename(src); b = open(src, "rb").read(); os.makedirs(os.path.join(out_dir, "audio"), exist_ok=True); shutil.copyfile(src, os.path.join(out_dir, "audio", name))
         s = s.replace("__AUDIO:" + name + "__", "site/audio/" + name + "?v=" + hashlib.md5(b).hexdigest()[:8])
     bp = os.path.join(out_dir, "backstage.json")   # the Backstage pass texts, encrypted (bron/backstage/encrypt.py writes it)
+    for src in sorted(glob.glob(os.path.join(ASSETS, "team", "*.jpg"))):   # About us: the two portraits, copied to site/team/, linked with a hash
+        name = os.path.basename(src); b = open(src, "rb").read(); os.makedirs(os.path.join(out_dir, "team"), exist_ok=True); shutil.copyfile(src, os.path.join(out_dir, "team", name))
+        s = s.replace("__TEAM:" + name + "__", "site/team/" + name + "?v=" + hashlib.md5(b).hexdigest()[:8])
     if os.path.exists(bp): s = s.replace("__BACKSTAGE__", "site/backstage.json?v=" + hashlib.md5(open(bp, "rb").read()).hexdigest()[:8])
-    assert "__AUDIO:" not in s and "__BACKSTAGE__" not in s
+    assert "__AUDIO:" not in s and "__BACKSTAGE__" not in s and "__TEAM:" not in s
     out = os.path.join(REPO, "test.html" if test else "index.html")
     css = r(S, "styles.css"); open(os.path.join(out_dir, "styles.css"), "w", encoding="utf-8").write(css)   # index.html linkt naar site/styles.css
     link = '<link rel="stylesheet" href="site/styles.css">'; assert link in s
