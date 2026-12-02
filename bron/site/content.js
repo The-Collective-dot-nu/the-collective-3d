@@ -55,7 +55,8 @@
     p: { name: "Plan", sub: "the piece", question: "Are we working on the right things?", title: "What we want to play",
       text: "The plan holds the ambition, the choices and the goals. Most organisations have one, and it is usually good. Its weak point is the handover: it goes straight to the people who must carry it out, as a list of projects. A plan works when every goal lands somewhere it can be measured.",
       org: "Your strategy, turned into this year’s budget and a change portfolio for the years ahead." },
-    b: { name: "Blueprint", sub: "the score", question: "Is it clear who owns what?", title: "What it takes to play it",
+    b: { name: "Blueprint", sub: "the score", question: "Are we doing the right things right?", title: "What it takes to play it",
+      intro: "Translates goals into scope and agreements, so teams can build. Each goal is held against today’s blueprint; the gaps set the scope, the demand, the trade-offs and the decisions.",
       text: "The blueprint is the intended design, on paper. It shows which capabilities the organisation needs, how value reaches the customer, how teams are shaped and who decides what. It is the only route from intending to doing. Skip it, and everyone plays the part they already knew.",
       org: "How value flows through your business, data and technology, and what it must grow into." },
     m: { name: "Means", sub: "the orchestra", question: "Do we have the people and money to do it?", title: "Who is in the chair tonight",
@@ -72,8 +73,9 @@
       org: "Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end." },
   };
 
-  // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title; Run and Change share one tab
-  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today’s work flow, while we rehearse what comes next?" };
+  // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title, then the part's "intro" in italics
+  // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
@@ -126,8 +128,8 @@
    "w": "What the organisation must be able to do, independent of who or which system."},
     {"id": "links","n": "Counting the hand-offs","st": ["layers"],
    "w": "Four systems have six possible links, seven have twenty-one."},
-    {"id": "core","n": "Differentiate or standard","st": ["choice"],
-   "w": "Mark where you stand out (gold) and what may come off the shelf (white)."}]},"m": {"stages": [{"k": "pot","name": "One pot"},
+    {"id": "core","n": "Differentiation or standard","st": ["choice"],
+   "w": "Mark what is differentiation (gold) and what may come off the shelf (white)."}]},"m": {"stages": [{"k": "pot","name": "One pot"},
     {"k": "need","name": "Need"},
     {"k": "case","name": "Case"}],
    "instruments": [{"id": "pot","n": "One pot, a deliberate split","st": ["pot"],
@@ -206,7 +208,7 @@
     layers: "TOGAF’s three layers: what the business must be able to do, the data it creates, and the systems behind it. When a change touches processes, data and systems at once, it shows them together.",
     cap: "What the organisation must be able to do, independent of who does it or which system supports it. It stays put while reorganisations and new systems keep reshuffling the same work.",
     links: "Four systems have six possible links; seven have twenty-one. When the landscape grew one integration at a time, counting the hand-offs shows where the cost and the fragility come from.",
-    core: "Mark where you stand out (gold) and what may come off the shelf (white). Before every build-or-buy decision, it keeps your own people on what makes you different.",
+    core: "Mark what is differentiation (gold) and what may come off the shelf (white). Before every build-or-buy decision, it keeps your own people on what makes you different.",
     pot: "One pot of people, money and technology, split on purpose between Run and Change. Decide the split during budgeting, before run quietly takes it all.",
     capacity: "Two questions before any commitment: can we do it at all, and do we have the hours? It checks a plan against the people who would carry it, before anything is promised.",
     bbb: "For every need: build it into the organisation, buy it, or borrow it from a partner. Whenever a gap shows up in skills, tools or people, it makes that choice explicit.",

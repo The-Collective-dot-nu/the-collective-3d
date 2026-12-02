@@ -487,10 +487,10 @@ p, ul, h1, h2 { margin: 0; }
 .door.is-on .door__body { animation: door-in .5s ease .3s both; }
 @keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s4) clamp(24px, 4vw, 64px); align-items: start; }
-.door__head { margin-bottom: var(--s4); }
+.door__head { margin-bottom: var(--s4); min-height: calc(var(--text-ui) + var(--s2) + 1.1 * clamp(1.7rem, 3vw, 2.4rem) + var(--s1) + 2.6rem); }   /* room for a one-line title and a two-line sub on every tab, so every picture starts on the same line */
 .door__kicker { margin: 0 0 var(--s2); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-highlight); }
-.door__title { margin: 0; max-width: 40rem; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-serif); text-wrap: balance; }
-.door__sub { margin-top: var(--s1); }   /* the italic line right under the title */
+.door__title { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-serif); text-wrap: balance; }
+.door__sub { margin-top: var(--s1); max-width: 40rem; }   /* the italic line right under the title */
 .door__groups { display: grid; }   /* the methods, grouped by the stage they play in */
 .door__groups--cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; max-width: 40rem; }   /* Plan: one column under each stage of the picture */
 .door__groups--cols .door__glabel { display: none; }   /* the picture's own column names stand right above */
@@ -505,7 +505,8 @@ p, ul, h1, h2 { margin: 0; }
 .door .inst__chip { font-size: .8rem; }
 .door__side { position: sticky; top: var(--s3); display: grid; gap: var(--s3); }
 .door .inst__detail { margin-top: 0; }
-.door .inst__name { font-size: 1.5rem; margin-bottom: var(--s2); }
+.door .inst__name { font-size: 1.5rem; line-height: 1; margin: -.08em 0 var(--s2); }   /* its letters start on the picture's top line */
+.door .inst__detail { min-height: 0; }
 .door__teaser { position: relative; margin-top: 0; max-height: calc(var(--leading-body) * 1em * 7); overflow: hidden; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }   /* one paragraph: what the method is, running on into the pass text, always fading out (Maarten) */
 .door__teaser.is-open { max-height: none; -webkit-mask-image: none; mask-image: none; }
 .door__teaser .drawer__text, .door__about { color: var(--color-text); }
@@ -561,6 +562,7 @@ p, ul, h1, h2 { margin: 0; }
   .door__brand { order: 1; } .door__end { order: 2; } .door__tabs { order: 3; flex: 0 0 100%; margin: 2px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .door__pass { padding: .5rem .8rem; }
   .door__grid, .door__lower { grid-template-columns: minmax(0, 1fr); }
+  .door__head { min-height: 0; }
   .door__groups--cols { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }   /* phones: Plan's columns become rows like the other parts */
   .door__groups--cols .door__glabel { display: block; margin-bottom: 5px; }
   .door__groups--cols .door__gchips { flex-flow: row wrap; }

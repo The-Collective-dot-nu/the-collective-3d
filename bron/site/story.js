@@ -550,7 +550,7 @@
       let ly = ""; ["BUSINESS", "DATA", "TECH"].forEach((n, j) => { const y = 90 + j * 30; ly += `<text class="stn sm" x="12" y="${y + 10}">${n}</text>`; for (let i = 0; i < 5; i++) ly += `<rect class="cell${i === 2 ? " is-leak" : j < 2 || i === 1 ? " is-gold" : ""}" x="${126 + i * 56}" y="${y}" width="44" height="14" rx="2"/>`; });
       ly += `<path class="leakline" d="M238 64V170"/>`;
       g("layers", 4, 76, 392, 104, ly, 12, 82, "start");
-      g("choice", 4, 186, 392, 46, `<rect class="cell is-gold" x="126" y="204" width="14" height="14" rx="2"/><text class="lbl" x="146" y="215">stand out: build</text><rect class="cell" x="262" y="204" width="14" height="14" rx="2"/><text class="lbl" x="282" y="215">standard: off the shelf</text>`, 12, 215, "start");
+      g("choice", 4, 186, 392, 46, `<rect class="cell is-gold" x="126" y="204" width="14" height="14" rx="2"/><text class="lbl" x="146" y="215">differentiation: build</text><rect class="cell" x="266" y="204" width="14" height="14" rx="2"/><text class="lbl" x="286" y="215">standard: off the shelf</text>`, 12, 215, "start");
     } else if (key === "m") {
       let pot = `<text class="stn sm" x="300" y="22" text-anchor="middle">RUN | CHANGE</text>`; [["People", .7], ["Skills", .6], ["Tools", .75], ["Money", .8], ["Partners", .45]].forEach(([n, r], j) => { const y = 32 + j * 20; pot += `<text class="lbl" x="118" y="${y + 10}">${n}</text><rect class="pot-run" x="186" y="${y}" width="${(208 * r - 2).toFixed(0)}" height="12" rx="2"/><rect class="pot-change" x="${(186 + 208 * r).toFixed(0)}" y="${y}" width="${(208 * (1 - r)).toFixed(0)}" height="12" rx="2"/>`; });
       g("pot", 4, 4, 392, 128, pot, 12, 22, "start");
@@ -648,14 +648,14 @@
     inkTo(door.classList.contains("is-on"));
     const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
-    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(INSTRUMENTS_TEXT.lead)}</p></header>
+    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
           <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
       </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
-    fitHalos(body.querySelector(".inst__score")); duetLight(null);
+    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); duetLight(null);
     const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
@@ -664,6 +664,10 @@
     svg.querySelectorAll(".ts").forEach(g => { const h = g.querySelector(".halo"); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const c of g.children) { if (c === h) continue; const b = c.getBBox(); if (!b.width && !b.height) continue; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
       if (x0 < Infinity) { h.setAttribute("x", (x0 - PAD).toFixed(1)); h.setAttribute("y", (y0 - PAD).toFixed(1)); h.setAttribute("width", (x1 - x0 + 2 * PAD).toFixed(1)); h.setAttribute("height", (y1 - y0 + 2 * PAD).toFixed(1)); } });
+  }
+  function fitView(svg) {   // every picture starts at the top of its box and fills its width, so all tabs share one line for the picture and the right column (Maarten)
+    const b = svg.getBBox();   // the light fields included: their edges stand on the column's edges
+    if (b.width && b.height) svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}`);
   }
   function inkTo(slide) {   // the one line under the tabs slides to the chosen tab (Maarten); on opening it is simply there
     const tabs = door.querySelector(".door__tabs"), b = tabs.querySelector('[aria-selected="true"]'), ink = tabs.querySelector(".door__ink"); if (!b) return;
