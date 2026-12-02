@@ -602,7 +602,7 @@
   }
   /* ---------- Backstage (Kai, option B; Maarten 2 Dec 2026): a panel's button unfolds into a full-screen page. On top a bar: "Backstage", the part tabs, the Backstage pass
      (the paid part: a button with a small window for the password) and the close cross. A tab: the part's question, then the repertoire (picture and methods) left;
-     three columns (Maarten): the picture over two with the chosen method beside it (a paragraph running into the pass text, fading out); below, the methods over two columns (Plan's in a column under each stage), the third column running down both rows: the method, how the part connects (CONNECTS) and the problems it helps solve.
+     three columns (Maarten): the picture over two with the chosen method beside it (a paragraph running into the pass text, fading out); below, the methods over two columns (Plan's in a column under each stage), (Maarten) the picture over two columns with the methods beside it; under the picture the chosen method and its pass text, under the methods how the part connects (CONNECTS) and the problems it helps solve.
      A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
   const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
@@ -637,11 +637,12 @@
       <h2 class="lens__title">${esc(P.line)}</h2><p class="drawer__text">${esc(P.solve)}</p>
       <div class="lens__in"><span class="lens__label">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(t => `<button type="button" class="lens__part${t === doorTab ? " is-here" : ""}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
       ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
-  function connectHTML(t) {   // the right column, under the pass: how this part connects to the others, and the problems it helps solve (a click makes one the lens)
+  function connectHTML(t) {   // under the method: how this part connects to the others
+    return `<section class="door__more door__more--con"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>`; }
+  function probsHTML(t) {   // under the methods: the problems it helps solve (a click makes one the lens)
     const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
-    return `<div class="door__mores"><section class="door__more door__more--con"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>
-      <section class="door__more door__more--prob"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
-      `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section></div>`; }
+    return `<section class="door__more door__more--prob"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
+      `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
   function doorFill(t) {
     capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { b.setAttribute("aria-selected", b.dataset.doorTab === t); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); });
@@ -650,9 +651,9 @@
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
     body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
-        <div class="door__vis"><div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div></div>
-        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
-        <div class="inst__chips door__groups${key === "p" ? " door__groups--cols" : ""}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div>
+        <div class="door__left"><div class="door__vis"><div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div></div>
+          <div class="door__under"><div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>${connectHTML(t)}</div></div>
+        <div class="door__right"><div class="inst__chips door__groups">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div>${probsHTML(t)}</div>
       </div>`;
     fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score"));
     const first = body.querySelector(".inst__chip"); first && first.click();
