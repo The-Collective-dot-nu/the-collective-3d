@@ -55,7 +55,8 @@
     p: { name: "Plan", sub: "the piece", question: "Are we working on the right things?", title: "What we want to play",
       text: "The plan holds the ambition, the choices and the goals. Most organisations have one, and it is usually good. Its weak point is the handover: it goes straight to the people who must carry it out, as a list of projects. A plan works when every goal lands somewhere it can be measured.",
       org: "Your strategy, turned into this year’s budget and a change portfolio for the years ahead." },
-    b: { name: "Blueprint", sub: "the score", question: "Is it clear who owns what?", title: "What it takes to play it",
+    b: { name: "Blueprint", sub: "the score", question: "What has to change?", title: "What it takes to play it",
+      intro: "Each goal is set against how things work today. The gap becomes the scope. What it costs, and what we leave out to afford it, is agreed before teams start building.",
       text: "The blueprint is the intended design, on paper. It shows which capabilities the organisation needs, how value reaches the customer, how teams are shaped and who decides what. It is the only route from intending to doing. Skip it, and everyone plays the part they already knew.",
       org: "How value flows through your business, data and technology, and what it must grow into." },
     m: { name: "Means", sub: "the orchestra", question: "Do we have the people and money to do it?", title: "Who is in the chair tonight",
@@ -70,6 +71,21 @@
     c: { name: "Change", sub: "next season’s symphony", question: "Are we rehearsing what comes next?", title: "Build what comes next",
       text: "Change is the work that makes next season possible: new products, new processes, new systems. It works best in multidisciplinary teams around a value stream, with the means to deliver end to end, rehearsing while tonight’s concert still plays.",
       org: "Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end." },
+  };
+
+  // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title, then the part's "intro" in italics
+  // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
+
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
+  // spread over them and the process that runs through them in sequence. Pointing at a capability opens it: process, data and tech appear inside, one by one.
+  // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard).
+  const BLUEPRINT_MAP = {
+    domains: ["Domain 1", "Domain 2", "Domain 3", "Domain 4"], streams: [["Value", "stream 1"], ["Value", "stream 2"], ["Value", "stream 3"], ["Value", "stream 4"]],
+    layers: ["Process", "Data", "Tech"],
+    caps: [{ id: "a", n: "Capability A", col: 0, rows: [0, 1], gold: true }, { id: "b", n: "Capability B", col: 1, rows: [1, 2] }, { id: "c", n: "Capability C", col: 2, rows: [1, 1], gold: true },
+      { id: "d", n: "Capability D", col: 2, rows: [2, 2] }, { id: "e", n: "Capability E", col: 3, rows: [3, 3] }],
+    sequence: ["a", "b", "c", "d", "e"],   // the process runs through the capabilities in this order: one line from each to the next
   };
 
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
@@ -106,8 +122,8 @@
     {"id": "tshirt","n": "T-shirt sizing","st": ["choose"],
    "w": "S, M, L, XL instead of precise estimates."},
     {"id": "nnl","n": "Now, Next, Later","st": ["choose"],
-   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "stream","name": "Value stream"},
-    {"k": "layers","name": "Business, data, tech"},
+   "w": "A rolling roadmap in three horizons instead of dates."}]},"b": {"stages": [{"k": "layers","name": "Capabilities"},
+    {"k": "stream","name": "Value streams"},
     {"k": "choice","name": "Choice"}],
    "instruments": [{"id": "vsm","n": "Value stream mapping","st": ["stream"],
    "w": "Lean: draw how value flows to the customer, step by step."},
@@ -117,14 +133,14 @@
    "w": "The customer's journey above the line, the work that makes it happen below."},
     {"id": "leak","n": "The value leak","st": ["stream","layers"],
    "w": "Find where value leaks and say it in one sentence: because, who, so."},
-    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
-   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "cap","n": "Business capability map","st": ["layers"],
    "w": "What the organisation must be able to do, independent of who or which system."},
+    {"id": "layers","n": "Business, data, tech layers","st": ["layers"],
+   "w": "TOGAF's three layers: what we must be able to do, the data it creates, the systems behind it."},
     {"id": "links","n": "Counting the hand-offs","st": ["layers"],
    "w": "Four systems have six possible links, seven have twenty-one."},
-    {"id": "core","n": "Differentiate or standard","st": ["choice"],
-   "w": "Mark where you stand out (gold) and what may come off the shelf (white)."}]},"m": {"stages": [{"k": "pot","name": "One pot"},
+    {"id": "core","n": "Differentiation or standard","st": ["choice"],
+   "w": "Mark what is differentiation (gold) and what may come off the shelf (white)."}]},"m": {"stages": [{"k": "pot","name": "One pot"},
     {"k": "need","name": "Need"},
     {"k": "case","name": "Case"}],
    "instruments": [{"id": "pot","n": "One pot, a deliberate split","st": ["pot"],
@@ -179,12 +195,73 @@
    "w": "Kotter: a reliable hierarchy for today next to a fast network for change."},
     {"id": "runchange","n": "Run by function, Change by stream","st": ["run","change","land"],
    "w": "Today's work steered per department; tomorrow's built in teams across departments."}]}};
-  // BACKSTAGE: the "learn more" behind a password, in every problem and framework-part panel. The teaser is public; the full texts are
-  // encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
-  const BACKSTAGE = { label: "Backstage pass", teaser: "Lorem ipsum dolor sit amet: behind the curtain, how we would tackle this with you, step by step. Sed posuere consectetur est at lobortis.",
-    lock: "Enter the password to read how each method plays in the framework, and how we would tackle this with you.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.", url: "__BACKSTAGE__" };
+  // ABOUT: per method id, a short public paragraph: what it is and when you use it (DRAFT, Maarten 2 Dec 2026: to check with Kai). On the Backstage page it opens
+  // the right column and runs on into the start of the pass text ("teaser" in site/backstage.json, written by bron/backstage/encrypt.py or teasers.py), fading out
+  const ABOUT = {
+    northstar: "One sentence that says where the organisation is heading for the next five to ten years. Use it at the start of a strategy period, or when teams pull in different directions: every goal below it should point the same way.",
+    narrative: "The story of why we exist and where we are going, told before any numbers. It gives people a reason to care, so the goals that follow read as steps in a story rather than targets handed down.",
+    ogsm: "Objective, Goals, Strategies and Measures on one page per objective. It forces a strategy to fit on a single sheet, and makes every measure trace back to the objective it serves.",
+    okr: "Objectives with a few measurable key results, set for a quarter. Teams get focus and a plain way to see progress, as long as the key results describe outcomes rather than tasks.",
+    hoshin: "Breakthrough goals set at the top are translated level by level, and each level answers back before they are fixed: the catchball. The goals end up owned by the teams that carry them, not just received.",
+    outcome: "A goal describes a change in behaviour or result, not a list of things to deliver. Use it whenever a goal reads like a to-do list, and ask what will be different once it is done.",
+    frame: "Naming, out loud, what we will not do this year. During yearly planning, when everything seems to matter, the list of what stays out of the frame is often the most useful page.",
+    golf: "Put the big things in the jar first; the small ones fill the gaps. When the portfolio fills up with small work and the big bets keep waiting, it shows why the order of filling matters.",
+    intake: "Every new idea gets green, orange or red before it may enter the portfolio. It stands at the front door, so the portfolio only grows with work that serves a goal and has people to carry it.",
+    link: "A line from every initiative to the goal it serves. Initiatives without a line stand out at once, and so do the goals that nothing is working on.",
+    sort: "Every piece of work lands in one of five piles: run, change, explore, stop, or not now. Done at each portfolio review, it turns a long list into choices someone has actually made.",
+    wsjf: "Weighted shortest job first: do first what loses most value per week of waiting, divided by its size. When everything is urgent, it gives an order that everyone can follow, and argue with.",
+    tshirt: "S, M, L or XL instead of precise estimates. Early on, when exact numbers would be false precision, sizes are enough to compare the work and fill a quarter.",
+    nnl: "A rolling roadmap in three horizons, Now, Next and Later, instead of dates. When the roadmap is full of dates nobody believes, it shows the order without promising the day.",
+    vsm: "Lean’s way of drawing how value flows to the customer, step by step, with the waiting in between. When work is slow and nobody can see where it waits, the map shows it.",
+    sipoc: "Suppliers, Inputs, Process, Outputs and Customers on one line. In an hour, a group agrees where a process begins and ends, before anyone starts to improve it.",
+    service: "The customer’s journey above the line, and the work that makes it happen below it. When the customer feels the friction but the cause sits behind the scenes, it connects the two.",
+    leak: "Find where value leaks from the stream and say it in one sentence: because, who, so. When everyone senses the problem but describes it differently, that sentence becomes the shared version.",
+    layers: "TOGAF’s three layers: what the business must be able to do, the data it creates, and the systems behind it. When a change touches processes, data and systems at once, it shows them together.",
+    cap: "What the organisation must be able to do, independent of who does it or which system supports it. It stays put while reorganisations and new systems keep reshuffling the same work.",
+    links: "Four systems have six possible links; seven have twenty-one. When the landscape grew one integration at a time, counting the hand-offs shows where the cost and the fragility come from.",
+    core: "Mark what is differentiation (gold) and what may come off the shelf (white). Before every build-or-buy decision, it keeps your own people on what makes you different.",
+    pot: "One pot of people, money and technology, split on purpose between Run and Change. Decide the split during budgeting, before run quietly takes it all.",
+    capacity: "Two questions before any commitment: can we do it at all, and do we have the hours? It checks a plan against the people who would carry it, before anything is promised.",
+    bbb: "For every need: build it into the organisation, buy it, or borrow it from a partner. Whenever a gap shows up in skills, tools or people, it makes that choice explicit.",
+    five: "Five questions to the means: the leak, action or recurring, who fits, what holds them back, and what capacity to add. When a value leak is found, they turn it into a job someone can do.",
+    bcase: "A business case in three scenarios, conservative, realistic and ultimate, with payback in quarters. When an investment must be decided, it shows the range instead of one number that hides the risk.",
+    runchange: "Today’s work is steered per department; tomorrow’s is built in teams across departments. When the same people are asked to keep things running and to build what is next, it separates the two on purpose.",
+    topo: "Skelton and Pais: four team types (stream-aligned, platform, enabling, complicated subsystem) and three ways to work together. When teams wait on each other more than they work, it redraws who owns what.",
+    pom: "Empowered product teams own an outcome, discover what works and are funded as a team, not per project. The team, and what it learned, stays after the first release.",
+    conway: "Systems copy the communication lines of the organisation that builds them. Before redesigning systems, look at the teams that will build them, or the old structure returns in the new design.",
+    p2p: "Mik Kersten: stop funding temporary projects, fund lasting value streams and measure how work flows through them. It ends the restart of the same work with every new project budget.",
+    dual: "Kotter: a reliable hierarchy for today next to a fast network for change. When the hierarchy is good at today and slow at tomorrow, the network gives change its own lane.",
+    basecamp: "One board for all the work: Goals, Backlog, This week, Doing, Done. When work is spread over many tools and nobody sees the whole, it puts everything in one view.",
+    wip: "At most three cards in Doing per person. When everyone is busy and little gets finished, limiting what is started is the fastest way to finish more.",
+    cadence: "Thirty minutes a week, half a day a quarter, half a day a year. From the first week, every decision has a fixed place, so none of them has to wait for a crisis.",
+    dolphin: "Surface often to breathe and check the course, instead of diving for months. In long programmes that vanish between reports, short surfacings keep the course honest.",
+    gate: "Every quarter, each piece of work gets one of three answers: continue, adjust or stop. Stopping becomes a normal decision with its own moment.",
+    pdca: "Deming’s learning loop: plan, do, check, act. Run in every cycle, it makes each round learn from the last one instead of repeating it.",
+    buildup: "Inform before you ask, and take the smaller decisions before the big one. Before a decision that needs many people behind it, it builds the support step by step.",
+    complex: "The bigger you grow, the more time goes to complexity and the less to adding value. When growth adds effort faster than value, it is the sign to simplify before adding more.",
+    stoprule: "In new territory: what we want to learn by when, and when we stop. It lets a team explore something whose outcome nobody knows, without it running on forever.",
+  };
 
-  const LABELS = {   // headings inside the side panels
+  // CONNECTS: per part (p b m o r, r = Run and Change), one short paragraph on how it connects to the other parts; on the Backstage page under the pass text,
+  // "How it connects" (Maarten: the framework is a web, not a chain). DRAFT, Maarten 2 Dec 2026 (Blueprint's first sentence is his): to check with Kai.
+  const CONNECTS = {
+    p: "Plan sets the goals the Blueprint designs for, and each round of design makes those goals sharper. Means shows how many goals really fit, and Orchestration checks every quarter whether the work still moves them.",
+    b: "Blueprint and Plan sharpen each other: each round of design makes the goals clearer, and the goals decide what to design next. Means builds, buys or borrows what the design asks for, and Orchestration shapes its teams around the value streams.",
+    m: "Means is what Plan and Blueprint draw on: the goals ask for people and money, the design says what to build, buy or borrow. Orchestration decides where the means go when run and change need the same people.",
+    o: "Orchestration keeps Plan, Blueprint and Means in step: it checks whether the work still moves the goals, shapes the teams around the Blueprint’s value streams, and decides who gets the people when run and change collide.",
+    r: "Run and Change carry out what Plan, Blueprint and Means set up: change builds the next goals as designed, run shows whether the last ones paid off. Orchestration keeps both on one rhythm, so new work lands without breaking today’s.",
+  };
+
+  // BACKSTAGE: the full-screen page behind the "Backstage" button in every problem and framework-part panel. The page is public;
+  // the Backstage pass (the paid part: how each method plays in the framework, how we would tackle a problem) opens with a password.
+  // Those texts are encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
+  const BACKSTAGE = { label: "Backstage", pass: "Backstage pass", passOn: "Pass active", passIn: "You’re in. Every text behind the pass is open, for this visit.",
+    lock: "How each method plays in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
+    ask: "No pass yet?", askLink: "Ask for one", askSubject: "Backstage pass",
+    lockMethod: "How it plays in the framework", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
+
+  const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
+    playsIn: "Plays in", when: "When you use it", connects: "How it connects", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
   };

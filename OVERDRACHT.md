@@ -6,6 +6,38 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.4 – 2 december 2026 – Maarten
+
+**Wat is veranderd**
+- Backstage (de pagina achter de knop Backstage bij een probleem of framework-deel) is opnieuw ontworpen. Eén vlak van mat glas, zonder dividers, met één vaste reeks afstanden.
+- Bovenbalk: links "Backstage", dan de tabs per deel (een streepje schuift mee naar de gekozen tab), rechts de knop "Backstage pass". Die opent een klein venster met het wachtwoord en "Ask for one" (mail). De pass staat niet meer in de rechterkolom.
+- Elke tab opent met het deel: het label, de vraag als titel en een schuine subtekst. Blueprint: "What has to change?" met een eigen subtekst. Die vraag staat ook in het Blueprint-paneel bij de problemen.
+- Links het plaatje met de methodes per stap eronder. Bij Plan staat elke kolom onder zijn stap; op lage schermen worden het rijen. Het bovenste deel past op een desktopscherm met de balk in beeld (gemeten tot 1440×790).
+- Rechts de gekozen methode: één alinea (nieuw, per methode) die doorloopt in het begin van de pass-tekst en dan vervaagt, met een slotregel. Onderaan "How it connects" en "Problems it helps solve". Een probleem aanklikken zet het als lens bovenaan de pagina, en de delen die het oplossen krijgen een stipje in de tabs.
+- Blueprint-plaatje nieuw: domeinen als kolommen, value streams als pijlvormige boxen, capabilities A tot E met bewegende proceslijnen. Wijs een capability aan en hij klapt open met Process, Data en Tech. "Stand out" heet nu "differentiation".
+- Scripts: `bron/backstage/encrypt.py` schrijft per tekst een openbare voorproef van 60 woorden. `bron/backstage/teasers.py` voegt die toe aan het bestaande `site/backstage.json` met alleen het wachtwoord.
+- De v1.3 van Kai zit erin (samengevoegd, één conflict in de stylesheet opgelost).
+
+**Waarom**
+- De Backstage pass is het betaalde deel en hoort als duidelijke knop bovenin, niet tussen de inhoud.
+- De rechterkolom krijgt zo ruimte voor uitleg over de methode, hoe het deel samenhangt met de rest, en de problemen.
+- Rustiger en duidelijker: ruimte in plaats van lijnen, alles in één scherm.
+
+**Hoe bekijk je het**
+- Branch `maarten/werk`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/werk/index.html (ververs hard).
+- Klik 10 (problemen), klik een framework-deel aan en dan Backstage. Probeer de tabs, de Backstage pass, een probleem onderaan, en bij Blueprint de capabilities.
+
+**Wat is nog open**
+- Concepten van Maarten, te checken: de uitleg per methode (`ABOUT`), "How it connects" (`CONNECTS`, de zin van Blueprint is van Maarten), de vraag bij Run and Change, en de voorbeeldindeling van het Blueprint-plaatje (`BLUEPRINT_MAP`). Alles in `bron/site/content.js`.
+- De vervagende pass-tekst toont nu alleen de openbare uitleg. Met het wachtwoord: `BACKSTAGE_PASSWORD=... python3 bron/backstage/teasers.py && python3 bron/build.py`. Let op: de eerste 60 woorden van elke pass-tekst worden dan openbaar, ook in deze publieke repo. Eerst samen besluiten.
+- Gezien in v1.3: op de telefoon ligt het vraagje "Sound on?" over de knop Backstage van de verhaalkaart.
+- Na de merge: tag v1.4 (en v1.2, v1.3 als die er nog niet zijn).
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.3 – 2 december 2026 – Kai
 
 **Wat is veranderd**
