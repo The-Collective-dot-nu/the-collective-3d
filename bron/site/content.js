@@ -83,7 +83,6 @@
   const BLUEPRINT_MAP = {
     domains: ["Domain 1", "Domain 2", "Domain 3", "Domain 4"], streams: [["Value", "stream 1"], ["Value", "stream 2"], ["Value", "stream 3"], ["Value", "stream 4"]],
     layers: ["Process", "Data", "Tech"],
-    hint: "Point at a capability to see the process, data and tech inside it.",
     caps: [{ id: "a", n: "Capability A", col: 0, rows: [0, 1], gold: true }, { id: "b", n: "Capability B", col: 1, rows: [1, 2] }, { id: "c", n: "Capability C", col: 2, rows: [1, 1], gold: true },
       { id: "d", n: "Capability D", col: 2, rows: [2, 2] }, { id: "e", n: "Capability E", col: 3, rows: [3, 3] }],
     sequence: ["a", "b", "c", "d", "e"],   // the process runs through the capabilities in this order: one line from each to the next

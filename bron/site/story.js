@@ -550,10 +550,10 @@
       out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
       out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => { const y = ry(j), m = rc(j);
         return `<rect class="vs" x="${X0}" y="${y}" width="${cx(3) + CW - X0}" height="${RH}" rx="5"/><path class="vsa" d="M0 ${y + 3}H64L74 ${m}L64 ${y + RH - 3}H0L7 ${m}z"/><text class="lbl vsl" x="12" y="${m - 2}">${esc(n[0])}</text><text class="lbl vsl" x="12" y="${m + 9}">${esc(n[1])}</text>`; }).join("")}</g>`);   // value streams: arrow-shaped boxes at the side, a band across
-      let L = B.sequence.slice(1).map((id, k) => { const f = B.sequence[k], a = box(at(f)), b = box(at(id)), ay = a.y + a.h / 2, by = b.y + b.h / 2; let d, tip;   // sequential process lines: each capability hands on to the next
-        if (at(id).col === at(f).col) { const x = a.x + a.w / 2; d = `M${x} ${a.y + a.h}V${b.y - 5}`; tip = `M${x - 4} ${b.y - 6}L${x} ${b.y - 1}L${x + 4} ${b.y - 6}z`; }
-        else { const mx = (a.x + a.w + b.x) / 2; d = `M${a.x + a.w} ${ay}H${mx}V${by}H${b.x - 5}`; tip = `M${b.x - 6} ${by - 4}L${b.x - 1} ${by}L${b.x - 6} ${by + 4}z`; }
-        return `<g class="flow" data-from="${f}" data-to="${id}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/></g>`; }).join("");
+      let L = B.sequence.slice(1).map((id, k) => { const f = B.sequence[k], a = box(at(f)), b = box(at(id)), ay = a.y + a.h / 2, by = b.y + b.h / 2; let d;   // sequential process lines: each capability hands on to the next
+        if (at(id).col === at(f).col) { const x = a.x + a.w / 2; d = `M${x} ${a.y + a.h}V${b.y}`; }
+        else { const mx = (a.x + a.w + b.x) / 2; d = `M${a.x + a.w} ${ay}H${mx}V${by}H${b.x}`; }
+        return `<g class="flow" data-from="${f}" data-to="${id}"><path class="flow__line" d="${d}"/></g>`; }).join("");   // moving lines, like Plan's: the movement shows the direction
       L += B.caps.map(c => { const r = box(c);
         return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/><text class="lbl" x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 3}" text-anchor="middle">${esc(c.n)}</text></g>`; }).join("");
       out.push(`<g class="ts" data-st="layers"><rect class="halo" rx="6"/>${L}</g>`);
@@ -661,7 +661,6 @@
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>`}</div>
-          ${key === "b" ? `<p class="inst__hint score__hint">${esc(BLUEPRINT_MAP.hint)}</p>` : ""}
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
       </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
