@@ -544,20 +544,21 @@
       g("goals", 92, 0, 72, 236, G.map(y => nd(104, y - 12, 48, 24, "Goal")).join(""), 128, 18);
       g("initiatives", 200, 0, 64, 236, I.map(([y, gs, , r, syn]) => gs.length ? `<circle class="nd${syn ? " is-hl" : ""}" cx="232" cy="${y}" r="${r}"/>` : `<circle class="orph" cx="232" cy="${y}" r="${r}"/>`).join(""), 232, 18);
       g("choose", 302, 0, 96, 236, B.map(([y, n], i) => nd(312, y - 13, 76, 26, n, i === 3 ? "stroke:rgb(241 64 11 / .55)" : "")).join(""), 350, 18);
-    } else if (key === "b") {   // Maarten: functional domains across, value streams down, capabilities spread over them; pointing at one unfolds its process, data, need and tech
-      const B = BLUEPRINT_MAP, X0 = 80, CW = 76, CG = 4, Y0 = 24, RH = 40, RG = 4, cx = i => X0 + i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2;
-      const box = c => { const x = cx(c.col) + 6, y = ry(c.rows[0]) + 6; return { x, y, w: CW - 12, h: ry(c.rows[1]) + RH - 6 - y }; }, at = id => B.caps.find(c => c.id === id);
-      out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
-      out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => `<rect class="vs" x="0" y="${ry(j)}" width="${cx(3) + CW}" height="${RH}" rx="5"/><text class="stn sm" x="8" y="${rc(j) - 2}">${esc(n[0].toUpperCase())}</text><text class="stn sm" x="8" y="${rc(j) + 9}">${esc(n[1].toUpperCase())}</text>`).join("")}</g>`);
-      let L = B.flows.map(f => { const a = box(at(f.from)), b = box(at(f.to)), c = at(f.from), t = at(f.to); let d, tip, lx, ly, sx, sy;
-        if (f.route === "right-down") { sx = a.x + a.w; sy = rc(c.rows[0]); const tx = b.x + b.w / 2; d = `M${sx} ${sy}H${tx}V${b.y - 5}`; tip = `M${tx - 4} ${b.y - 6}L${tx} ${b.y - 1}L${tx + 4} ${b.y - 6}z`; lx = sx + 9; ly = sy - 5; }
-        else { sx = a.x + a.w / 2; sy = a.y + a.h; const ty = rc(t.rows[0]); d = `M${sx} ${sy}V${ty}H${b.x - 5}`; tip = `M${b.x - 6} ${ty - 4}L${b.x - 1} ${ty}L${b.x - 6} ${ty + 4}z`; lx = sx + 8; ly = ty - 5; }
-        return `<g class="flow" data-from="${f.from}" data-to="${f.to}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/><circle class="flow__port" cx="${sx}" cy="${sy}" r="3"/><text class="flow__lbl" x="${lx}" y="${ly}">${esc(f.label)}</text></g>`; }).join("");
-      L += B.caps.map(c => { const r = box(c), mid = r.y + r.h / 2;
-        return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n.join(" "))}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/><text class="lbl" x="${r.x + r.w / 2}" y="${mid - 2}" text-anchor="middle">${esc(c.n[0])}</text><text class="lbl" x="${r.x + r.w / 2}" y="${mid + 9}" text-anchor="middle">${esc(c.n[1])}</text></g>`; }).join("");
+    } else if (key === "b") {   // Maarten: functional domains across, value streams as arrows, capabilities over them, no names; pressing one draws lines to its process, data and tech
+      const B = BLUEPRINT_MAP, CW = 64, CG = 4, Y0 = 26, RH = 36, RG = 6, W = 4 * CW + 3 * CG, cx = i => i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2, BOT = ry(3) + RH + 4;
+      const box = c => { const x = cx(c.col) + 8, y = ry(c.rows[0]) + 7; return { x, y, w: CW - 16, h: ry(c.rows[1]) + RH - 7 - y }; }, at = id => B.caps.find(c => c.id === id);
+      out.push(`<text class="stn sm" x="${W / 2}" y="8" text-anchor="middle">${esc(B.domains.toUpperCase())}</text>` + [0, 1, 2, 3].map(i => `<rect class="dom" x="${cx(i)}" y="14" width="${CW}" height="${BOT - 14}" rx="5"/>`).join(""));   // the domains: always there
+      out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${[0, 1, 2, 3].map(j => { const y = ry(j), m = rc(j); return `<path class="vs" d="M-4 ${y}H${W - 6}L${W + 6} ${m}L${W - 6} ${y + RH}H-4L4 ${m}z"/>`; }).join("")}</g>`);   // value streams: arrows across every domain
+      let L = B.flows.map(f => { const a = box(at(f.from)), b = box(at(f.to)), c = at(f.from), t = at(f.to); let d, tip, sx, sy;
+        if (f.route === "right-down") { sx = a.x + a.w; sy = rc(c.rows[0]); const tx = b.x + b.w / 2; d = `M${sx} ${sy}H${tx}V${b.y - 5}`; tip = `M${tx - 4} ${b.y - 6}L${tx} ${b.y - 1}L${tx + 4} ${b.y - 6}z`; }
+        else { sx = a.x + a.w / 2; sy = a.y + a.h; const ty = rc(t.rows[0]); d = `M${sx} ${sy}V${ty}H${b.x - 5}`; tip = `M${b.x - 6} ${ty - 4}L${b.x - 1} ${ty}L${b.x - 6} ${ty + 4}z`; }
+        return `<g class="flow" data-from="${f.from}" data-to="${f.to}"><path class="flow__line" d="${d}"/><path class="flow__tip" d="${tip}"/><circle class="flow__port" cx="${sx}" cy="${sy}" r="3"/></g>`; }).join("");
+      const LX = W + 34, LW = 400 - LX, LH = 30, LG = 14, LY0 = (Y0 + BOT) / 2 - (3 * LH + 2 * LG) / 2;   // the three layers, right of the domains
+      L += `<g class="bplinks"></g>` + B.caps.map(c => { const r = box(c); return `<g class="cap${c.gold ? " is-gold" : ""}" data-cap="${c.id}" tabindex="0" role="button" aria-label="Capability"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="5"/></g>`; }).join("");
+      L += B.layers.map((n, i) => { const y = LY0 + i * (LH + LG); return `<g class="layer" data-layer="${i}"><rect x="${LX}" y="${y}" width="${LW}" height="${LH}" rx="5"/><text class="stn sm" x="${LX + LW / 2}" y="${y + LH / 2 + 3}" text-anchor="middle">${esc(n.toUpperCase())}</text></g>`; }).join("");
       out.push(`<g class="ts" data-st="layers"><rect class="halo" rx="6"/>${L}</g>`);
-      const ly = ry(4) + 14;
-      out.push(`<g class="ts" data-st="choice"><rect class="halo" rx="6"/><text class="stn sm" x="8" y="${ly + 7}">CHOICE</text><rect class="cell is-gold" x="${X0}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${X0 + 18}" y="${ly + 7}">differentiation: build</text><rect class="cell" x="${cx(2)}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${cx(2) + 18}" y="${ly + 7}">standard: off the shelf</text></g>`);
+      const ly = BOT + 16;
+      out.push(`<g class="ts" data-st="choice"><rect class="halo" rx="6"/><rect class="cell is-gold" x="0" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="18" y="${ly + 7}">differentiation: build</text><rect class="cell" x="${cx(2)}" y="${ly - 3}" width="12" height="12" rx="2"/><text class="lbl" x="${cx(2) + 18}" y="${ly + 7}">standard: off the shelf</text></g>`);
     } else if (key === "m") {
       let pot = `<text class="stn sm" x="300" y="22" text-anchor="middle">RUN | CHANGE</text>`; [["People", .7], ["Skills", .6], ["Tools", .75], ["Money", .8], ["Partners", .45]].forEach(([n, r], j) => { const y = 32 + j * 20; pot += `<text class="lbl" x="118" y="${y + 10}">${n}</text><rect class="pot-run" x="186" y="${y}" width="${(208 * r - 2).toFixed(0)}" height="12" rx="2"/><rect class="pot-change" x="${(186 + 208 * r).toFixed(0)}" y="${y}" width="${(208 * (1 - r)).toFixed(0)}" height="12" rx="2"/>`; });
       g("pot", 4, 4, 392, 128, pot, 12, 22, "start");
@@ -658,7 +659,7 @@
     body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
-          <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" role="group" aria-label="Blueprint: capabilities across functions and value streams">${instSVG(key)}</svg><div class="bpcard" aria-live="polite"></div>` : `<svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>`}</div>
+          <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>`}</div>
           ${key === "b" ? `<p class="inst__hint score__hint">${esc(BLUEPRINT_MAP.hint)}</p>` : ""}
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
@@ -725,27 +726,20 @@
     const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
     if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
   door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
-  /* the Blueprint picture (Maarten): pointing at a capability lights it and its flows, and a card beside it unfolds process, data, need and tech, one by one */
+  /* the Blueprint picture (Maarten): pressing a capability lights it and its flows, and draws lines to the process, data and tech blocks, one by one */
   let capOn = null;
   function capShow(g) {
     if (g === capOn) return; capHide(); if (!g) return; capOn = g;
-    const svg = g.ownerSVGElement, wrap = svg.parentNode, card = wrap.querySelector(".bpcard"), C = BLUEPRINT_MAP.caps.find(c => c.id === g.dataset.cap);
-    svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === C.id || f.dataset.to === C.id));
-    card.innerHTML = `<p class="bpcard__name">${esc(C.n.join(" "))}</p>` + BLUEPRINT_MAP.layers.map(([k, n], i) => `<div class="bpcard__row" style="--i:${i}"><span class="bpcard__k">${esc(n)}</span><span class="bpcard__v">${esc(C[k])}</span></div>`).join("");
-    const wr = wrap.getBoundingClientRect(), cr = g.getBoundingClientRect(), right = cr.left + cr.width / 2 < wr.left + wr.width / 2;   // the card stands on the other half of the picture
-    card.classList.toggle("is-right", right); card.classList.add("is-shown", "is-measure");
-    const top = Math.max(0, Math.min(cr.top - wr.top, wr.height - card.offsetHeight)); card.classList.remove("is-measure"); card.style.top = top + "px";   // placed for its full height, then it grows
-    requestAnimationFrame(() => card.classList.add("is-on"));
+    const svg = g.ownerSVGElement, r = g.querySelector("rect"), x = +r.getAttribute("x") + +r.getAttribute("width"), y = +r.getAttribute("y") + +r.getAttribute("height") / 2, links = svg.querySelector(".bplinks");
+    svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === g.dataset.cap || f.dataset.to === g.dataset.cap));
+    links.innerHTML = [...svg.querySelectorAll(".layer rect")].map((b, i) => { const bx = +b.getAttribute("x"), by = +b.getAttribute("y") + +b.getAttribute("height") / 2, k = Math.max(24, (bx - x) / 2);
+      return `<path class="bplink" style="--i:${i}" pathLength="1" d="M${x} ${y}C${x + k} ${y} ${bx - k} ${by} ${bx} ${by}"/>`; }).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("is-linked")));   // the lines draw themselves; each block lights as its line arrives
   }
-  function capHide() { if (!capOn) return; const svg = capOn.ownerSVGElement, card = svg.parentNode.querySelector(".bpcard");
-    svg.classList.remove("has-cap"); capOn.classList.remove("is-on"); svg.querySelectorAll(".flow.is-on").forEach(f => f.classList.remove("is-on")); card.classList.remove("is-on", "is-shown"); capOn = null; }
-  let lastTouch = -1e9; const byMouse = e => e.pointerType === "mouse" && performance.now() - lastTouch > 900;   // after a tap the browser sends mouse events of its own: they must not hide the card again
-  door.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") lastTouch = performance.now(); }, true);
-  door.addEventListener("pointerover", e => { if (byMouse(e)) capShow(e.target.closest(".cap")); });
-  door.addEventListener("pointerout", e => { if (byMouse(e) && capOn && !(e.relatedTarget && capOn.contains(e.relatedTarget))) capHide(); });
-  door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { if (g !== capOn) capShow(g); return; } if (capOn && !e.target.closest(".bpcard")) capHide(); });   // phones: a tap shows it, a tap elsewhere hides it
-  door.addEventListener("focusin", e => { const g = e.target.closest(".cap"); if (g) capShow(g); });
-  door.addEventListener("focusout", e => { if (capOn && e.target === capOn) capHide(); });
+  function capHide() { if (!capOn) return; const svg = capOn.ownerSVGElement;
+    svg.classList.remove("has-cap", "is-linked"); capOn.classList.remove("is-on"); svg.querySelectorAll(".flow.is-on").forEach(f => f.classList.remove("is-on")); svg.querySelector(".bplinks").innerHTML = ""; capOn = null; }
+  door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { g === capOn ? capHide() : capShow(g); return; } if (capOn && !e.target.closest(".inst__score")) capHide(); });   // a press shows it, a second press or a press elsewhere hides it
+  door.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".cap"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g === capOn ? capHide() : capShow(g); } });
   door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
     const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");

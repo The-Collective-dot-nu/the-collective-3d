@@ -77,32 +77,14 @@
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
   const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
 
-  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as rows, capabilities spread over them,
-  // and the data that flows between them. Pointing at a capability shows, one by one, the process, data, need and tech behind it (DRAFT examples, Maarten 2 Dec 2026).
-  // col: domain index; rows: [first, last] value stream; gold: differentiation (else standard). flows: route "right-down" (along the first row, then down) or "down-right".
+  // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows across them, capabilities
+  // over them and the data that flows between them, all without names. Pressing a capability draws lines to its process, data and tech, one by one.
+  // col: domain index (0-3); rows: [first, last] value stream (0-3); gold: differentiation (else standard). flows: route "right-down" or "down-right".
   const BLUEPRINT_MAP = {
-    domains: ["Purchasing", "Logistics", "Sales", "Finance"],
-    streams: [["Concept", "to market"], ["Procure", "to pay"], ["Order", "to cash"], ["Record", "to report"]],
-    layers: [["process", "Process"], ["data", "Data"], ["need", "Need"], ["tech", "Tech"]],
-    hint: "Point at a capability to see the process, data, need and tech behind it.",
-    caps: [
-      { id: "cost", n: ["Set cost", "price"], col: 0, rows: [0, 1], gold: true,
-        process: "Calculate the cost price per item from purchase price, freight and handling.", data: "Supplier prices, freight rates, the item master.",
-        need: "One cost price that purchasing, sales and finance all use.", tech: "ERP costing, fed by the supplier portal." },
-      { id: "stock", n: ["Manage", "stock"], col: 1, rows: [1, 2],
-        process: "Receive, store, count and issue goods.", data: "Stock levels and every stock movement, per location.",
-        need: "Know what is where, right now.", tech: "Warehouse management system and scanners." },
-      { id: "demand", n: ["Forecast", "demand"], col: 2, rows: [1, 1], gold: true,
-        process: "Turn sales history and plans into the expected demand per item.", data: "Sales history, promotions, seasons.",
-        need: "Buy enough, not too much.", tech: "A planning tool on top of the ERP." },
-      { id: "orders", n: ["Take", "orders"], col: 2, rows: [2, 2],
-        process: "Take, check and confirm customer orders.", data: "Customers, prices, available stock.",
-        need: "Promise only what we can deliver.", tech: "Webshop and order entry in the ERP." },
-      { id: "value", n: ["Value", "stock"], col: 3, rows: [3, 3],
-        process: "Value the stock for the books, every month.", data: "Cost prices times stock movements.",
-        need: "A stock value finance can sign off without manual fixes.", tech: "ERP finance, the monthly close." },
-    ],
-    flows: [{ from: "cost", to: "value", label: "cost price", route: "right-down" }, { from: "stock", to: "value", label: "stock movement", route: "down-right" }],
+    domains: "Functional domains", layers: ["Process", "Data", "Tech"],
+    hint: "Press a capability to see the process, data and tech behind it.",
+    caps: [{ id: "a", col: 0, rows: [0, 1], gold: true }, { id: "b", col: 1, rows: [1, 2] }, { id: "c", col: 2, rows: [1, 1], gold: true }, { id: "d", col: 2, rows: [2, 2] }, { id: "e", col: 3, rows: [3, 3] }],
+    flows: [{ from: "a", to: "e", route: "right-down" }, { from: "b", to: "e", route: "down-right" }],
   };
 
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.

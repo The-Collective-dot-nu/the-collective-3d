@@ -448,32 +448,31 @@ p, ul, h1, h2 { margin: 0; }
 /* the Blueprint picture (Maarten): domains across, value streams down, capabilities over them; a card unfolds what a capability runs on */
 .score { position: relative; }
 .inst__score .dom { fill: rgb(var(--rgb-paper) / .035); }
-.inst__score .vs { fill: rgb(var(--rgb-paper) / .04); }
+.inst__score .vs { fill: rgb(var(--rgb-paper) / .07); stroke: rgb(var(--rgb-paper) / .22); stroke-width: 1; stroke-linejoin: round; }   /* value streams: arrows across the domains */
 .inst__score .cap { cursor: pointer; outline: none; transition: opacity var(--dur-fast) ease; }
 .inst__score .cap rect { fill: rgb(var(--rgb-paper) / .08); stroke: rgb(var(--rgb-paper) / .35); stroke-width: 1; transition: stroke var(--dur-fast) ease, fill var(--dur-fast) ease; }
 .inst__score .cap.is-gold rect { fill: rgb(252 232 216 / .2); stroke: rgb(252 232 216 / .6); }
 .inst__score .cap:hover rect, .inst__score .cap.is-on rect, .inst__score .cap:focus-visible rect { stroke: var(--color-highlight); stroke-width: 1.6; }
+.inst__score .cap.is-on rect { fill: rgb(252 232 216 / .3); }
+.inst__score .layer rect { fill: transparent; stroke: rgb(var(--rgb-paper) / .25); stroke-dasharray: 3 3; transition: fill .4s ease, stroke .4s ease; }
+.inst__score .layer text { transition: fill .4s ease; }
+.inst__score .bplink { fill: none; stroke: var(--color-highlight); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.inst__score.is-linked .bplink { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--ease-out) calc(var(--i) * .28s); }   /* process, data, tech: one line after another */
+.inst__score.is-linked .layer rect { stroke: var(--color-highlight); stroke-dasharray: none; fill: rgb(252 232 216 / .14); }
+.inst__score.is-linked .layer text { fill: var(--color-highlight); }
+.inst__score.is-linked .layer[data-layer="0"] rect, .inst__score.is-linked .layer[data-layer="0"] text { transition-delay: .4s; }
+.inst__score.is-linked .layer[data-layer="1"] rect, .inst__score.is-linked .layer[data-layer="1"] text { transition-delay: .68s; }
+.inst__score.is-linked .layer[data-layer="2"] rect, .inst__score.is-linked .layer[data-layer="2"] text { transition-delay: .96s; }
 .inst__score.has-cap .cap:not(.is-on) { opacity: .45; }
-.inst__score.has-cap .ts[data-st="layers"] { opacity: 1; }   /* the capabilities stay lit while one is pointed at */
+.inst__score.has-cap .ts[data-st="layers"] { opacity: 1; }
+.inst__score.is-dim .ts[data-st="stream"]:not(.is-lit) { opacity: .55; }   /* the value stream arrows stay readable behind the capabilities */   /* the capabilities stay lit while one is pointed at */
 .inst__score .flow__line { fill: none; stroke: rgb(252 232 216 / .45); stroke-width: 1.2; transition: stroke var(--dur-fast) ease; }
 .inst__score .flow__tip { fill: rgb(252 232 216 / .45); transition: fill var(--dur-fast) ease; }
 .inst__score .flow__port { fill: var(--palette-shadow); stroke: rgb(252 232 216 / .6); stroke-width: 1.2; }
-.inst__score .flow__lbl { font: italic 400 9px var(--font-serif); fill: var(--color-text-muted); }
-.inst__score .flow.is-on .flow__line { stroke: var(--color-highlight); } .inst__score .flow.is-on .flow__tip { fill: var(--color-highlight); } .inst__score .flow.is-on .flow__lbl { fill: var(--color-highlight); }
+.inst__score .flow.is-on .flow__line { stroke: var(--color-highlight); } .inst__score .flow.is-on .flow__tip { fill: var(--color-highlight); }
 .inst__score.has-cap .flow:not(.is-on) { opacity: .35; }
 .score__hint { margin: calc(-1 * var(--s3) + var(--s1)) 0 var(--s3); font-size: .85rem; }
-.bpcard { position: absolute; z-index: 3; top: 0; left: 0; width: min(15.5rem, 52%); box-sizing: border-box; padding: var(--s2); border: 1px solid var(--color-line-soft); border-radius: 12px; background: rgb(28 16 12 / .94); box-shadow: var(--shadow-glass);
-  pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .4s var(--ease-out), visibility 0s linear .3s; }
-.bpcard.is-right { left: auto; right: 0; }
-.bpcard.is-shown { visibility: visible; } .bpcard.is-on { opacity: 1; transform: none; transition: opacity .3s ease, transform .4s var(--ease-out), visibility 0s; }
-.bpcard__name { margin: 0 0 var(--s1); font: 400 1rem/1.2 var(--font-serif); color: var(--color-text); }
-.bpcard__row { display: grid; gap: 2px; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(5px); }   /* the card grows with each row */
-.bpcard.is-measure .bpcard__row { max-height: none; padding-top: var(--s1); transition: none; }
-.bpcard.is-on .bpcard__row { max-height: 6em; padding-top: var(--s1); opacity: 1; transform: none; transition: max-height .45s var(--ease-out) calc(.1s + var(--i) * .2s), padding .45s var(--ease-out) calc(.1s + var(--i) * .2s), opacity .35s ease calc(.18s + var(--i) * .2s), transform .45s var(--ease-out) calc(.18s + var(--i) * .2s); }   /* process, data, need, tech: one after another */
-.bpcard__k { font: 500 .58rem/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); }
-.bpcard__v { font: 400 .72rem/1.45 var(--font-sans); color: var(--color-text); }
-@media (prefers-reduced-motion: reduce) { .bpcard, .bpcard__row, .bpcard.is-on .bpcard__row { transition: none; } }
-@media (max-width: 720px) { .bpcard { position: relative; top: 0 !important; width: 100%; margin-top: var(--s2); } .bpcard:not(.is-shown) { display: none; } .score__hint { margin-top: var(--s2); } }   /* phones: the card opens under the picture, in the flow of the page */
+@media (prefers-reduced-motion: reduce) { .inst__score.is-linked .bplink { transition: none; } }
 
 /* ---- Backstage (Kai, option B; Maarten 2 Dec 2026): the card unfolds into a full-screen page (clip-path from the card's rectangle). A bar on top (Backstage, the part tabs,
    the Backstage pass, the cross); per tab the repertoire left and the chosen method right, below how the part plays with the others and the problems it helps solve ---- */
@@ -517,9 +516,9 @@ p, ul, h1, h2 { margin: 0; }
 @keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s4) clamp(24px, 4vw, 64px); align-items: start; }
 .door__head { margin-bottom: var(--s4); min-height: calc(var(--text-ui) + var(--s2) + 1.1 * clamp(1.7rem, 3vw, 2.4rem) + var(--s1) + 2.6rem); }   /* room for a one-line title and a two-line sub on every tab, so every picture starts on the same line */
-.door__kicker { margin: 0 0 var(--s2); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-highlight); }
+.door__kicker { margin: 0 0 var(--s1); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-highlight); }
 .door__title { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-serif); text-wrap: balance; }
-.door__sub { margin-top: var(--s1); max-width: 40rem; }   /* the italic line right under the title */
+.door__sub { margin-top: var(--s2); max-width: 40rem; }   /* the italic line right under the title */
 .door__groups { display: grid; }   /* the methods, grouped by the stage they play in */
 .door__groups--cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; max-width: 40rem; }   /* Plan: one column under each stage of the picture */
 .door__groups--cols .door__glabel { display: none; }   /* the picture's own column names stand right above */
