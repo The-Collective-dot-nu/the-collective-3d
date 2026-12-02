@@ -242,20 +242,15 @@
     stoprule: "In new territory: what we want to learn by when, and when we stop. It lets a team explore something whose outcome nobody knows, without it running on forever.",
   };
 
-  // DUETS: the framework is a web, not a chain (Maarten): for every pair of parts, how one shapes the other, both ways (xy: x on y, yx: y on x).
-  // Shown on the Backstage page under "Connects with"; part keys p b m o r (r = Run and Change). DRAFT, Maarten 2 Dec 2026: to check with Kai.
-  const DUETS = [
-    { x: "p", y: "b", xy: "Each goal lands in the blueprint as a capability or value stream that has to change.", yx: "The blueprint shows a goal touches seven systems; the plan moves it from Now to Later." },
-    { x: "p", y: "m", xy: "The plan says what we want to play; the means show how many hands that takes.", yx: "Half the people are tied up in run, so the plan picks fewer goals instead of thinner ones." },
-    { x: "p", y: "o", xy: "Every quarter gate asks the plan’s question: did the number move?", yx: "Orchestration stops work that moves no goal, and the plan gets its room back." },
-    { x: "p", y: "r", xy: "The Now pile of the plan becomes this season’s change work.", yx: "What Run measures every day tells the plan whether its goals were the right ones." },
-    { x: "b", y: "m", xy: "Gold in the blueprint means build and keep your own people; white means buy.", yx: "The systems you already own limit what the blueprint can promise this year." },
-    { x: "b", y: "o", xy: "Teams are shaped around the value streams in the blueprint, not the other way round.", yx: "Orchestration sees two teams keep waiting on each other; the blueprint redraws the line between them." },
-    { x: "b", y: "r", xy: "The value leak in the blueprint becomes the first job of a change team.", yx: "Every change that lands in Run updates the blueprint, so the map stays true." },
-    { x: "m", y: "o", xy: "Two teams need the same three people; orchestration decides who gets them this quarter.", yx: "Orchestration protects a fixed share of the means for change, so run cannot quietly take it all." },
-    { x: "m", y: "r", xy: "One pot, split on purpose: so much for tonight’s concert, so much for next season.", yx: "A change that lands in Run frees the people and money the old way used." },
-    { x: "o", y: "r", xy: "Run is steered per function, change per stream; orchestration keeps both on one clock.", yx: "When a new release hits Run hard, orchestration slows the next one down." },
-  ];
+  // CONNECTS: per part (p b m o r, r = Run and Change), one short paragraph on how it connects to the other parts; on the Backstage page under the pass text,
+  // "How it connects" (Maarten: the framework is a web, not a chain). DRAFT, Maarten 2 Dec 2026 (Blueprint's first sentence is his): to check with Kai.
+  const CONNECTS = {
+    p: "Plan sets the goals the Blueprint designs for, and each round of design makes those goals sharper. Means shows how many goals really fit, and Orchestration checks every quarter whether the work still moves them.",
+    b: "Blueprint and Plan sharpen each other: each round of design makes the goals clearer, and the goals decide what to design next. Means builds, buys or borrows what the design asks for, and Orchestration shapes its teams around the value streams.",
+    m: "Means is what Plan and Blueprint draw on: the goals ask for people and money, the design says what to build, buy or borrow. Orchestration decides where the means go when run and change need the same people.",
+    o: "Orchestration keeps Plan, Blueprint and Means in step: it checks whether the work still moves the goals, shapes the teams around the Blueprint’s value streams, and decides who gets the people when run and change collide.",
+    r: "Run and Change carry out what Plan, Blueprint and Means set up: change builds the next goals as designed, run shows whether the last ones paid off. Orchestration keeps both on one rhythm, so new work lands without breaking today’s.",
+  };
 
   // BACKSTAGE: the full-screen page behind the "Backstage" button in every problem and framework-part panel. The page is public;
   // the Backstage pass (the paid part: how each method plays in the framework, how we would tackle a problem) opens with a password.
@@ -268,5 +263,5 @@
   const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
-    playsIn: "Plays in", when: "When you use it", connects: "Connects with", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
+    playsIn: "Plays in", when: "When you use it", connects: "How it connects", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
   };

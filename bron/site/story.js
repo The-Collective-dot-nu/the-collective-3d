@@ -601,8 +601,8 @@
       deep.dataset.i = box.dataset.sel; try { const T = await bsOpen(bs.key, item); deep.innerHTML = T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
   /* ---------- Backstage (Kai, option B; Maarten 2 Dec 2026): a panel's button unfolds into a full-screen page. On top a bar: "Backstage", the part tabs, the Backstage pass
-     (the paid part: a button with a small window for the password) and the close cross. A tab: the repertoire (picture and methods) left, the chosen method right
-     (what, where it plays, when you use it); below, how the part plays with the others (DUETS: a web, not a chain) and the problems it helps solve.
+     (the paid part: a button with a small window for the password) and the close cross. A tab: the part's question, then the repertoire (picture and methods) left;
+     right the chosen method (a paragraph running into the pass text, fading out), how the part connects to the others (CONNECTS) and the problems it helps solve.
      A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
   const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
@@ -637,20 +637,11 @@
       <h2 class="lens__title">${esc(P.line)}</h2><p class="drawer__text">${esc(P.solve)}</p>
       <div class="lens__in"><span class="lens__label">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(t => `<button type="button" class="lens__part${t === doorTab ? " is-here" : ""}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
       ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
-  function duetsHTML(t) {   // the four parts this one plays with, each both ways; hovering a row lights that part in the small figure
-    const rows = DUETS.filter(d => d.x === t || d.y === t).map(d => { const o = d.x === t ? d.y : d.x, out = d.x === t ? d.xy : d.yx, back = d.x === t ? d.yx : d.xy;
-      return `<li class="duet" data-duet="${o}"><button type="button" class="duet__part" data-door-tab="${o}">${esc(PART_TAB_NAME[o])}<span aria-hidden="true">&rarr;</span></button>
-        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[t])} shapes ${esc(PART_TAB_NAME[o])}">&rarr;</span>${esc(out)}</p>
-        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[o])} shapes ${esc(PART_TAB_NAME[t])}">&larr;</span>${esc(back)}</p></li>`; }).join("");
-    return `<section class="door__duets"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><div class="duets"><div class="compass duets__fig" aria-hidden="true">${COMPASS_SVG}</div><ul class="duets__list">${rows}</ul></div></section>`; }
-  function probsHTML(t) { const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
-    return `<section class="door__probs"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
+  function connectHTML(t) {   // the right column, under the pass: how this part connects to the others, and the problems it helps solve (a click makes one the lens)
+    const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
+    return `<section class="door__more"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>
+      <section class="door__more"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
       `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
-  function duetLight(o) {   // the small figure: this part bright, the others half; the part of the row under the pointer joins it
-    const fig = door.querySelector(".duets__fig"); if (!fig) return; const here = keysOf(doorTab), pair = o ? keysOf(o) : [];
-    fig.querySelectorAll(".k").forEach(g => g.setAttribute("class", "k " + (here.includes(g.dataset.k) ? "is-now" : pair.includes(g.dataset.k) ? "is-now is-pair" : "is-seen")));
-    door.querySelectorAll(".duet").forEach(li => li.classList.toggle("is-lit", li.dataset.duet === o));
-  }
   function doorFill(t) {
     capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { b.setAttribute("aria-selected", b.dataset.doorTab === t); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); });
@@ -662,9 +653,9 @@
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
-        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
-      </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
-    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); duetLight(null);
+        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
+      </div>`;
+    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); fitCols();
     const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
@@ -677,13 +668,19 @@
   function fitView(svg) {   // every picture starts at the top of its box and fills its width, so all tabs share one line for the picture and the right column (Maarten)
     const b = svg.getBBox();   // the light fields included: their edges stand on the column's edges
     if (b.width && b.height) svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}`);
+    if (b.width && b.height) svg.closest(".door__main").style.setProperty("--ar", (b.width / b.height).toFixed(4));   // the picture's shape, so CSS can size it (and Plan's columns under it) to the screen
   }
   function inkTo(slide) {   // the one line under the tabs slides to the chosen tab (Maarten); on opening it is simply there
     const tabs = door.querySelector(".door__tabs"), b = tabs.querySelector('[aria-selected="true"]'), ink = tabs.querySelector(".door__ink"); if (!b) return;
     ink.classList.toggle("is-still", !slide || reduceMQ.matches); ink.style.width = b.offsetWidth + "px"; ink.style.transform = `translateX(${b.offsetLeft}px)`;
     if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - 24, behavior: slide ? "smooth" : "auto" });   // phones: the chosen tab scrolls into the row
   }
-  addEventListener("resize", () => { if (door.classList.contains("is-on")) inkTo(false); });
+  function fitCols() {   // Plan: methods in columns under a full-width picture where the screen is high enough, else in rows under a smaller picture (Maarten: it must all fit)
+    const g = door.querySelector(".door__groups--cols"); if (!g) return; g.classList.remove("is-rows"); if (innerWidth <= 720) return;
+    const bottom = door.querySelector(".door__grid").getBoundingClientRect().bottom + doorScroll.scrollTop;
+    if (bottom > innerHeight - 16) g.classList.add("is-rows");
+  }
+  addEventListener("resize", () => { if (door.classList.contains("is-on")) { inkTo(false); fitCols(); } });
   function methodHTML(T, x) {   // the right column: the chosen method, one paragraph that runs from what it is into the start of its pass text, fading out (until the pass is in)
     const item = bs.file && bs.file.items["i-" + x.id], peek = item && item.teaser;
     return `<h3 class="inst__name">${esc(x.n)}</h3>`
@@ -725,7 +722,6 @@
     const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); doorScroll.scrollTop = 0; return; }
     const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
     if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
-  door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   /* the Blueprint picture (Maarten): pointing at a capability opens it in place: a larger box with process, data and tech nested inside, appearing one by one */
   let capOn = null;
   function capShow(g) {
@@ -748,7 +744,6 @@
   door.addEventListener("click", e => { const g = e.target.closest(".cap"); if (g) { if (g !== capOn) capShow(g); return; } if (capOn && !e.target.closest(".inst__score")) capHide(); });   // phones: a tap opens it, a tap elsewhere closes it
   door.addEventListener("focusin", e => { const g = e.target.closest(".cap"); if (g) capShow(g); });
   door.addEventListener("focusout", e => { if (capOn && e.target === capOn) capHide(); });
-  door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
     const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");
     try { bs.key = await bsKey(input.value); door.querySelectorAll("[data-pass-open], .door__peek").forEach(l => l.remove()); door.querySelectorAll(".door__teaser").forEach(t => t.classList.add("is-open")); passFill(); doorText(); setTimeout(() => passOpen(false), 1400); }
