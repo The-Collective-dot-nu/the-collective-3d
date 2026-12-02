@@ -6,6 +6,39 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.3 – 2 december 2026 – Kai
+
+**Wat is veranderd**
+- Bediening: de geluidsknop zit nu in de spelerbalk onderin, naast Volgende. Bovenin staat naast "About us" een knop "The Framework", die direct naar de klik met de problemen en het framework gaat.
+- Klik 2 ("It isn't"): een rustige kaart linksonder met een balkje per stap, zodat je ziet dat het vanzelf doorloopt. "Different roles" start ruim een seconde eerder. Bij "Different perspectives" klinkt de muziek niet meer vals (het trillende effect is weg, het geluid leunt nu links en dan rechts).
+- Verhaalkaarten: geen Lorem ipsum meer. De kaart bouwt zich per stap op met de eigen tekst (kop en kompas, dan de titel, dan de tekst). Elke kaart heeft onderaan "How it connects": één regel over hoe het deel samenhangt met de andere delen, en het kompas licht die delen vermiljoen op. Er is een korte rust voordat de kaart komt, en de scène wordt aan die kant iets donkerder.
+- Elke verhaalkaart heeft een knop "Backstage", die naar de problemen-klik gaat met dat deel open.
+- Framework (klik 3): Run komt pas als de Orchestration-pijl rond is.
+- Problemen (klik 10): onder beide koppen een uitnodigende regel, en bij het eerste bezoek lichten één probleem en één deel kort op.
+- About us: namen, foto's en één regel per persoon (Maarten en Kai).
+- Programmaborden: "Presented by The Collective".
+
+**Waarom**
+- De bediening hoort bij elkaar, en het framework moet vanaf elke plek te vinden zijn.
+- Bezoekers klikten bij "It isn't" te vroeg door, omdat ze niet zagen dat het vanzelf liep.
+- De kaarten moeten de aandacht trekken en laten zien hoe de delen samen één geheel vormen.
+
+**Hoe bekijk je het**
+- Branch `claude/project-thread-xenkus`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/claude/project-thread-xenkus/index.html (ververs hard).
+- Let op klik 2, de kaarten bij Blueprint, Means en Run and Change, de knop "The Framework" en About us.
+
+**Wat is nog open**
+- Muziek: beide nummers zijn bewerkingen van bestaande hits, van YouTube, zonder licentie. Kai laat ze voorlopig staan. Er is een eigen alternatief gemaakt (per sectie los), dat nog niet in de site zit.
+- Een vierkantere framework-figuur: drie schetsen gemaakt, staat even stil.
+- About us past op kleine telefoons niet meer helemaal zonder scrollen.
+- De teksten bij "How it connects" en de Backstage-teksten zijn nog concepten.
+- Na de merge: tag v1.3 (via GitHub Releases), en v1.2 als die er nog niet is.
+
+**Volgende stap voor de ander**
+- Maarten: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.2 – 2 december 2026 – Kai
 
 **Wat is veranderd**
