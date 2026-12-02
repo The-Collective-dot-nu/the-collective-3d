@@ -6,6 +6,35 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.2 – 2 december 2026 – Kai
+
+**Wat is veranderd**
+- Navigatie: een spelerbalk van mat glas onderin het midden, met vorige, volgende en pauze. Orchestration en de problemen hebben elk een eigen klik.
+- Verhaal: de overgangen bij "It isn't" lopen gelijk met de tekst. "The complexity" (klik 2) is rustiger: één ding per zin. Bij elke autoplay komt extra tekst in het blok, met voortgang en stilzetten. De tekstblokken komen als laatste in beeld.
+- Een kompas (mini-framework) rechtsboven in de verhaalpanelen, met het huidige deel uitgelicht.
+- Framework (klik 3): elk deel komt eerst groot met zijn naam in beeld en vliegt dan naar zijn plek. De rest dimt en vervaagt zolang de naam groot staat. Plan komt sneller. De subs van Run en Change staan klein onder hun banen.
+- Problemen (klik 10): een framework-deel aanklikken licht de bijbehorende problemen links op. Elk deel heeft een knop Backstage, die uitklapt tot een schermvullende pagina "The repertoire" met de methodes per deel. De diepere tekst is versleuteld (`site/backstage.json`, script `bron/backstage/encrypt.py`). De leesbare bron staat niet in de repo, en het wachtwoord ook niet.
+- Muziek: eerst de vraag of je geluid wilt. Daarna "The Show Goes On" (orkestversie) onder het verhaal, met een scratch en tape stop naar "The Next Episode" bij Change. De loops lopen naadloos. Het geluid volgt het verhaal: filters per moment, de secties klinken mee met het licht, en bij "When one part is off" klinkt de muziek vals. Het programmabord zegt nu "The Show Goes On".
+- 3D-model: instrumenten aan mond en kin met echte grepen, ook bij de repetitie. Jurken volgen de benen. Zwarte matte stoelen. Lichtere textures (WebP) en het verre land opnieuw opgebouwd. De dirigent en de repetitie zijn zoals in v1.0.
+
+**Waarom**
+- De bezoeker moet de navigatie direct vinden en kunnen stilzetten. Het framework moet als één verhaal opbouwen. De methodes moeten er zijn zonder de kaarten vol te maken. En de muziek moet het verhaal dragen.
+
+**Hoe bekijk je het**
+- Branch `claude/project-thread-7uz97j`. Preview: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/claude/project-thread-7uz97j/index.html (ververs hard).
+- Let op klik 2 en 3, klik 10 (Backstage) en het geluid ("Yes" bij de vraag).
+
+**Wat is nog open**
+- Deze versie draait een paar regels in CLAUDE.md om (de "Navigation", "Timeline" en "no framework copy in panels" regels): er is nu wel een pauzeknop, er staat iets onderin het midden, en de panelen hebben een kompas. CLAUDE.md is nog niet overal bijgewerkt.
+- Muziekrechten: beide nummers zijn bewerkingen van bestaande nummers. Kai heeft ze als royalty-free aangeleverd; check de licentie voordat dit live gaat.
+- De Backstage-teksten zijn nog concepten.
+- Na de merge: tag v1.2 (via GitHub Releases).
+
+**Volgende stap voor de ander**
+- Maarten: bekijk de preview, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.1 – 20 november 2026 – Kai
 
 **Wat is veranderd**
