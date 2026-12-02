@@ -606,9 +606,9 @@
       <div class="door__end"><button class="door__pass" type="button" aria-expanded="false" aria-controls="doorPass" data-pass-toggle>${LOCK_SVG}<span data-pass-label>${esc(BACKSTAGE.pass)}</span></button>
         <button class="close door__close" type="button" data-door-close aria-label="Close">${CROSS_SVG}</button></div>
       <div class="pass" id="doorPass" role="dialog" aria-label="${esc(BACKSTAGE.pass)}" hidden></div>
-    </div></header><div class="door__body" data-door-body></div>`;
+    </div></header><div class="door__scroll" data-door-scroll><div class="door__body" data-door-body></div></div>`;
   document.body.appendChild(door);
-  const passEl = door.querySelector(".pass"), passBtn = door.querySelector("[data-pass-toggle]");
+  const doorScroll = door.querySelector("[data-door-scroll]"), passEl = door.querySelector(".pass"), passBtn = door.querySelector("[data-pass-toggle]");
   const passMail = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(BACKSTAGE.askSubject);
   function passFill() {
     passEl.innerHTML = `<p class="pass__title">${LOCK_SVG}${esc(BACKSTAGE.pass)}</p>` + (bs.key ? `<p class="drawer__text">${esc(BACKSTAGE.passIn)}</p>`
@@ -668,7 +668,7 @@
   function openDoor(kind, k, btn) {
     const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = card ? card.getBoundingClientRect() : null;
     doorLens = kind === "problem" ? k : -1; passOpen(false);
-    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; door.scrollTop = 0;
+    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; doorScroll.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
     else { door.style.clipPath = "none"; door.classList.add("is-on"); }
     door.focus({ preventScroll: true });
@@ -688,8 +688,8 @@
     if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
     if (t.closest("[data-pass-open]")) { passOpen(true); return; }
     if (!passEl.hidden && !t.closest(".pass")) passOpen(false);   // a click elsewhere on the page closes the pass window
-    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); door.scrollTop = 0; return; }
-    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); door.scrollTop = 0; return; }
+    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); doorScroll.scrollTop = 0; return; }
+    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
     if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
   door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
   door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
