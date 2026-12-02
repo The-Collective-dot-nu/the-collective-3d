@@ -602,7 +602,7 @@
   }
   /* ---------- Backstage (Kai, option B; Maarten 2 Dec 2026): a panel's button unfolds into a full-screen page. On top a bar: "Backstage", the part tabs, the Backstage pass
      (the paid part: a button with a small window for the password) and the close cross. A tab: the part's question, then the repertoire (picture and methods) left;
-     right the chosen method (a paragraph running into the pass text, fading out), how the part connects to the others (CONNECTS) and the problems it helps solve.
+     three columns (Maarten): the picture over two with the chosen method beside it (a paragraph running into the pass text, fading out); below, the methods, how the part connects (CONNECTS) and the problems it helps solve.
      A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
   const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
@@ -639,23 +639,22 @@
       ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
   function connectHTML(t) {   // the right column, under the pass: how this part connects to the others, and the problems it helps solve (a click makes one the lens)
     const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
-    return `<section class="door__more"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>
-      <section class="door__more"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
+    return `<section class="door__more door__more--con"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>
+      <section class="door__more door__more--prob"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
       `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
   function doorFill(t) {
     capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
     door.querySelectorAll(".door__tab").forEach(b => { b.setAttribute("aria-selected", b.dataset.doorTab === t); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); });
     inkTo(door.classList.contains("is-on"));
-    const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
+    const H = t === "r" ? RUN_AND_CHANGE : PARTS[t];
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
     body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
-        <div class="door__main">
-          <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
-          <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
-        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
+        <div class="door__vis"><div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div></div>
+        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
+        <div class="inst__chips door__groups">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div>${connectHTML(t)}
       </div>`;
-    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); fitCols();
+    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score"));
     const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
@@ -668,19 +667,14 @@
   function fitView(svg) {   // every picture starts at the top of its box and fills its width, so all tabs share one line for the picture and the right column (Maarten)
     const b = svg.getBBox();   // the light fields included: their edges stand on the column's edges
     if (b.width && b.height) svg.setAttribute("viewBox", `${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}`);
-    if (b.width && b.height) svg.closest(".door__main").style.setProperty("--ar", (b.width / b.height).toFixed(4));   // the picture's shape, so CSS can size it (and Plan's columns under it) to the screen
+    if (b.width && b.height) svg.closest(".door__vis").style.setProperty("--ar", (b.width / b.height).toFixed(4));   // the picture's shape, so CSS can size it (and Plan's columns under it) to the screen
   }
   function inkTo(slide) {   // the one line under the tabs slides to the chosen tab (Maarten); on opening it is simply there
     const tabs = door.querySelector(".door__tabs"), b = tabs.querySelector('[aria-selected="true"]'), ink = tabs.querySelector(".door__ink"); if (!b) return;
     ink.classList.toggle("is-still", !slide || reduceMQ.matches); ink.style.width = b.offsetWidth + "px"; ink.style.transform = `translateX(${b.offsetLeft}px)`;
     if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - 24, behavior: slide ? "smooth" : "auto" });   // phones: the chosen tab scrolls into the row
   }
-  function fitCols() {   // Plan: methods in columns under a full-width picture where the screen is high enough, else in rows under a smaller picture (Maarten: it must all fit)
-    const g = door.querySelector(".door__groups--cols"); if (!g) return; g.classList.remove("is-rows"); if (innerWidth <= 720) return;
-    const bottom = door.querySelector(".door__grid").getBoundingClientRect().bottom + doorScroll.scrollTop;
-    if (bottom > innerHeight - 16) g.classList.add("is-rows");
-  }
-  addEventListener("resize", () => { if (door.classList.contains("is-on")) { inkTo(false); fitCols(); } });
+  addEventListener("resize", () => { if (door.classList.contains("is-on")) inkTo(false); });
   function methodHTML(T, x) {   // the right column: the chosen method, one paragraph that runs from what it is into the start of its pass text, fading out (until the pass is in)
     const item = bs.file && bs.file.items["i-" + x.id], peek = item && item.teaser;
     return `<h3 class="inst__name">${esc(x.n)}</h3>`

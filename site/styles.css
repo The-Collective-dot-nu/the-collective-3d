@@ -515,31 +515,22 @@ p, ul, h1, h2 { margin: 0; }
 .door__body { max-width: 72rem; margin: 0 auto; padding: var(--s4) var(--gutter) var(--s5); box-sizing: border-box; }   /* room between the bar and the page */
 .door.is-on .door__body { animation: door-in .5s ease .3s both; }
 @keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s4) clamp(24px, 4vw, 64px); align-items: start; }
+.door__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "vis vis side" "pills con prob"; gap: var(--s4) clamp(24px, 4vw, 64px); align-items: start; }   /* three columns (Maarten): the picture over two, the method beside it; below, the methods, how it connects and the problems */
+.door__vis { grid-area: vis; } .door__side { grid-area: side; } .door__groups { grid-area: pills; } .door__more--con { grid-area: con; } .door__more--prob { grid-area: prob; }
 .door__head { margin-bottom: var(--s5); min-height: calc(var(--text-ui) + var(--s2) + 1.1 * clamp(1.7rem, 3vw, 2.4rem) + var(--s1) + 2.6rem); }   /* room for a one-line title and a two-line sub on every tab, so every picture starts on the same line */
 .door__kicker { margin: 0 0 var(--s1); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-highlight); }
 .door__title { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-serif); text-wrap: balance; }
 .door__sub { margin-top: var(--s2); max-width: 40rem; }   /* the italic line right under the title */
-.door__groups { display: grid; }   /* the methods, grouped by the stage they play in */
-.door__groups--cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; max-width: var(--score-w); }   /* as wide as the picture, so each column stands under its stage */
-.door__main:has(.door__groups--cols:not(.is-rows)) { --score-w: min(100%, 40rem); }   /* Plan's columns need the picture at full width */
-.door__groups--cols.is-rows { grid-template-columns: minmax(0, 1fr); gap: var(--s2); max-width: none; }   /* a screen too low for that: Plan's methods in rows, like the other parts */
-.door__groups--cols.is-rows .door__group { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-s); align-items: baseline; }
-.door__groups--cols.is-rows .door__glabel { display: block; }
-.door__groups--cols.is-rows .door__gchips { flex-flow: row wrap; gap: 5px; }   /* Plan: one column under each stage of the picture */
-.door__groups--cols .door__glabel { display: none; }   /* the picture's own column names stand right above */
-.door__groups--cols .door__gchips { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.door__groups--cols .inst__chip { white-space: normal; max-width: 100%; box-sizing: border-box; }   /* names may wrap in the narrow columns */
-.door__groups--rows { gap: var(--s2); }
-.door__groups--rows .door__group { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-s); align-items: baseline; }
+.door__groups { display: grid; gap: var(--s2); }   /* the methods, grouped by the stage they play in: the stage name above its methods */
+.door__group { display: grid; gap: var(--s1); }
+.door__glabel { display: block; }
 .door__glabel { margin: 0; font: 500 .62rem/1.3 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); transition: color var(--dur-fast) ease; }
 .door__group.is-lit .door__glabel { color: var(--color-highlight); }
-.door__groups--rows .door__gchips { display: flex; flex-wrap: wrap; gap: 5px; }
-.door__main { --score-h: min(28vh, calc(100vh - 600px)); --score-w: min(100%, 40rem, calc(var(--score-h) * var(--ar, 1.7))); }   /* the picture is never taller than a share of the screen, so the bar, the picture and the methods fit on a desktop screen together; --ar comes from the picture */
-.door .inst__score { width: var(--score-w); height: auto; margin: 0 0 var(--s4); }   /* never taller than a share of the screen, so the bar, the picture and the methods fit on a desktop screen together */
+.door__gchips { display: flex; flex-wrap: wrap; gap: 5px; }
+.door__vis { --score-w: min(100%, calc(min(30vh, 22rem) * var(--ar, 1.7))); }   /* the picture fills its two columns, but never gets taller than a share of the screen; --ar comes from the picture */
+.door .inst__score { width: var(--score-w); height: auto; margin: 0; }   /* never taller than a share of the screen, so the bar, the picture and the methods fit on a desktop screen together */
 .door .inst__chip { font-size: .8rem; }
-.door__side { align-self: stretch; display: flex; flex-direction: column; gap: var(--s4); }   /* as tall as the picture and the methods: the method on top, level with the picture; how it connects and the problems at the bottom, level with the last methods (no dividers, Maarten) */
-.door__side > .door__more:first-of-type { margin-top: auto; }
+.door__side { display: grid; gap: var(--s3); }
 .door .inst__detail { margin-top: 0; }
 .door .inst__name { font-size: 1.5rem; line-height: 1; margin: -.08em 0 var(--s2); }   /* its letters start on the picture's top line */
 .door .inst__detail { min-height: 0; }
@@ -584,13 +575,8 @@ p, ul, h1, h2 { margin: 0; }
   .door__barin { flex-wrap: wrap; row-gap: 0; padding-top: calc(var(--nav-top) + 4px); }
   .door__brand { order: 1; } .door__end { order: 2; } .door__tabs { order: 3; flex: 0 0 100%; margin: 2px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .door__pass { padding: .5rem .8rem; }
-  .door__grid { grid-template-columns: minmax(0, 1fr); }
-  .door__main { --score-w: 100%; }   /* phones: the picture takes the full width */
+  .door__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "vis" "side" "pills" "con" "prob"; }
+  .door__vis { --score-w: 100%; }   /* phones: the picture takes the full width */
   .door__head { min-height: 0; }
-  .door__groups--cols { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }   /* phones: Plan's columns become rows like the other parts */
-  .door__groups--cols .door__glabel { display: block; margin-bottom: 5px; }
-  .door__groups--cols .door__gchips { flex-flow: row wrap; }
-  .door__groups--rows .door__group { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-  .door__side { position: static; }
   .lens { padding: var(--s3) var(--s2); }
 }
