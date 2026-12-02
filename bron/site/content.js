@@ -182,7 +182,8 @@
    "w": "Kotter: a reliable hierarchy for today next to a fast network for change."},
     {"id": "runchange","n": "Run by function, Change by stream","st": ["run","change","land"],
    "w": "Today's work steered per department; tomorrow's built in teams across departments."}]}};
-  // WHEN: per method id, one line "When you use it" in the Backstage page's right column (DRAFT, Maarten 2 Dec 2026: to check with Kai)
+  // WHEN: per method id, one line on when you use it (DRAFT, Maarten 2 Dec 2026: to check with Kai). For now it stands in for the faded preview of the
+  // pass text in the Backstage page's right column, until site/backstage.json carries real previews ("teaser", written by bron/backstage/encrypt.py)
   const WHEN = {
     northstar: "At the start of a strategy period, or when teams pull in different directions.",
     narrative: "Before the numbers, when people need to know why the change matters to them.",
@@ -229,7 +230,7 @@
   };
 
   // DUETS: the framework is a web, not a chain (Maarten): for every pair of parts, how one shapes the other, both ways (xy: x on y, yx: y on x).
-  // Shown on the Backstage page under "Plays with"; part keys p b m o r (r = Run and Change). DRAFT, Maarten 2 Dec 2026: to check with Kai.
+  // Shown on the Backstage page under "Connects with"; part keys p b m o r (r = Run and Change). DRAFT, Maarten 2 Dec 2026: to check with Kai.
   const DUETS = [
     { x: "p", y: "b", xy: "Each goal lands in the blueprint as a capability or value stream that has to change.", yx: "The blueprint shows a goal touches seven systems; the plan moves it from Now to Later." },
     { x: "p", y: "m", xy: "The plan says what we want to play; the means show how many hands that takes.", yx: "Half the people are tied up in run, so the plan picks fewer goals instead of thinner ones." },
@@ -254,5 +255,5 @@
   const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
-    playsIn: "Plays in", when: "When you use it", playsWith: "Plays with", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
+    playsIn: "Plays in", when: "When you use it", connects: "Connects with", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
   };
