@@ -711,9 +711,8 @@
     if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
-  document.querySelectorAll(".pref").forEach(w => { const on = v => { const c = w.closest(".panel").querySelector(".compass"); if (!c) return;   // a part named in a card lights up in its compass (Kai)
-    c.querySelectorAll(".k").forEach(g => g.classList.toggle("is-ref", v && (g.dataset.k === w.dataset.ref || (w.dataset.ref === "r" || w.dataset.ref === "c") && g.dataset.k === "rc"))); };
-    w.addEventListener("pointerenter", () => on(true)); w.addEventListener("pointerleave", () => on(false)); });
+  document.querySelectorAll("[data-rel]").forEach(r => { const c = r.closest(".panel").querySelector(".compass"), refs = r.dataset.rel.split(" ");   // How it connects (Kai, B): the related parts light up in the compass once the line is there
+    if (c) c.querySelectorAll(".k").forEach(g => { if (refs.includes(g.dataset.k)) g.classList.add("is-ref"); }); });
   document.querySelectorAll("[data-backstage]").forEach(b => b.addEventListener("click", () => { backstageTo = b.dataset.backstage; meetFrom = null; goTo(idx("problems")); }));   // Backstage (Kai): to the problems and the framework, with this part open
   fwBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; meetFrom = null; goTo(idx("problems")); });   // The Framework (Kai): straight to the problems and the framework
   meetBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; if (!STOPS[at].coll) meetFrom = at; goTo(idx("c0")); });

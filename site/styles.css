@@ -488,7 +488,8 @@ p, ul, h1, h2 { margin: 0; }
 .panel [data-build].is-later { display: none; }
 .panel .step-in { animation: step-in .8s var(--ease-out) .55s backwards; }
 @keyframes step-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } }
-.panel__rel { margin-top: var(--space-s); padding-top: var(--space-s); border-top: 1px solid var(--color-line-soft); font: italic 400 1rem/1.4 var(--font-serif); color: var(--color-text); }
+.panel__rel { margin-top: var(--space-s); padding-top: var(--space-s); border-top: 1px solid var(--color-line-soft); font: 400 .82rem/var(--leading-body) var(--font-sans); color: var(--color-body); }
+.panel__relk { display: block; margin-bottom: .4rem; font: 500 .66rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-muted); }   /* How it connects: plain text under a small heading; the compass shows the related parts */
 .panel__back { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; margin-top: var(--space-s); padding: .45rem .75rem;
   font: 500 .72rem/1 var(--font-sans); letter-spacing: .04em; color: var(--color-text); border: 1px solid var(--color-line); border-radius: var(--radius-pill); transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
 .panel__back::after { content: "\2192"; }
@@ -496,10 +497,11 @@ p, ul, h1, h2 { margin: 0; }
 .panel__back:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
 .panel--steps { width: min(15rem, calc(100vw - 2 * var(--gutter))); padding: var(--space-s) var(--space-m); }   /* "It isn't": no part of the framework, only a quiet name and a bar per step */
 .panel__kicker--quiet { margin-bottom: 0; color: var(--color-text-muted); }
-@media (max-width: 720px) { .panel__rel { font-size: .86rem; margin-top: var(--space-2xs); padding-top: var(--space-2xs); } .panel__back { margin-top: var(--space-2xs); } .panel--steps { width: auto; } }
+@media (max-width: 720px) { .panel__rel { font-size: .74rem; margin-top: var(--space-2xs); padding-top: var(--space-2xs); } .panel__back { margin-top: var(--space-2xs); } .panel--steps { width: auto; } }
 @media (prefers-reduced-motion: reduce) { .panel .step-in { animation: none; } .veil, .veil.is-on { transition: none; } }
-.pref { font-weight: 400; font-style: normal; color: var(--palette-vermilion); cursor: default; }   /* a part of the framework named in a card; hovering it lights it in the compass */
-.compass .is-ref .part { fill: rgb(241 64 11 / .28); stroke: var(--color-highlight); stroke-width: 1.6; } .compass .is-ref .arc { stroke: var(--color-highlight); stroke-width: 2; } .compass .is-ref .tip { fill: var(--color-highlight); }
+.compass .is-ref .part, .compass .is-ref .arc, .compass .is-ref .tip { transition: fill .8s ease .5s, stroke .8s ease .5s; }
+.panel:has(.panel__rel:not(.is-later)) .compass .is-ref .part { fill: rgb(241 64 11 / .22); stroke: var(--palette-vermilion); stroke-width: 1.4; }
+.panel:has(.panel__rel:not(.is-later)) .compass .is-ref .arc { stroke: var(--palette-vermilion); stroke-width: 2; } .panel:has(.panel__rel:not(.is-later)) .compass .is-ref .tip { fill: var(--palette-vermilion); }
 /* the call to action on the problems stop (Kai): one quiet line under each heading; the first time, one card and one part light up briefly */
 .problems__hint { margin: calc(-1 * var(--space-xs) + 2px) 0 calc(var(--problems-hint) - 1.15rem); font: italic 400 .95rem/1.2 var(--font-serif); color: var(--color-text-muted); text-shadow: var(--shadow-text); }
 .problems__hint--fw { position: absolute; left: 72%; top: calc(var(--problems-top) + 2.3rem - var(--space-xs) + 2px); transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: opacity .8s ease .6s; }
@@ -517,4 +519,3 @@ p, ul, h1, h2 { margin: 0; }
 .coll__person b { display: block; margin-bottom: .3rem; font: 500 .7rem/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--color-text); }
 .coll__person span { display: block; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 @media (max-width: 720px) { .coll__team { grid-template-columns: 1fr; gap: var(--space-xs); padding-top: var(--space-s); margin-bottom: 16px; } .coll__person img { width: 48px; height: 48px; } .coll__person span { font-size: .72rem; line-height: 1.35; } }
-.pref--soft { color: inherit; font-style: inherit; text-decoration: underline dotted rgb(241 64 11 / .8); text-decoration-thickness: 1px; text-underline-offset: 3px; }   /* a part named indirectly ("design", "goals"): a dotted line, it lights the same part */
