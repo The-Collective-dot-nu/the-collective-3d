@@ -179,12 +179,77 @@
    "w": "Kotter: a reliable hierarchy for today next to a fast network for change."},
     {"id": "runchange","n": "Run by function, Change by stream","st": ["run","change","land"],
    "w": "Today's work steered per department; tomorrow's built in teams across departments."}]}};
-  // BACKSTAGE: the "learn more" behind a password, in every problem and framework-part panel. The teaser is public; the full texts are
-  // encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
-  const BACKSTAGE = { label: "Backstage pass", teaser: "Lorem ipsum dolor sit amet: behind the curtain, how we would tackle this with you, step by step. Sed posuere consectetur est at lobortis.",
-    lock: "Enter the password to read how each method plays in the framework, and how we would tackle this with you.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.", url: "__BACKSTAGE__" };
+  // WHEN: per method id, one line "When you use it" in the Backstage page's right column (DRAFT, Maarten 2 Dec 2026: to check with Kai)
+  const WHEN = {
+    northstar: "At the start of a strategy period, or when teams pull in different directions.",
+    narrative: "Before the numbers, when people need to know why the change matters to them.",
+    ogsm: "When a strategy must fit on one page and every measure must trace back to it.",
+    okr: "When teams need focus for a quarter and a plain way to see progress.",
+    hoshin: "When goals set at the top must be translated, and challenged, by the teams that carry them.",
+    outcome: "Whenever a goal reads like a to-do list.",
+    frame: "During yearly planning, when everything seems to matter.",
+    golf: "When the portfolio fills up with small work and the big bets keep waiting.",
+    intake: "At the front door of the portfolio, every time a new idea arrives.",
+    link: "When nobody can say which goal a project serves.",
+    sort: "At every portfolio review, to give each piece of work its pile.",
+    wsjf: "When everything is urgent and you still have to pick an order.",
+    tshirt: "Early on, when precise estimates would be false precision.",
+    nnl: "When the roadmap is full of dates nobody believes.",
+    vsm: "When work is slow and nobody can see where it waits.",
+    sipoc: "At the start, to agree in an hour on where a process begins and ends.",
+    service: "When the customer feels the friction but the cause sits behind the scenes.",
+    leak: "When everyone senses the problem but describes it differently.",
+    layers: "When a change touches processes, data and systems at once.",
+    cap: "When reorganisations and new systems keep reshuffling the same work.",
+    links: "When the landscape grew one integration at a time.",
+    core: "Before every build-or-buy decision.",
+    pot: "In budgeting, before run quietly takes it all.",
+    capacity: "Before committing to a plan, to check it can be staffed.",
+    bbb: "Whenever a gap shows up in skills, tools or people.",
+    five: "When a value leak is found and someone has to fix it.",
+    bcase: "When an investment must be decided and one number would hide the risk.",
+    runchange: "When the same people are asked to keep things running and to build what is next.",
+    topo: "When teams wait on each other more than they work.",
+    pom: "When projects deliver and then the team, and what it learned, disappears.",
+    conway: "Before redesigning systems: look at the teams that will build them.",
+    p2p: "When funding per project keeps restarting the same work.",
+    dual: "When the hierarchy is good at today and slow at tomorrow.",
+    basecamp: "When the work is spread over many tools and nobody sees the whole.",
+    wip: "When everyone is busy and little gets finished.",
+    cadence: "From the first week, so every decision has a fixed place.",
+    dolphin: "In long programmes that vanish for months between reports.",
+    gate: "Every quarter, to decide what continues.",
+    pdca: "In every cycle, so each round learns from the last.",
+    buildup: "Before a big decision that needs many people behind it.",
+    complex: "When growth adds effort faster than it adds value.",
+    stoprule: "When exploring something new whose outcome nobody knows yet.",
+  };
 
-  const LABELS = {   // headings inside the side panels
+  // DUETS: the framework is a web, not a chain (Maarten): for every pair of parts, how one shapes the other, both ways (xy: x on y, yx: y on x).
+  // Shown on the Backstage page under "Plays with"; part keys p b m o r (r = Run and Change). DRAFT, Maarten 2 Dec 2026: to check with Kai.
+  const DUETS = [
+    { x: "p", y: "b", xy: "Each goal lands in the blueprint as a capability or value stream that has to change.", yx: "The blueprint shows a goal touches seven systems; the plan moves it from Now to Later." },
+    { x: "p", y: "m", xy: "The plan says what we want to play; the means show how many hands that takes.", yx: "Half the people are tied up in run, so the plan picks fewer goals instead of thinner ones." },
+    { x: "p", y: "o", xy: "Every quarter gate asks the plan’s question: did the number move?", yx: "Orchestration stops work that moves no goal, and the plan gets its room back." },
+    { x: "p", y: "r", xy: "The Now pile of the plan becomes this season’s change work.", yx: "What Run measures every day tells the plan whether its goals were the right ones." },
+    { x: "b", y: "m", xy: "Gold in the blueprint means build and keep your own people; white means buy.", yx: "The systems you already own limit what the blueprint can promise this year." },
+    { x: "b", y: "o", xy: "Teams are shaped around the value streams in the blueprint, not the other way round.", yx: "Orchestration sees two teams keep waiting on each other; the blueprint redraws the line between them." },
+    { x: "b", y: "r", xy: "The value leak in the blueprint becomes the first job of a change team.", yx: "Every change that lands in Run updates the blueprint, so the map stays true." },
+    { x: "m", y: "o", xy: "Two teams need the same three people; orchestration decides who gets them this quarter.", yx: "Orchestration protects a fixed share of the means for change, so run cannot quietly take it all." },
+    { x: "m", y: "r", xy: "One pot, split on purpose: so much for tonight’s concert, so much for next season.", yx: "A change that lands in Run frees the people and money the old way used." },
+    { x: "o", y: "r", xy: "Run is steered per function, change per stream; orchestration keeps both on one clock.", yx: "When a new release hits Run hard, orchestration slows the next one down." },
+  ];
+
+  // BACKSTAGE: the full-screen page behind the "Backstage" button in every problem and framework-part panel. The page is public;
+  // the Backstage pass (the paid part: how each method plays in the framework, how we would tackle a problem) opens with a password.
+  // Those texts are encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
+  const BACKSTAGE = { label: "Backstage", pass: "Backstage pass", passOn: "Pass active", passIn: "You’re in. Every text behind the pass is open, for this visit.",
+    lock: "How each method plays in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
+    ask: "No pass yet?", askLink: "Ask for one", askSubject: "Backstage pass",
+    lockMethod: "How it plays in the framework", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
+
+  const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
+    playsIn: "Plays in", when: "When you use it", playsWith: "Plays with", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
   };

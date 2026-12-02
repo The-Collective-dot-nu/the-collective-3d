@@ -300,10 +300,11 @@
   /* ---------- the story panels: a small framework on top (where we are), and in a part that plays by itself one more text per step, with a bar per step ---------- */
   const PANEL_PART = { plan: "p", blueprint: "b", means: "m", orchestration: "o", dims: "rc" }, PART_ORDER = ["plan", "blueprint", "means", "orchestration", "dims"];
   // the compass in the cards (Kai): the framework small on top of each story panel, without words; the panel's own part bright, the parts told before half lit
-  { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
-    PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
+  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
+    return `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`; })();   // also used on the Backstage page (Plays with)
+  { PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
-      c.innerHTML = `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`;
+      c.innerHTML = COMPASS_SVG;
       c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", "k " + (pos === here ? "is-now" : pos < here ? "is-seen" : "is-later")); });
       panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
@@ -473,7 +474,7 @@
     step(Math.sign(wheelAcc)); wheelAcc = 0;
   }, { passive: false });
   addEventListener("keydown", e => {
-    if (e.key === "Escape" && door.classList.contains("is-on")) { closeDoor(); return; }
+    if (e.key === "Escape" && door.classList.contains("is-on")) { if (!passEl.hidden) { passOpen(false); passBtn.focus({ preventScroll: true }); } else closeDoor(); return; }   // Esc: first the pass window, then the page
     if (e.target.closest && e.target.closest(".door")) return;   // inside Backstage, keys type and scroll
     if (e.key === "Escape" && (openProblem >= 0 || openPart)) { closeDrawers(true); return; }
     if (e.target.closest && e.target.closest("[data-drawer], input")) return;   // arrows and space scroll the open side panel, and type in the Backstage password
@@ -517,13 +518,9 @@
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
     return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.title)}</h2><p class="drawer__question">${esc(T.question)}</p><p class="drawer__text">${esc(T.text)}</p>`
       + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`) + doorHTML("part", k); }
-  /* ---------- Backstage pass: a teaser, then the full text after the password (decrypted here; the texts are encrypted in site/backstage.json) ---------- */
+  /* ---------- Backstage pass (the paid part): the texts are encrypted in site/backstage.json and decrypted here with the password; the key stays for this visit only ---------- */
   const bs = { file: null, key: null };
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
-  const backstageHTML = id => `<div class="backstage" data-backstage="${esc(id)}"><button class="backstage__open" type="button" aria-expanded="false">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button>
-    <div class="backstage__body" hidden><p class="drawer__text">${esc(BACKSTAGE.teaser)}</p>
-    <form class="backstage__form"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></form>
-    <p class="backstage__msg" aria-live="polite"></p></div></div>`;
   async function bsKey(pw) {
     if (!(window.crypto && crypto.subtle)) throw new Error("nocrypto");
     const f = bs.file || (bs.file = await (await fetch(BACKSTAGE.url)).json());
@@ -532,18 +529,6 @@
     await bsOpen(key, f.check); return key;   // throws on a wrong password
   }
   const bsOpen = async (key, box) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.data))));
-  async function bsReveal(el) {
-    const box = bs.file.items[el.dataset.backstage], body = el.querySelector(".backstage__body");
-    if (!box) { body.querySelector(".backstage__msg").textContent = ""; return; }
-    const T = await bsOpen(bs.key, box);
-    body.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); el.classList.add("is-open");
-  }
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".backstage__open"); if (!b || b.dataset.door) return;
-    const el = b.closest(".backstage"), body = el.querySelector(".backstage__body"), open = body.hidden; body.hidden = !open; b.setAttribute("aria-expanded", open);
-    if (open && bs.key) { bsReveal(el); instDeep(); } else if (open) { const i = body.querySelector("input"); i && i.focus({ preventScroll: true }); } });
-  document.addEventListener("submit", async e => { const form = e.target.closest && e.target.closest(".backstage__form"); if (!form) return; e.preventDefault();
-    const el = form.closest(".backstage"), msg = el.querySelector(".backstage__msg"), pw = form.querySelector("input").value;
-    try { bs.key = await bsKey(pw); await bsReveal(el); instDeep(); } catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; form.querySelector("input").select(); } });   // the key stays for this visit only
   /* ---------- the instruments per part (Kai): in a part's panel on the problems stop, the methods we use for it and a small picture of where each plays; how it plays in the framework is behind the Backstage pass ("i-<id>") ---------- */
   const INST_KEY = { p: "p", b: "b", m: "m", o: "o", r: "rc", c: "rc" };
   function instSVG(key) {
@@ -587,11 +572,6 @@
     }
     return out.join("");
   }
-  function instHTML(k) { const key = INST_KEY[k], T = INSTRUMENTS[key]; if (!T) return "";
-    return `<div class="inst" data-inst="${key}">` + section(INSTRUMENTS_TEXT.label, `<p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
-      <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-      <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div>
-      <div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>`) + `</div>`; }
   { const find = el => { const box = el.closest(".inst"); return box && { box, T: INSTRUMENTS[box.dataset.inst] }; };
     const light = (box, st, ids) => { const sc = box.querySelector(".inst__score"), ch = box.querySelector(".inst__chips");
       sc.classList.toggle("is-dim", !!st); sc.querySelectorAll(".ts").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st)));
@@ -604,54 +584,98 @@
     document.addEventListener("pointerout", e => { const f = e.target.closest && find(e.target); if (f && !(e.relatedTarget && f.box.contains(e.relatedTarget))) rest(f); });
     document.addEventListener("click", e => { const c = e.target.closest && e.target.closest(".inst__chip"); if (!c) return; const f = find(c), x = f.T.instruments.find(i => i.id === c.dataset.i);
       f.box.dataset.sel = x.id; f.box.querySelectorAll(".inst__chip").forEach(b => b.setAttribute("aria-pressed", b === c));
-      f.box.querySelector(".inst__detail").innerHTML = `<h4 class="inst__name">${esc(x.n)}</h4><p class="drawer__text">${esc(x.w)}</p><div class="inst__deep"></div>`; rest(f); instDeep(); }); }
+      f.box.querySelector(".inst__detail").innerHTML = methodHTML(f.T, x); rest(f); instDeep(); }); }
   async function instDeep() {   // once the Backstage pass is in, the chosen instrument shows how it plays in the framework
     if (!bs.key || !bs.file) return;
     for (const box of document.querySelectorAll(".inst[data-sel]")) { const deep = box.querySelector(".inst__deep"), item = bs.file.items["i-" + box.dataset.sel]; if (!deep || !item || deep.dataset.i === box.dataset.sel) continue;
       deep.dataset.i = box.dataset.sel; try { const T = await bsOpen(bs.key, item); deep.innerHTML = T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
-  /* ---------- Backstage (Kai, option B): the card's button unfolds the card into a full-screen page; the repertoire is public, how it plays in the framework opens with the password ---------- */
+  /* ---------- Backstage (Kai, option B; Maarten 2 Dec 2026): a panel's button unfolds into a full-screen page. On top a bar: "Backstage", the part tabs, the Backstage pass
+     (the paid part: a button with a small window for the password) and the close cross. A tab: the repertoire (picture and methods) left, the chosen method right
+     (what, where it plays, when you use it); below, how the part plays with the others (DUETS: a web, not a chain) and the problems it helps solve.
+     A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
   const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
-  const door = document.createElement("section"); door.className = "door glass"; door.setAttribute("aria-label", BACKSTAGE.label); door.tabIndex = -1; door.inert = true;
-  door.innerHTML = `<button class="close close--corner door__close" type="button" data-door-close aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button><div class="door__body" data-door-body></div>`;
-  document.body.appendChild(door);
-  let doorFrom = null, doorRect = null, doorWhat = null;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
-  const lockHTML = () => bs.key ? "" : `<form class="door__lock backstage__form"><p class="drawer__h">${esc(BACKSTAGE.label)}</p><p class="drawer__text">${esc(BACKSTAGE.lock)}</p>
-    <div class="door__row"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></div><p class="backstage__msg" aria-live="polite"></p></form>`;
-  function doorFill(kind, k) {
-    doorWhat = [kind, k]; const body = door.querySelector("[data-door-body]");
-    if (kind === "part") { const key = INST_KEY[k], T = INSTRUMENTS[key], tabKey = k === "c" ? "r" : k;
-      body.innerHTML = `<p class="door__kicker">${esc(BACKSTAGE.label)} · ${esc(PART_TAB_NAME[tabKey])}</p>
-        <div class="door__tabs" role="tablist">${PART_TABS.map(t => `<button type="button" role="tab" class="door__tab" aria-selected="${t === tabKey}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
-        <div class="inst door__grid" data-inst="${key}">
-          <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
-            <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-            <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
-          <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${lockHTML()}<div class="door__part" data-door-text="${esc(k)}"></div></div>
-        </div>`;
-      const first = body.querySelector(".inst__chip"); first && first.click();
-    } else { const P = PROBLEMS[k];
-      body.innerHTML = `<p class="door__kicker">${esc(BACKSTAGE.label)}</p><div class="door__grid"><div class="door__main"><h2 class="door__title">${esc(P.line)}</h2><p class="drawer__text">${esc(BACKSTAGE.teaser)}</p></div>
-        <div class="door__side">${lockHTML()}<div class="door__part" data-door-text="${esc(P.id)}"></div></div></div>`; }
+  const tabOf = k => k === "c" ? "r" : k, partsOf = P => [...new Set(P.parts.map(tabOf))], keysOf = t => t === "r" ? ["r", "c"] : [t];
+  const LOCK_SVG = '<svg class="lock" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path class="lock__arc" d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>';
+  const CROSS_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg>';
+  const door = document.createElement("section"); door.className = "door glass"; door.setAttribute("aria-label", BACKSTAGE.label); door.tabIndex = -1; door.inert = true;
+  door.innerHTML = `<header class="door__bar"><div class="door__barin">
+      <p class="door__brand">${esc(BACKSTAGE.label)}</p>
+      <div class="door__tabs" role="tablist" aria-label="${esc(BACKSTAGE.label)}">${PART_TABS.map(t => `<button type="button" role="tab" class="door__tab" aria-selected="false" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
+      <div class="door__end"><button class="door__pass" type="button" aria-expanded="false" aria-controls="doorPass" data-pass-toggle>${LOCK_SVG}<span data-pass-label>${esc(BACKSTAGE.pass)}</span></button>
+        <button class="close door__close" type="button" data-door-close aria-label="Close">${CROSS_SVG}</button></div>
+      <div class="pass" id="doorPass" role="dialog" aria-label="${esc(BACKSTAGE.pass)}" hidden></div>
+    </div></header><div class="door__body" data-door-body></div>`;
+  document.body.appendChild(door);
+  const passEl = door.querySelector(".pass"), passBtn = door.querySelector("[data-pass-toggle]");
+  const passMail = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(BACKSTAGE.askSubject);
+  function passFill() {
+    passEl.innerHTML = `<p class="pass__title">${LOCK_SVG}${esc(BACKSTAGE.pass)}</p>` + (bs.key ? `<p class="drawer__text">${esc(BACKSTAGE.passIn)}</p>`
+      : `<p class="drawer__text">${esc(BACKSTAGE.lock)}</p><form class="backstage__form pass__form"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></form>
+        <p class="backstage__msg" aria-live="polite"></p><p class="pass__ask">${esc(BACKSTAGE.ask)} <a href="${passMail}">${esc(BACKSTAGE.askLink)}</a></p>`);
+    door.classList.toggle("has-pass", !!bs.key); door.querySelector("[data-pass-label]").textContent = bs.key ? BACKSTAGE.passOn : BACKSTAGE.pass;
+  }
+  function passOpen(on) {
+    if (on === !passEl.hidden) return; passEl.hidden = !on; passBtn.setAttribute("aria-expanded", on);
+    if (on) { passFill(); const i = passEl.querySelector("input"); (i || passEl).focus({ preventScroll: true }); }
+  }
+  let doorFrom = null, doorRect = null, doorTab = "p", doorLens = -1;
+  const lockLine = text => bs.key ? "" : `<button class="lockline" type="button" data-pass-open>${LOCK_SVG}<span>${esc(text)}</span></button>`;
+  function lensHTML() { if (doorLens < 0) return ""; const P = PROBLEMS[doorLens];
+    return `<section class="lens"><div class="lens__top"><p class="lens__kicker">${esc(LABELS.lens)}</p><button class="lens__clear" type="button" data-lens-clear>${esc(LABELS.clearLens)}${CROSS_SVG}</button></div>
+      <h2 class="lens__title">${esc(P.line)}</h2><p class="drawer__text">${esc(P.solve)}</p>
+      <div class="lens__in"><span class="lens__label">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(t => `<button type="button" class="lens__part${t === doorTab ? " is-here" : ""}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
+      ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
+  function duetsHTML(t) {   // the four parts this one plays with, each both ways; hovering a row lights that part in the small figure
+    const rows = DUETS.filter(d => d.x === t || d.y === t).map(d => { const o = d.x === t ? d.y : d.x, out = d.x === t ? d.xy : d.yx, back = d.x === t ? d.yx : d.xy;
+      return `<li class="duet" data-duet="${o}"><button type="button" class="duet__part" data-door-tab="${o}">${esc(PART_TAB_NAME[o])}<span aria-hidden="true">&rarr;</span></button>
+        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[t])} shapes ${esc(PART_TAB_NAME[o])}">&rarr;</span>${esc(out)}</p>
+        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[o])} shapes ${esc(PART_TAB_NAME[t])}">&larr;</span>${esc(back)}</p></li>`; }).join("");
+    return `<section class="door__duets"><h3 class="drawer__h">${esc(LABELS.playsWith)}</h3><div class="duets"><div class="compass duets__fig" aria-hidden="true">${COMPASS_SVG}</div><ul class="duets__list">${rows}</ul></div></section>`; }
+  function probsHTML(t) { const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
+    return `<section class="door__probs"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
+      `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
+  function duetLight(o) {   // the small figure: this part bright, the others half; the part of the row under the pointer joins it
+    const fig = door.querySelector(".duets__fig"); if (!fig) return; const here = keysOf(doorTab), pair = o ? keysOf(o) : [];
+    fig.querySelectorAll(".k").forEach(g => g.setAttribute("class", "k " + (here.includes(g.dataset.k) ? "is-now" : pair.includes(g.dataset.k) ? "is-now is-pair" : "is-seen")));
+    door.querySelectorAll(".duet").forEach(li => li.classList.toggle("is-lit", li.dataset.duet === o));
+  }
+  function doorFill(t) {
+    doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
+    door.querySelectorAll(".door__tab").forEach(b => { const on = b.dataset.doorTab === t; b.setAttribute("aria-selected", on); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 24, behavior: "smooth" }); });   // phones: the chosen tab scrolls into the row
+    body.innerHTML = lensHTML() + `<div class="inst door__grid" data-inst="${key}">
+        <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
+          <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
+          <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
+        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
+      </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
+    duetLight(null);
+    const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
-  async function doorText() {   // once in: the deeper text of the chosen method and the page's own backstage text
+  function methodHTML(T, x) {   // the right column: the chosen method
+    const st = x.st.map(k => T.stages.find(s => s.k === k).name).join(", ");
+    return `<h3 class="inst__name">${esc(x.n)}</h3><p class="door__what">${esc(x.w)}</p>
+      <dl class="door__facts"><dt>${esc(LABELS.playsIn)}</dt><dd>${esc(st)}</dd>${WHEN[x.id] ? `<dt>${esc(LABELS.when)}</dt><dd>${esc(WHEN[x.id])}</dd>` : ""}</dl>
+      ${lockLine(BACKSTAGE.lockMethod)}<div class="inst__deep"></div>`; }
+  async function doorText() {   // once in: how the chosen method plays, the part's own text and the lens problem's text
     if (!bs.key || !bs.file) return; instDeep();
-    const el = door.querySelector("[data-door-text]"), item = el && bs.file.items[el.dataset.doorText]; if (!item) return;
-    try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {}
+    for (const el of door.querySelectorAll("[data-deep]:not([data-done])")) { const item = bs.file.items[el.dataset.deep]; if (!item) continue; el.dataset.done = 1;
+      try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
   const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
   function openDoor(kind, k, btn) {
     const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = card ? card.getBoundingClientRect() : null;
-    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind, k); door.inert = false; door.scrollTop = 0;
+    doorLens = kind === "problem" ? k : -1; passOpen(false);
+    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; door.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
     else { door.style.clipPath = "none"; door.classList.add("is-on"); }
     door.focus({ preventScroll: true });
   }
   let doorShut = 0;
   function closeDoor() {
-    if (!door.classList.contains("is-on")) return;
+    if (!door.classList.contains("is-on")) return; passOpen(false);
     const card = doorFrom && doorFrom.closest("[data-drawer]"), r = card && card.classList.contains("is-on") ? card.getBoundingClientRect() : doorRect;
     if (r && !reduceMQ.matches) { door.style.clipPath = inset(r); door.classList.add("is-closing"); doorShut = setTimeout(() => { door.classList.remove("is-on", "is-closing"); door.style.clipPath = ""; }, 520); }
     else door.classList.remove("is-on");
@@ -659,11 +683,20 @@
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
     const b = t.closest("[data-door]"); if (b) { const [kind, k] = b.dataset.door.split(":"); openDoor(kind, kind === "problem" ? +k : k, b); return; }
+    if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
-    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill("part", tab.dataset.doorTab); door.scrollTop = 0; } });
-  door.addEventListener("submit", async e => { const form = e.target.closest(".door__lock"); if (!form) return; e.preventDefault(); e.stopPropagation();
-    const msg = form.querySelector(".backstage__msg"), input = form.querySelector("input");
-    try { bs.key = await bsKey(input.value); form.remove(); doorText(); } catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; input.select(); } });
+    if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
+    if (t.closest("[data-pass-open]")) { passOpen(true); return; }
+    if (!passEl.hidden && !t.closest(".pass")) passOpen(false);   // a click elsewhere on the page closes the pass window
+    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); door.scrollTop = 0; return; }
+    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); door.scrollTop = 0; return; }
+    if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
+  door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
+  door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
+  door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
+    const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");
+    try { bs.key = await bsKey(input.value); door.querySelectorAll("[data-pass-open]").forEach(l => l.remove()); passFill(); doorText(); setTimeout(() => passOpen(false), 1400); }
+    catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; input.select(); } });
   function showDrawer(kind, html) {
     const d = drawers[kind], other = drawers[kind === "problem" ? "part" : "problem"];
     if (!drawerFrom || !drawerFrom.isConnected) drawerFrom = document.activeElement;

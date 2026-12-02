@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=46ee9412">
+<link rel="stylesheet" href="site/styles.css?v=1e679dba">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -1771,14 +1771,79 @@
    "w": "Kotter: a reliable hierarchy for today next to a fast network for change."},
     {"id": "runchange","n": "Run by function, Change by stream","st": ["run","change","land"],
    "w": "Today's work steered per department; tomorrow's built in teams across departments."}]}};
-  // BACKSTAGE: the "learn more" behind a password, in every problem and framework-part panel. The teaser is public; the full texts are
-  // encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
-  const BACKSTAGE = { label: "Backstage pass", teaser: "Lorem ipsum dolor sit amet: behind the curtain, how we would tackle this with you, step by step. Sed posuere consectetur est at lobortis.",
-    lock: "Enter the password to read how each method plays in the framework, and how we would tackle this with you.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.", url: "site/backstage.json?v=c9ba9222" };
+  // WHEN: per method id, one line "When you use it" in the Backstage page's right column (DRAFT, Maarten 2 Dec 2026: to check with Kai)
+  const WHEN = {
+    northstar: "At the start of a strategy period, or when teams pull in different directions.",
+    narrative: "Before the numbers, when people need to know why the change matters to them.",
+    ogsm: "When a strategy must fit on one page and every measure must trace back to it.",
+    okr: "When teams need focus for a quarter and a plain way to see progress.",
+    hoshin: "When goals set at the top must be translated, and challenged, by the teams that carry them.",
+    outcome: "Whenever a goal reads like a to-do list.",
+    frame: "During yearly planning, when everything seems to matter.",
+    golf: "When the portfolio fills up with small work and the big bets keep waiting.",
+    intake: "At the front door of the portfolio, every time a new idea arrives.",
+    link: "When nobody can say which goal a project serves.",
+    sort: "At every portfolio review, to give each piece of work its pile.",
+    wsjf: "When everything is urgent and you still have to pick an order.",
+    tshirt: "Early on, when precise estimates would be false precision.",
+    nnl: "When the roadmap is full of dates nobody believes.",
+    vsm: "When work is slow and nobody can see where it waits.",
+    sipoc: "At the start, to agree in an hour on where a process begins and ends.",
+    service: "When the customer feels the friction but the cause sits behind the scenes.",
+    leak: "When everyone senses the problem but describes it differently.",
+    layers: "When a change touches processes, data and systems at once.",
+    cap: "When reorganisations and new systems keep reshuffling the same work.",
+    links: "When the landscape grew one integration at a time.",
+    core: "Before every build-or-buy decision.",
+    pot: "In budgeting, before run quietly takes it all.",
+    capacity: "Before committing to a plan, to check it can be staffed.",
+    bbb: "Whenever a gap shows up in skills, tools or people.",
+    five: "When a value leak is found and someone has to fix it.",
+    bcase: "When an investment must be decided and one number would hide the risk.",
+    runchange: "When the same people are asked to keep things running and to build what is next.",
+    topo: "When teams wait on each other more than they work.",
+    pom: "When projects deliver and then the team, and what it learned, disappears.",
+    conway: "Before redesigning systems: look at the teams that will build them.",
+    p2p: "When funding per project keeps restarting the same work.",
+    dual: "When the hierarchy is good at today and slow at tomorrow.",
+    basecamp: "When the work is spread over many tools and nobody sees the whole.",
+    wip: "When everyone is busy and little gets finished.",
+    cadence: "From the first week, so every decision has a fixed place.",
+    dolphin: "In long programmes that vanish for months between reports.",
+    gate: "Every quarter, to decide what continues.",
+    pdca: "In every cycle, so each round learns from the last.",
+    buildup: "Before a big decision that needs many people behind it.",
+    complex: "When growth adds effort faster than it adds value.",
+    stoprule: "When exploring something new whose outcome nobody knows yet.",
+  };
 
-  const LABELS = {   // headings inside the side panels
+  // DUETS: the framework is a web, not a chain (Maarten): for every pair of parts, how one shapes the other, both ways (xy: x on y, yx: y on x).
+  // Shown on the Backstage page under "Plays with"; part keys p b m o r (r = Run and Change). DRAFT, Maarten 2 Dec 2026: to check with Kai.
+  const DUETS = [
+    { x: "p", y: "b", xy: "Each goal lands in the blueprint as a capability or value stream that has to change.", yx: "The blueprint shows a goal touches seven systems; the plan moves it from Now to Later." },
+    { x: "p", y: "m", xy: "The plan says what we want to play; the means show how many hands that takes.", yx: "Half the people are tied up in run, so the plan picks fewer goals instead of thinner ones." },
+    { x: "p", y: "o", xy: "Every quarter gate asks the plan’s question: did the number move?", yx: "Orchestration stops work that moves no goal, and the plan gets its room back." },
+    { x: "p", y: "r", xy: "The Now pile of the plan becomes this season’s change work.", yx: "What Run measures every day tells the plan whether its goals were the right ones." },
+    { x: "b", y: "m", xy: "Gold in the blueprint means build and keep your own people; white means buy.", yx: "The systems you already own limit what the blueprint can promise this year." },
+    { x: "b", y: "o", xy: "Teams are shaped around the value streams in the blueprint, not the other way round.", yx: "Orchestration sees two teams keep waiting on each other; the blueprint redraws the line between them." },
+    { x: "b", y: "r", xy: "The value leak in the blueprint becomes the first job of a change team.", yx: "Every change that lands in Run updates the blueprint, so the map stays true." },
+    { x: "m", y: "o", xy: "Two teams need the same three people; orchestration decides who gets them this quarter.", yx: "Orchestration protects a fixed share of the means for change, so run cannot quietly take it all." },
+    { x: "m", y: "r", xy: "One pot, split on purpose: so much for tonight’s concert, so much for next season.", yx: "A change that lands in Run frees the people and money the old way used." },
+    { x: "o", y: "r", xy: "Run is steered per function, change per stream; orchestration keeps both on one clock.", yx: "When a new release hits Run hard, orchestration slows the next one down." },
+  ];
+
+  // BACKSTAGE: the full-screen page behind the "Backstage" button in every problem and framework-part panel. The page is public;
+  // the Backstage pass (the paid part: how each method plays in the framework, how we would tackle a problem) opens with a password.
+  // Those texts are encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
+  const BACKSTAGE = { label: "Backstage", pass: "Backstage pass", passOn: "Pass active", passIn: "You’re in. Every text behind the pass is open, for this visit.",
+    lock: "How each method plays in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
+    ask: "No pass yet?", askLink: "Ask for one", askSubject: "Backstage pass",
+    lockMethod: "How it plays in the framework", lockProblem: "How we would tackle this", url: "site/backstage.json?v=c9ba9222" };
+
+  const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
+    playsIn: "Plays in", when: "When you use it", playsWith: "Plays with", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
   };
 
   /* ================================================================
@@ -2082,10 +2147,11 @@
   /* ---------- the story panels: a small framework on top (where we are), and in a part that plays by itself one more text per step, with a bar per step ---------- */
   const PANEL_PART = { plan: "p", blueprint: "b", means: "m", orchestration: "o", dims: "rc" }, PART_ORDER = ["plan", "blueprint", "means", "orchestration", "dims"];
   // the compass in the cards (Kai): the framework small on top of each story panel, without words; the panel's own part bright, the parts told before half lit
-  { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
-    PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
+  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
+    return `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`; })();   // also used on the Backstage page (Plays with)
+  { PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
-      c.innerHTML = `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`;
+      c.innerHTML = COMPASS_SVG;
       c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", "k " + (pos === here ? "is-now" : pos < here ? "is-seen" : "is-later")); });
       panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
@@ -2255,7 +2321,7 @@
     step(Math.sign(wheelAcc)); wheelAcc = 0;
   }, { passive: false });
   addEventListener("keydown", e => {
-    if (e.key === "Escape" && door.classList.contains("is-on")) { closeDoor(); return; }
+    if (e.key === "Escape" && door.classList.contains("is-on")) { if (!passEl.hidden) { passOpen(false); passBtn.focus({ preventScroll: true }); } else closeDoor(); return; }   // Esc: first the pass window, then the page
     if (e.target.closest && e.target.closest(".door")) return;   // inside Backstage, keys type and scroll
     if (e.key === "Escape" && (openProblem >= 0 || openPart)) { closeDrawers(true); return; }
     if (e.target.closest && e.target.closest("[data-drawer], input")) return;   // arrows and space scroll the open side panel, and type in the Backstage password
@@ -2299,13 +2365,9 @@
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
     return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.title)}</h2><p class="drawer__question">${esc(T.question)}</p><p class="drawer__text">${esc(T.text)}</p>`
       + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`) + doorHTML("part", k); }
-  /* ---------- Backstage pass: a teaser, then the full text after the password (decrypted here; the texts are encrypted in site/backstage.json) ---------- */
+  /* ---------- Backstage pass (the paid part): the texts are encrypted in site/backstage.json and decrypted here with the password; the key stays for this visit only ---------- */
   const bs = { file: null, key: null };
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
-  const backstageHTML = id => `<div class="backstage" data-backstage="${esc(id)}"><button class="backstage__open" type="button" aria-expanded="false">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button>
-    <div class="backstage__body" hidden><p class="drawer__text">${esc(BACKSTAGE.teaser)}</p>
-    <form class="backstage__form"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></form>
-    <p class="backstage__msg" aria-live="polite"></p></div></div>`;
   async function bsKey(pw) {
     if (!(window.crypto && crypto.subtle)) throw new Error("nocrypto");
     const f = bs.file || (bs.file = await (await fetch(BACKSTAGE.url)).json());
@@ -2314,18 +2376,6 @@
     await bsOpen(key, f.check); return key;   // throws on a wrong password
   }
   const bsOpen = async (key, box) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.data))));
-  async function bsReveal(el) {
-    const box = bs.file.items[el.dataset.backstage], body = el.querySelector(".backstage__body");
-    if (!box) { body.querySelector(".backstage__msg").textContent = ""; return; }
-    const T = await bsOpen(bs.key, box);
-    body.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); el.classList.add("is-open");
-  }
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".backstage__open"); if (!b || b.dataset.door) return;
-    const el = b.closest(".backstage"), body = el.querySelector(".backstage__body"), open = body.hidden; body.hidden = !open; b.setAttribute("aria-expanded", open);
-    if (open && bs.key) { bsReveal(el); instDeep(); } else if (open) { const i = body.querySelector("input"); i && i.focus({ preventScroll: true }); } });
-  document.addEventListener("submit", async e => { const form = e.target.closest && e.target.closest(".backstage__form"); if (!form) return; e.preventDefault();
-    const el = form.closest(".backstage"), msg = el.querySelector(".backstage__msg"), pw = form.querySelector("input").value;
-    try { bs.key = await bsKey(pw); await bsReveal(el); instDeep(); } catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; form.querySelector("input").select(); } });   // the key stays for this visit only
   /* ---------- the instruments per part (Kai): in a part's panel on the problems stop, the methods we use for it and a small picture of where each plays; how it plays in the framework is behind the Backstage pass ("i-<id>") ---------- */
   const INST_KEY = { p: "p", b: "b", m: "m", o: "o", r: "rc", c: "rc" };
   function instSVG(key) {
@@ -2369,11 +2419,6 @@
     }
     return out.join("");
   }
-  function instHTML(k) { const key = INST_KEY[k], T = INSTRUMENTS[key]; if (!T) return "";
-    return `<div class="inst" data-inst="${key}">` + section(INSTRUMENTS_TEXT.label, `<p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
-      <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-      <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div>
-      <div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>`) + `</div>`; }
   { const find = el => { const box = el.closest(".inst"); return box && { box, T: INSTRUMENTS[box.dataset.inst] }; };
     const light = (box, st, ids) => { const sc = box.querySelector(".inst__score"), ch = box.querySelector(".inst__chips");
       sc.classList.toggle("is-dim", !!st); sc.querySelectorAll(".ts").forEach(g => g.classList.toggle("is-lit", !!st && st.includes(g.dataset.st)));
@@ -2386,54 +2431,98 @@
     document.addEventListener("pointerout", e => { const f = e.target.closest && find(e.target); if (f && !(e.relatedTarget && f.box.contains(e.relatedTarget))) rest(f); });
     document.addEventListener("click", e => { const c = e.target.closest && e.target.closest(".inst__chip"); if (!c) return; const f = find(c), x = f.T.instruments.find(i => i.id === c.dataset.i);
       f.box.dataset.sel = x.id; f.box.querySelectorAll(".inst__chip").forEach(b => b.setAttribute("aria-pressed", b === c));
-      f.box.querySelector(".inst__detail").innerHTML = `<h4 class="inst__name">${esc(x.n)}</h4><p class="drawer__text">${esc(x.w)}</p><div class="inst__deep"></div>`; rest(f); instDeep(); }); }
+      f.box.querySelector(".inst__detail").innerHTML = methodHTML(f.T, x); rest(f); instDeep(); }); }
   async function instDeep() {   // once the Backstage pass is in, the chosen instrument shows how it plays in the framework
     if (!bs.key || !bs.file) return;
     for (const box of document.querySelectorAll(".inst[data-sel]")) { const deep = box.querySelector(".inst__deep"), item = bs.file.items["i-" + box.dataset.sel]; if (!deep || !item || deep.dataset.i === box.dataset.sel) continue;
       deep.dataset.i = box.dataset.sel; try { const T = await bsOpen(bs.key, item); deep.innerHTML = T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
-  /* ---------- Backstage (Kai, option B): the card's button unfolds the card into a full-screen page; the repertoire is public, how it plays in the framework opens with the password ---------- */
+  /* ---------- Backstage (Kai, option B; Maarten 2 Dec 2026): a panel's button unfolds into a full-screen page. On top a bar: "Backstage", the part tabs, the Backstage pass
+     (the paid part: a button with a small window for the password) and the close cross. A tab: the repertoire (picture and methods) left, the chosen method right
+     (what, where it plays, when you use it); below, how the part plays with the others (DUETS: a web, not a chain) and the problems it helps solve.
+     A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
   const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
-  const door = document.createElement("section"); door.className = "door glass"; door.setAttribute("aria-label", BACKSTAGE.label); door.tabIndex = -1; door.inert = true;
-  door.innerHTML = `<button class="close close--corner door__close" type="button" data-door-close aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button><div class="door__body" data-door-body></div>`;
-  document.body.appendChild(door);
-  let doorFrom = null, doorRect = null, doorWhat = null;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
-  const lockHTML = () => bs.key ? "" : `<form class="door__lock backstage__form"><p class="drawer__h">${esc(BACKSTAGE.label)}</p><p class="drawer__text">${esc(BACKSTAGE.lock)}</p>
-    <div class="door__row"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></div><p class="backstage__msg" aria-live="polite"></p></form>`;
-  function doorFill(kind, k) {
-    doorWhat = [kind, k]; const body = door.querySelector("[data-door-body]");
-    if (kind === "part") { const key = INST_KEY[k], T = INSTRUMENTS[key], tabKey = k === "c" ? "r" : k;
-      body.innerHTML = `<p class="door__kicker">${esc(BACKSTAGE.label)} · ${esc(PART_TAB_NAME[tabKey])}</p>
-        <div class="door__tabs" role="tablist">${PART_TABS.map(t => `<button type="button" role="tab" class="door__tab" aria-selected="${t === tabKey}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
-        <div class="inst door__grid" data-inst="${key}">
-          <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
-            <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
-            <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
-          <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${lockHTML()}<div class="door__part" data-door-text="${esc(k)}"></div></div>
-        </div>`;
-      const first = body.querySelector(".inst__chip"); first && first.click();
-    } else { const P = PROBLEMS[k];
-      body.innerHTML = `<p class="door__kicker">${esc(BACKSTAGE.label)}</p><div class="door__grid"><div class="door__main"><h2 class="door__title">${esc(P.line)}</h2><p class="drawer__text">${esc(BACKSTAGE.teaser)}</p></div>
-        <div class="door__side">${lockHTML()}<div class="door__part" data-door-text="${esc(P.id)}"></div></div></div>`; }
+  const tabOf = k => k === "c" ? "r" : k, partsOf = P => [...new Set(P.parts.map(tabOf))], keysOf = t => t === "r" ? ["r", "c"] : [t];
+  const LOCK_SVG = '<svg class="lock" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path class="lock__arc" d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>';
+  const CROSS_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg>';
+  const door = document.createElement("section"); door.className = "door glass"; door.setAttribute("aria-label", BACKSTAGE.label); door.tabIndex = -1; door.inert = true;
+  door.innerHTML = `<header class="door__bar"><div class="door__barin">
+      <p class="door__brand">${esc(BACKSTAGE.label)}</p>
+      <div class="door__tabs" role="tablist" aria-label="${esc(BACKSTAGE.label)}">${PART_TABS.map(t => `<button type="button" role="tab" class="door__tab" aria-selected="false" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
+      <div class="door__end"><button class="door__pass" type="button" aria-expanded="false" aria-controls="doorPass" data-pass-toggle>${LOCK_SVG}<span data-pass-label>${esc(BACKSTAGE.pass)}</span></button>
+        <button class="close door__close" type="button" data-door-close aria-label="Close">${CROSS_SVG}</button></div>
+      <div class="pass" id="doorPass" role="dialog" aria-label="${esc(BACKSTAGE.pass)}" hidden></div>
+    </div></header><div class="door__body" data-door-body></div>`;
+  document.body.appendChild(door);
+  const passEl = door.querySelector(".pass"), passBtn = door.querySelector("[data-pass-toggle]");
+  const passMail = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(BACKSTAGE.askSubject);
+  function passFill() {
+    passEl.innerHTML = `<p class="pass__title">${LOCK_SVG}${esc(BACKSTAGE.pass)}</p>` + (bs.key ? `<p class="drawer__text">${esc(BACKSTAGE.passIn)}</p>`
+      : `<p class="drawer__text">${esc(BACKSTAGE.lock)}</p><form class="backstage__form pass__form"><input type="password" autocomplete="off" placeholder="${esc(BACKSTAGE.prompt)}" aria-label="${esc(BACKSTAGE.prompt)}"><button type="submit">${esc(BACKSTAGE.unlock)}</button></form>
+        <p class="backstage__msg" aria-live="polite"></p><p class="pass__ask">${esc(BACKSTAGE.ask)} <a href="${passMail}">${esc(BACKSTAGE.askLink)}</a></p>`);
+    door.classList.toggle("has-pass", !!bs.key); door.querySelector("[data-pass-label]").textContent = bs.key ? BACKSTAGE.passOn : BACKSTAGE.pass;
+  }
+  function passOpen(on) {
+    if (on === !passEl.hidden) return; passEl.hidden = !on; passBtn.setAttribute("aria-expanded", on);
+    if (on) { passFill(); const i = passEl.querySelector("input"); (i || passEl).focus({ preventScroll: true }); }
+  }
+  let doorFrom = null, doorRect = null, doorTab = "p", doorLens = -1;
+  const lockLine = text => bs.key ? "" : `<button class="lockline" type="button" data-pass-open>${LOCK_SVG}<span>${esc(text)}</span></button>`;
+  function lensHTML() { if (doorLens < 0) return ""; const P = PROBLEMS[doorLens];
+    return `<section class="lens"><div class="lens__top"><p class="lens__kicker">${esc(LABELS.lens)}</p><button class="lens__clear" type="button" data-lens-clear>${esc(LABELS.clearLens)}${CROSS_SVG}</button></div>
+      <h2 class="lens__title">${esc(P.line)}</h2><p class="drawer__text">${esc(P.solve)}</p>
+      <div class="lens__in"><span class="lens__label">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(t => `<button type="button" class="lens__part${t === doorTab ? " is-here" : ""}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
+      ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
+  function duetsHTML(t) {   // the four parts this one plays with, each both ways; hovering a row lights that part in the small figure
+    const rows = DUETS.filter(d => d.x === t || d.y === t).map(d => { const o = d.x === t ? d.y : d.x, out = d.x === t ? d.xy : d.yx, back = d.x === t ? d.yx : d.xy;
+      return `<li class="duet" data-duet="${o}"><button type="button" class="duet__part" data-door-tab="${o}">${esc(PART_TAB_NAME[o])}<span aria-hidden="true">&rarr;</span></button>
+        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[t])} shapes ${esc(PART_TAB_NAME[o])}">&rarr;</span>${esc(out)}</p>
+        <p class="duet__line"><span class="duet__dir" title="${esc(PART_TAB_NAME[o])} shapes ${esc(PART_TAB_NAME[t])}">&larr;</span>${esc(back)}</p></li>`; }).join("");
+    return `<section class="door__duets"><h3 class="drawer__h">${esc(LABELS.playsWith)}</h3><div class="duets"><div class="compass duets__fig" aria-hidden="true">${COMPASS_SVG}</div><ul class="duets__list">${rows}</ul></div></section>`; }
+  function probsHTML(t) { const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
+    return `<section class="door__probs"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
+      `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
+  function duetLight(o) {   // the small figure: this part bright, the others half; the part of the row under the pointer joins it
+    const fig = door.querySelector(".duets__fig"); if (!fig) return; const here = keysOf(doorTab), pair = o ? keysOf(o) : [];
+    fig.querySelectorAll(".k").forEach(g => g.setAttribute("class", "k " + (here.includes(g.dataset.k) ? "is-now" : pair.includes(g.dataset.k) ? "is-now is-pair" : "is-seen")));
+    door.querySelectorAll(".duet").forEach(li => li.classList.toggle("is-lit", li.dataset.duet === o));
+  }
+  function doorFill(t) {
+    doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
+    door.querySelectorAll(".door__tab").forEach(b => { const on = b.dataset.doorTab === t; b.setAttribute("aria-selected", on); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 24, behavior: "smooth" }); });   // phones: the chosen tab scrolls into the row
+    body.innerHTML = lensHTML() + `<div class="inst door__grid" data-inst="${key}">
+        <div class="door__main"><h2 class="door__title">${esc(INSTRUMENTS_TEXT.label)}</h2><p class="inst__lead">${esc(INSTRUMENTS_TEXT.lead)}</p>
+          <svg class="inst__score" viewBox="0 0 400 236" aria-hidden="true">${instSVG(key)}</svg>
+          <div class="inst__chips">${T.instruments.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>
+        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}</div>
+      </div><div class="door__lower">${duetsHTML(t)}${probsHTML(t)}</div>`;
+    duetLight(null);
+    const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
-  async function doorText() {   // once in: the deeper text of the chosen method and the page's own backstage text
+  function methodHTML(T, x) {   // the right column: the chosen method
+    const st = x.st.map(k => T.stages.find(s => s.k === k).name).join(", ");
+    return `<h3 class="inst__name">${esc(x.n)}</h3><p class="door__what">${esc(x.w)}</p>
+      <dl class="door__facts"><dt>${esc(LABELS.playsIn)}</dt><dd>${esc(st)}</dd>${WHEN[x.id] ? `<dt>${esc(LABELS.when)}</dt><dd>${esc(WHEN[x.id])}</dd>` : ""}</dl>
+      ${lockLine(BACKSTAGE.lockMethod)}<div class="inst__deep"></div>`; }
+  async function doorText() {   // once in: how the chosen method plays, the part's own text and the lens problem's text
     if (!bs.key || !bs.file) return; instDeep();
-    const el = door.querySelector("[data-door-text]"), item = el && bs.file.items[el.dataset.doorText]; if (!item) return;
-    try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {}
+    for (const el of door.querySelectorAll("[data-deep]:not([data-done])")) { const item = bs.file.items[el.dataset.deep]; if (!item) continue; el.dataset.done = 1;
+      try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
   const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
   function openDoor(kind, k, btn) {
     const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = card ? card.getBoundingClientRect() : null;
-    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind, k); door.inert = false; door.scrollTop = 0;
+    doorLens = kind === "problem" ? k : -1; passOpen(false);
+    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; door.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
     else { door.style.clipPath = "none"; door.classList.add("is-on"); }
     door.focus({ preventScroll: true });
   }
   let doorShut = 0;
   function closeDoor() {
-    if (!door.classList.contains("is-on")) return;
+    if (!door.classList.contains("is-on")) return; passOpen(false);
     const card = doorFrom && doorFrom.closest("[data-drawer]"), r = card && card.classList.contains("is-on") ? card.getBoundingClientRect() : doorRect;
     if (r && !reduceMQ.matches) { door.style.clipPath = inset(r); door.classList.add("is-closing"); doorShut = setTimeout(() => { door.classList.remove("is-on", "is-closing"); door.style.clipPath = ""; }, 520); }
     else door.classList.remove("is-on");
@@ -2441,11 +2530,20 @@
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
     const b = t.closest("[data-door]"); if (b) { const [kind, k] = b.dataset.door.split(":"); openDoor(kind, kind === "problem" ? +k : k, b); return; }
+    if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
-    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill("part", tab.dataset.doorTab); door.scrollTop = 0; } });
-  door.addEventListener("submit", async e => { const form = e.target.closest(".door__lock"); if (!form) return; e.preventDefault(); e.stopPropagation();
-    const msg = form.querySelector(".backstage__msg"), input = form.querySelector("input");
-    try { bs.key = await bsKey(input.value); form.remove(); doorText(); } catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; input.select(); } });
+    if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
+    if (t.closest("[data-pass-open]")) { passOpen(true); return; }
+    if (!passEl.hidden && !t.closest(".pass")) passOpen(false);   // a click elsewhere on the page closes the pass window
+    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); door.scrollTop = 0; return; }
+    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); door.scrollTop = 0; return; }
+    if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
+  door.addEventListener("pointerover", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
+  door.addEventListener("focusin", e => { const li = e.target.closest(".duet"); duetLight(li ? li.dataset.duet : null); });
+  door.addEventListener("submit", async e => { const form = e.target.closest(".pass__form"); if (!form) return; e.preventDefault(); e.stopPropagation();
+    const msg = passEl.querySelector(".backstage__msg"), input = form.querySelector("input");
+    try { bs.key = await bsKey(input.value); door.querySelectorAll("[data-pass-open]").forEach(l => l.remove()); passFill(); doorText(); setTimeout(() => passOpen(false), 1400); }
+    catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; input.select(); } });
   function showDrawer(kind, html) {
     const d = drawers[kind], other = drawers[kind === "problem" ? "part" : "problem"];
     if (!drawerFrom || !drawerFrom.isConnected) drawerFrom = document.activeElement;

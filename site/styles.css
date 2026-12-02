@@ -446,38 +446,104 @@ p, ul, h1, h2 { margin: 0; }
 .inst__deep .drawer__text { margin-top: var(--space-2xs); color: var(--color-text); }
 @media (prefers-reduced-motion: reduce) { .inst__score .lnk.go { animation: none; } }
 
-/* ---- Backstage (Kai, option B): the card unfolds into a full-screen page (clip-path from the card's rectangle); repertoire left, the method and the password right ---- */
+/* ---- Backstage (Kai, option B; Maarten 2 Dec 2026): the card unfolds into a full-screen page (clip-path from the card's rectangle). A bar on top (Backstage, the part tabs,
+   the Backstage pass, the cross); per tab the repertoire left and the chosen method right, below how the part plays with the others and the problems it helps solve ---- */
 .door { position: fixed; inset: 0; z-index: 9; overflow-y: auto; overscroll-behavior: contain; background: var(--color-glass-strong); -webkit-backdrop-filter: blur(26px) saturate(1.1); backdrop-filter: blur(26px) saturate(1.1);
   opacity: 0; visibility: hidden; outline: none; clip-path: inset(0 round 0); transition: clip-path .55s var(--ease-in-out), opacity .3s ease, visibility 0s linear .55s; }
 .door.is-on { opacity: 1; visibility: visible; transition: clip-path .6s var(--ease-in-out), opacity .2s ease, visibility 0s; }
 .door.is-closing { opacity: 0; transition: clip-path .5s var(--ease-in-out), opacity .3s ease .25s, visibility 0s linear .55s; }
-.door__body { max-width: 72rem; margin: 0 auto; padding: calc(var(--nav-top) + 48px) var(--gutter) 64px; }
-.door.is-on .door__body { animation: door-in .5s ease .3s both; }
-@keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.door__close { position: fixed; top: calc(var(--nav-top) + 4px); right: var(--gutter); z-index: 1; }
-.door__kicker { margin: 0; font: 500 .62rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--color-highlight); }
-.door__tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: var(--space-m) 0 var(--space-l); border-bottom: 1px solid var(--panel-border); }
-.door__tab { all: unset; cursor: pointer; padding: .6rem 0; font: 400 .85rem/1 var(--font-sans); color: var(--color-text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.door.glass { border-radius: 0; border: 0; }
+.door { --door-bar: calc(var(--nav-top) + 52px); }
+.door__bar { position: sticky; top: 0; z-index: 2; background: rgb(28 16 12 / .93); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--panel-border); }
+.door__barin { position: relative; max-width: 72rem; margin: 0 auto; padding: var(--nav-top) var(--gutter) 0; min-height: var(--door-bar); box-sizing: border-box; display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
+.door__brand { margin: 0; font: 500 .6875rem/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--color-text); white-space: nowrap; }
+.door__tabs { display: flex; gap: clamp(12px, 2vw, 26px); align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+.door__tabs::-webkit-scrollbar { display: none; }
+.door__tab { all: unset; cursor: pointer; position: relative; display: flex; align-items: center; gap: 6px; font: 400 .85rem/1 var(--font-sans); color: var(--color-text-muted); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .door__tab:hover { color: var(--color-text); } .door__tab[aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-highlight); }
 .door__tab:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.door__tab.is-lens::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--color-highlight); }   /* a part that solves the lens problem */
+.door__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2xs); }
+.door__pass { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5em; padding: .55rem .95rem; border-radius: var(--radius-pill); white-space: nowrap;
+  background: var(--color-highlight); color: var(--palette-shadow); border: 1px solid var(--color-highlight); font: 500 var(--text-ui)/1 var(--font-sans); letter-spacing: .03em; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.door__pass:hover, .door__pass[aria-expanded="true"] { background: transparent; color: var(--color-highlight); }
+.door__pass:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.door.has-pass .door__pass { background: transparent; color: var(--color-highlight); }
+.lock { width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.door.has-pass .lock__arc { transform: translate(2.6px, -1px); }   /* the pass is in: the lock stands open */
+.pass { position: absolute; z-index: 3; top: calc(100% + 8px); right: var(--gutter); width: min(22rem, calc(100vw - 2 * var(--gutter))); box-sizing: border-box; padding: var(--space-m);
+  background: rgb(28 16 12 / .97); border: 1px solid var(--color-line-soft); border-radius: var(--radius-glass); box-shadow: var(--shadow-glass); outline: none; }
+.pass[hidden] { display: none; }
+.pass__title { display: flex; align-items: center; gap: .5em; margin: 0 0 var(--space-2xs); font: 500 .62rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); }
+.pass__ask { margin: var(--space-s) 0 0; padding-top: var(--space-s); border-top: 1px solid var(--panel-border); font: 400 var(--text-ui)/1.4 var(--font-sans); color: var(--color-text-muted); }
+.pass__ask a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 3px; }
+.pass__ask a:hover { text-decoration-color: var(--color-highlight); }
+.door__close { flex: none; margin-right: -8px; }
+.door__body { max-width: 72rem; margin: 0 auto; padding: var(--space-l) var(--gutter) 64px; box-sizing: border-box; }
+.door.is-on .door__body { animation: door-in .5s ease .3s both; }
+@keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-l) clamp(24px, 4vw, 64px); align-items: start; }
 .door__title { margin: 0 0 var(--space-2xs); font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-serif); text-wrap: balance; }
-.door__main .drawer__text { margin-top: var(--space-s); max-width: 36rem; }
 .door .inst__score { max-width: 40rem; margin: var(--space-m) 0; }
 .door .inst__chip { font-size: .8rem; }
-.door__side { position: sticky; top: calc(var(--nav-top) + 48px); display: grid; gap: var(--space-l); }
+.door__side { position: sticky; top: calc(var(--door-bar) + var(--space-l)); display: grid; gap: var(--space-l); padding-top: .4rem; }
 .door .inst__detail { margin-top: 0; }
-.door .inst__name { font-size: 1.5rem; }
-.door__lock { padding-top: var(--space-m); border-top: 1px solid var(--panel-border); }
-.door__lock .drawer__h { margin-top: 0; }
-.door__row { display: flex; gap: var(--space-2xs); margin-top: var(--space-s); }
-.door__part:empty { display: none; }
-.door__part .drawer__h { margin-top: 0; } .door__part .drawer__text + .drawer__text { margin-top: var(--space-s); }
+.door .inst__name { font-size: 1.5rem; margin-bottom: var(--space-2xs); }
+.door__what { margin: 0; font: italic 400 1.05rem/1.35 var(--font-serif); color: var(--color-text); }
+.door__facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-xs) var(--space-m); margin: var(--space-m) 0 0; padding-top: var(--space-m); border-top: 1px solid var(--panel-border); }
+.door__facts dt { font: 500 .62rem/1.9 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); }
+.door__facts dd { margin: 0; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
+.lockline { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .55em; margin-top: var(--space-m); font: 400 var(--text-ui)/1.3 var(--font-sans); color: var(--color-text-muted); }
+.lockline span { text-decoration: underline; text-decoration-color: var(--color-line-soft); text-underline-offset: 4px; }
+.lockline:hover { color: var(--color-highlight); } .lockline:hover span { text-decoration-color: var(--color-highlight); }
+.lockline:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.door__deep:empty { display: none; }
+.door__deep .drawer__h { margin-top: 0; } .door__deep .drawer__text + .drawer__text { margin-top: var(--space-s); }
+.door .inst__deep:not(:empty) { margin-top: var(--space-m); }
+/* below the repertoire: how this part plays with the others (left), and the problems it helps solve (right) */
+.door__lower { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-l) clamp(24px, 4vw, 64px); margin-top: clamp(40px, 6vh, 64px); padding-top: var(--space-l); border-top: 1px solid var(--panel-border); }
+.door__lower .drawer__h { margin-top: 0; margin-bottom: var(--space-s); }
+.duets { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-m); align-items: start; }
+.duets__fig.compass { float: none; width: 92px; margin: 4px 0 0; }
+.compass .is-pair .part { fill: rgb(252 232 216 / .1); }
+.duets__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-s); }
+.duet { padding: var(--space-s) 0 0; border-top: 1px solid var(--panel-border); transition: opacity var(--dur-fast) ease; }
+.duet:first-child { border-top: 0; padding-top: 0; }
+.duets__list:has(.duet.is-lit) .duet:not(.is-lit) { opacity: .45; }
+.duet__part { all: unset; cursor: pointer; display: inline-flex; gap: .45em; margin-bottom: var(--space-3xs); font: 400 1.05rem/1.2 var(--font-serif); color: var(--color-text); }
+.duet__part span { color: var(--color-text-muted); transition: transform var(--dur-fast) ease, color var(--dur-fast) ease; }
+.duet__part:hover span, .duet__part:focus-visible span { transform: translateX(3px); color: var(--color-highlight); }
+.duet__part:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.duet__line { display: grid; grid-template-columns: 1.1em 1fr; margin: 0; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
+.duet__dir { color: var(--color-highlight); cursor: default; }
+.door__problist { display: grid; gap: 6px; }
+.door__prob { all: unset; cursor: pointer; padding: .55rem .85rem; border: 1px solid var(--panel-border); border-radius: 12px; background: rgb(var(--rgb-paper) / .03); font: 400 .98rem/1.3 var(--font-serif); color: var(--color-text);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.door__prob:hover { border-color: var(--color-highlight); }
+.door__prob.is-on { border-color: var(--color-highlight); background: rgb(252 232 216 / .1); }
+.door__prob:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+/* the lens: one problem on top of the page; its parts marked in the tabs */
+.lens { margin-bottom: clamp(28px, 5vh, 48px); padding: var(--space-m) var(--space-l) var(--space-l); border: 1px solid var(--panel-border); border-radius: var(--radius-glass); background: rgb(252 232 216 / .05); }
+.lens__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); margin-bottom: var(--space-2xs); }
+.lens__kicker { margin: 0; font: 500 .62rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-highlight); }
+.lens__clear { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5em; font: 400 var(--text-ui)/1 var(--font-sans); color: var(--color-text-muted); }
+.lens__clear svg { width: var(--close-icon); height: var(--close-icon); fill: none; stroke: currentColor; stroke-width: var(--close-stroke); stroke-linecap: round; }
+.lens__clear:hover { color: var(--color-highlight); } .lens__clear:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.lens__title { margin: 0 0 var(--space-xs); max-width: 44rem; font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.2 var(--font-serif); text-wrap: balance; }
+.lens .drawer__text { max-width: 44rem; }
+.lens__in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-s); }
+.lens__label { margin-right: 6px; font: 500 .62rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); }
+.lens__part { all: unset; cursor: pointer; padding: .38rem .75rem; border: 1px solid var(--panel-border); border-radius: var(--radius-pill); font: 400 .78rem/1.2 var(--font-sans); color: var(--color-text); }
+.lens__part:hover { border-color: var(--color-highlight); } .lens__part.is-here { background: var(--color-highlight); color: var(--palette-shadow); border-color: var(--color-highlight); }
+.lens__part:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+.lens .door__deep:not(:empty) { margin-top: var(--space-m); padding-top: var(--space-m); border-top: 1px solid var(--panel-border); }
 @media (max-width: 720px) {
-  .door__body { padding-top: calc(var(--nav-top) + 40px); }
-  .door__grid { grid-template-columns: minmax(0, 1fr); }
+  .door { --door-bar: calc(var(--nav-top) + 92px); }
+  .door__barin { flex-wrap: wrap; row-gap: 0; padding-top: calc(var(--nav-top) + 4px); }
+  .door__brand { order: 1; } .door__end { order: 2; } .door__tabs { order: 3; flex: 0 0 100%; height: 44px; margin: 6px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .door__pass { padding: .5rem .8rem; }
+  .door__grid, .door__lower { grid-template-columns: minmax(0, 1fr); }
   .door__side { position: static; }
-  .door__tabs { gap: 2px 14px; }
+  .lens { padding: var(--space-m); }
+  .duets { grid-template-columns: minmax(0, 1fr); } .duets__fig.compass { display: none; }
 }
-.door__lock.backstage__form { display: block; margin-top: 0; } .door__row input { flex: 1 1 auto; }
-.door.glass { border-radius: 0; border: 0; }
