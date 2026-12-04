@@ -217,10 +217,9 @@ p, ul, h1, h2 { margin: 0; }
   transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s linear .7s; }
 .fw.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s; }
 .fw.is-side { left: 72%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .4375); width: var(--problems-fw-size); }   /* top level with the first problem */
-.fw-glass { position: absolute; z-index: 3; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 0;   /* the diagram's circle as glass, like the panels; story.js keeps it on the circle */
+.fw-glass { position: absolute; z-index: 3; left: 0; top: 0; border-radius: var(--radius-glass); pointer-events: none; opacity: 0;   /* the diagram's frame as glass, like the panels; story.js keeps it on the frame */
   background: var(--color-glass); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); }
-.fw > circle { fill: none; }   /* the glass behind it is the fill */
-.fw .ring { stroke: none; }
+.fw .ring { fill: none; stroke: none; }   /* the frame: the glass behind it is the fill */
 .fw .part { fill: rgb(var(--rgb-paper) / .08); stroke: none; }   /* every part a soft field: no coloured parts, no outline */
 .fw .arc { fill: none; stroke: var(--color-text); stroke-width: 2.4; }   /* drawn by story.js (arcTick): the line and its head move together */
 .fw .tip { fill: var(--color-text); }
@@ -361,11 +360,12 @@ p, ul, h1, h2 { margin: 0; }
 .panel__step i { position: absolute; inset: 0; background: var(--color-highlight); transform-origin: 0 0; transform: scaleX(0); }
 .panel__step:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; border-radius: 4px; }
 .compass svg { display: block; width: 100%; height: auto; overflow: visible; }
-.compass .ring, .compass .part, .compass .arc { fill: none; stroke: rgb(var(--rgb-paper) / .3); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .6s ease, fill .6s ease; }
-.compass .tip { fill: rgb(var(--rgb-paper) / .3); transition: fill .6s ease; }
-.compass .is-seen .part, .compass .is-seen .arc { stroke: rgb(var(--rgb-paper) / .6); } .compass .is-seen .part { fill: rgb(var(--rgb-paper) / .06); } .compass .is-seen .tip { fill: rgb(var(--rgb-paper) / .6); }
-.compass .is-now .part { fill: rgb(252 232 216 / .22); stroke: var(--color-highlight); stroke-width: 1.6; }
-.compass .is-now .arc { stroke: var(--color-highlight); stroke-width: 2; } .compass .is-now .tip { fill: var(--color-highlight); }
+.compass .ring, .compass .part { fill: rgb(var(--rgb-paper) / .1); stroke: none; transition: fill .6s ease; }   /* no lines, no colour (Maarten): tints of white */
+.compass .ring { fill: rgb(var(--rgb-paper) / .06); }   /* Orchestration: the field behind the rest */
+.compass .arc, .compass .tip { display: none; }
+.compass .is-seen .part { fill: rgb(var(--rgb-paper) / .18); }
+.compass .is-now .part { fill: rgb(var(--rgb-paper) / .55); }
+.compass:has(.k[data-k="o"].is-now) .ring { fill: rgb(var(--rgb-paper) / .3); } .compass:has(.k[data-k="o"].is-seen) .ring { fill: rgb(var(--rgb-paper) / .1); }
 @media (max-width: 720px) { .compass { width: 60px; margin: -4px -4px 6px 12px; } }
 
 /* framework build-up (Kai, option C): the new part's name big in the middle, then it shrinks into its place */
@@ -598,11 +598,11 @@ p, ul, h1, h2 { margin: 0; }
 .panel__back::after { content: "\2192"; }
 .panel__back:hover { background: var(--btn-fill-hover); }
 .panel__back:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-@media (max-width: 720px) { .panel__rel { margin-top: var(--space-4); } .panel__back { margin-top: var(--space-4); } }
+@media (max-width: 720px) { .panel__rel { display: none; } .panel__back { margin-top: var(--space-4); } }   /* phones: three parts per card, no How it connects (Maarten) */
 @media (prefers-reduced-motion: reduce) { .panel .step-in { animation: none; } .veil, .veil.is-on { transition: none; } }
-.compass .is-ref .part, .compass .is-ref .arc, .compass .is-ref .tip { transition: fill .8s ease .5s, stroke .8s ease .5s; }
-.panel:has(.panel__rel:not(.is-later)) .compass .is-ref .part { fill: rgb(241 64 11 / .1); stroke: rgb(241 64 11 / .5); stroke-width: 1.2; }   /* quieter than the conductor (Maarten) */
-.panel:has(.panel__rel:not(.is-later)) .compass .is-ref .arc { stroke: rgb(241 64 11 / .5); stroke-width: 1.6; } .panel:has(.panel__rel:not(.is-later)) .compass .is-ref .tip { fill: rgb(241 64 11 / .5); }
+.compass .is-ref .part { transition: fill .8s ease .5s; }
+.panel:has(.panel__rel:not(.is-later)) .compass .is-ref .part { fill: rgb(var(--rgb-paper) / .32); }   /* the related parts: a lighter white, no colour (Maarten) */
+.panel:has(.panel__rel:not(.is-later)) .compass:has(.k[data-k="o"].is-ref) .ring { fill: rgb(var(--rgb-paper) / .2); }
 /* the call to action on the problems stop (Kai): one quiet line under each heading; the first time, one card and one part light up briefly */
 .problems__hint { margin: calc(var(--space-1) - var(--space-2)) 0 calc(var(--problems-hint) - 1.15rem); font: 400 var(--text-lede)/1.2 var(--font-sans);   /* right under its heading: space-1 (the list's own gap taken off) */ color: var(--color-text-muted); text-shadow: var(--shadow-text); }
 .problems__hint--fw { position: absolute; left: 72%; top: calc(var(--problems-top) + var(--problems-head) * 1.15 + var(--space-1));   /* the same gap as on the left */ transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: opacity .8s ease .6s; }
@@ -658,3 +658,4 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-4); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
+@media (max-width: 720px) { .meet--fw { right: calc(var(--gutter) + 5.2rem - var(--space-3) - var(--space-2)); } }   /* phones: the menu items closer (about 12px) */

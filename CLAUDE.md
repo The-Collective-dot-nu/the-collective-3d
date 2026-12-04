@@ -43,7 +43,7 @@ Two people work on this site, each with their own Claude. These rules keep the w
 - 2 dimensions: **Run** (tonight's concert, organised by function) and **Change** (next season's symphony, in rehearsal; multidisciplinary teams around a value stream).
 - **Orchestration** = the conductor. The conductor is NOT The Collective; The Collective is not in the picture, it helps the orchestra.
 - "The score" = Blueprint only, never the whole framework. Part 4 must not name specific services or products; cheeky tone is wanted.
-- Framework figure = round variant "B2" (three bands, two columns, circle with arrow).
+- Framework figure: a square (Maarten, 4 Dec 2026; Kai had chosen the round "B2" on 20 Oct and kept it open, to confirm in the pull request): Orchestration as the square frame with its arrow, three bands (Plan, Blueprint, Means) ending where Change ends, two columns Run and Change rising above the bands with their names and notes inside, one margin all round; a blurred glass square behind it. The compass in the cards is the same square without words, lines or colour (tints of white).
 
 ## Visual rules (art direction, see `docs/inputs/`)
 

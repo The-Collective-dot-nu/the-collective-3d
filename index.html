@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=cef98211">
+<link rel="stylesheet" href="site/styles.css?v=48500f23">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -135,8 +135,8 @@
         </div>
       </div>
       <div class="coll__team">
-        <figure class="coll__person"><img src="site/team/maarten.jpg?v=7aabbb79" alt="Maarten Stienstra" width="160" height="160" loading="lazy" decoding="async"><figcaption><b>Maarten Stienstra</b><span>Shows where the plan and the daily work drift apart, for what you do today and what you want next.</span></figcaption></figure>
-        <figure class="coll__person"><img src="site/team/kai.jpg?v=642e8ca6" alt="Kai Jacobse" width="160" height="160" loading="lazy" decoding="async"><figcaption><b>Kai Jacobse</b><span>Works where the plan meets the people: keeping today running, while making what is next actually happen.</span></figcaption></figure>
+        <figure class="coll__person"><img src="site/team/maarten.jpg?v=7aabbb79" alt="Maarten Stienstra" width="160" height="160" decoding="async"><figcaption><b>Maarten Stienstra</b><span>Shows where the plan and the daily work drift apart, for what you do today and what you want next.</span></figcaption></figure>
+        <figure class="coll__person"><img src="site/team/kai.jpg?v=642e8ca6" alt="Kai Jacobse" width="160" height="160" decoding="async"><figcaption><b>Kai Jacobse</b><span>Works where the plan meets the people: keeping today running, while making what is next actually happen.</span></figcaption></figure>
       </div>
       <footer class="coll__cta">
         <p class="coll__ask">Recognise this?</p>
@@ -2060,20 +2060,23 @@
   // "It isn't": each step shows one more line (S.lines), and one thing happens with it (t1-t6)
   const showLines = S => { const n = S.lines ?? 4; lineEls.forEach(li => li.classList.toggle("is-shown", +li.dataset.line <= n)); };
   const lineEls = [...document.querySelectorAll("[data-line]")], dimsLate = $("#dimsLate"), fwEl = $("#fw");
-  { // the framework figure, B2: floating rounded bands inside a circle, two columns, the Orchestration ring with its arrow
-    const CX = 320, CY = 262, R = 192;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
-    const pill = (x, y, w, h) => `<rect class="part" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(w, h) / 2).toFixed(1)}"/>`;
-    const band = (d, k, l, sub) => { const hw = Math.sqrt(R * R - (Math.abs(d) + 32) ** 2);
-      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 4}">${l}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 16}">${sub}</text></g>`; };   // label and sub centred in the band as a block
-    const SPAN = 104 + 30;   // Run and Change reach from the top of Plan to the bottom of Means, so their labels line up
-    const col = (dx, k, l, sub) => { const hh = SPAN;
-      return `<g class="k" data-k="${k}">${pill(CX + dx - 28, CY - hh, 56, 2 * hh)}<text class="lab" x="${CX + dx}" y="${(CY - hh - 10).toFixed(1)}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${CX + dx}" y="${CY + hh + 18 + j * 14}" text-anchor="middle">${t}</text>`).join("")}</g>`; };   // RUN and CHANGE: label above the column, the sub small below it (Kai, 27 Nov; up the column was rejected)
-    const RO = 228, a = 0.2;   // the arrow ends just before its start: almost a full circle
+  let FW_BOX = "0 0 640 560";   // the frame's box, for the compass
+  { // the framework figure (Maarten, Dec 2026; was the round B2): a square frame for Orchestration with its arrow, three bands, two columns that rise above them with their names inside
+    const CX = 320, CY = 262;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
+    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 8, FR = 12;   // P: one margin all round inside the frame; the bands end where Change ends
+    const H = 2 * P + HH + 3 * BH + 2 * BG, T = CY - H / 2, B = T + H, Lf = CX - H / 2, Rf = CX + H / 2;   // a square
+    const bandL = Lf + P, bandR = Rf - P, colTop = T + P, bandTop = colTop + HH;
+    const box = (x, y, w, h) => `<rect class="part" x="${x}" y="${y}" width="${w}" height="${h}" rx="${RX}"/>`;
+    const band = (n, k, l, sub) => { const y = bandTop + n * (BH + BG);
+      return `<g class="k" data-k="${k}">${box(bandL, y, bandR - bandL, BH)}<text class="lab band" x="${bandL + 20}" y="${y + 32}">${l}</text><text class="sub" x="${bandL + 20}" y="${y + 52}">${sub}</text></g>`; };
+    const col = (x, k, l, sub) => `<g class="k" data-k="${k}">${box(x, colTop, CW, HH + 3 * BH + 2 * BG)}<text class="lab" x="${x + CW / 2}" y="${colTop + 24}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${x + CW / 2}" y="${colTop + 41 + j * 13}" text-anchor="middle">${t}</text>`).join("")}</g>`;   // the name and its note at the top of the column, above the bands
+    const frame = `M ${CX} ${T} H ${Rf - FR} A ${FR} ${FR} 0 0 1 ${Rf} ${T + FR} V ${B - FR} A ${FR} ${FR} 0 0 1 ${Rf - FR} ${B} H ${Lf + FR} A ${FR} ${FR} 0 0 1 ${Lf} ${B - FR} V ${T + FR} A ${FR} ${FR} 0 0 1 ${Lf + FR} ${T} H ${CX - 26}`;   // clockwise from the top, ending just before its start
+    FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`;
     fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
-      <circle class="ring" cx="${CX}" cy="${CY}" r="205"/>`
-      + band(-104, "p", "Plan", "the piece") + band(0, "b", "Blueprint", "the score") + band(104, "m", "Means", "the orchestra") + col(40, "r", "Run", ["tonight's", "concert"]) + col(110, "c", "Change", ["next season's", "symphony"])
-      + `<g class="k" data-k="o"><path d="M ${CX} ${CY - RO} A ${RO} ${RO} 0 1 1 ${(CX - RO * Math.sin(a)).toFixed(1)} ${(CY - RO * Math.cos(a)).toFixed(1)}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
-        <text class="lab" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
+      <rect class="ring" x="${Lf}" y="${T}" width="${H}" height="${H}" rx="${FR}"/>`
+      + band(0, "p", "Plan", "the piece") + band(1, "b", "Blueprint", "the score") + band(2, "m", "Means", "the orchestra") + col(bandR - 2 * CW - CG, "r", "Run", ["tonight's", "concert"]) + col(bandR - CW, "c", "Change", ["next season's", "symphony"])
+      + `<g class="k" data-k="o"><path d="${frame}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
+        <text class="lab" x="${CX}" y="${B + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${B + 50}" text-anchor="middle">the conductor</text></g>`;
   }
   { // the Orchestration arrow: the line draws itself clockwise and its head rides on the drawn end, so the head appears and moves with the line.
     // Once elsewhere; on the framework frame it loops: drawn, held, then the tail runs after the head until both are gone, and again.
@@ -2186,8 +2189,8 @@
   /* ---------- the story panels: a small framework on top (where we are), and in a part that plays by itself one more text per step, with a bar per step ---------- */
   const PANEL_PART = { plan: "p", blueprint: "b", means: "m", orchestration: "o", dims: "rc" }, PART_ORDER = ["plan", "blueprint", "means", "orchestration", "dims"];
   // the compass in the cards (Kai): the framework small on top of each story panel, without words; the panel's own part bright, the parts told before half lit
-  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
-    return `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`; })();   // also used on the Backstage page (Plays with)
+  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, "");   // the same figure without its words; no lines, no colour (styles.css)
+    return `<svg viewBox="${FW_BOX}">${fig}</svg>`; })();
   { PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
       c.innerHTML = COMPASS_SVG;
@@ -2858,9 +2861,9 @@
     if (Q && !paused && at < Q.last && (anim ? S.fw && sameCam(STOPS[at + 1].cam, STOPS[anim.to].cam) && now - started >= S.hold : now - arrived >= S.hold)) goTo(at + 1);   // the framework's steps don't wait for the camera; every other sequence goes on once it has arrived ("It isn't" dimmed the orchestra mid-flight)
     if (paused && Q) barStart += dt;
     if (held && !anim) arrived += dt;   // pause: the step's own clock stands still too (timed focus, its hold)
-    { // the glass disc behind the diagram follows its circle: place, size and fade
+    { // the glass behind the diagram follows its frame: place, size and fade
       const o = +getComputedStyle(fwEl).opacity;
-      if (o > 0.005) { const c = fwEl.querySelector(":scope > circle").getBoundingClientRect(), p = fwGlass.offsetParent.getBoundingClientRect();
+      if (o > 0.005) { const c = fwEl.querySelector(":scope > .ring").getBoundingClientRect(), p = fwGlass.offsetParent.getBoundingClientRect();
         fwGlass.style.transform = `translate(${(c.left - p.left).toFixed(1)}px, ${(c.top - p.top).toFixed(1)}px)`; fwGlass.style.width = c.width.toFixed(1) + "px"; fwGlass.style.height = c.height.toFixed(1) + "px"; }
       fwGlass.style.opacity = o.toFixed(3);
     }
@@ -2919,7 +2922,7 @@
       if (ready && shown > 0.995) {
         if (!doneAt) doneAt = performance.now();
         if (performance.now() - doneAt > 250) {
-          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 3200);   // then: sound on?, then the arrow down
+          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1000); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 1900);   /* a little sooner after the line (Maarten) */   // then: sound on?, then the arrow down
           // no replay of the opening text: it already sits exactly under the loader text, so the hand-over is seamless
           return;
         }
