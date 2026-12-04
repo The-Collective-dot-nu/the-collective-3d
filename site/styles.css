@@ -288,7 +288,7 @@ p, ul, h1, h2 { margin: 0; }
 .close--corner { position: absolute; top: var(--space-2); right: var(--space-2); }   /* in the corner (Maarten): the hit area 8px from the edges */
 .coll:not(.is-overlay) .close--corner { display: none; }   /* About: the cross only when the page lies over another stop (opened with the button); on its own stop it is the stop */
 .close--sticky { position: sticky; top: calc(var(--space-2) - var(--space-6)); float: right; margin: calc(var(--space-2) - var(--space-6)) calc(var(--space-2) - var(--space-6)) 0 var(--space-4); }   /* in the corner: the hit area 8px from the edges (the drawer's padding taken off); stays in view while the panel scrolls */
-.coll__title { margin: 0 0 var(--space-4); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text); }   /* the drawer design (Maarten): one title size for every panel
+.coll__title { margin: 0 0 var(--space-3); font: 500 var(--text-title)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--color-text); }
 .coll__intro { max-width: 46rem; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 .coll__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0 var(--space-5); }
 .coll__col h3 { margin: 0 0 var(--space-2); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text); }
@@ -323,10 +323,10 @@ p, ul, h1, h2 { margin: 0; }
   .coll__page { max-height: calc(100% - 64px - var(--timeline-offset) - 44px); padding: var(--space-5) var(--space-4); }   /* as tall as the room between the header and the timeline, so it rarely scrolls */
   .close--corner { top: var(--space-2); right: var(--space-2); }
   .drawer .close--sticky { top: calc(var(--space-2) - var(--space-5)); margin: calc(var(--space-2) - var(--space-5)) calc(var(--space-2) - var(--space-5)) 0 var(--space-4); }   /* phones: the drawer's padding is smaller */
-  .coll__cols { grid-template-columns: 1fr; gap: var(--space-2); margin: var(--space-3) 0; }   /* phones: fits without scrolling from 390x844 */
+  .coll__cols { grid-template-columns: 1fr; gap: var(--space-3); margin: var(--space-4) 0; }
   .coll__cta { position: sticky; bottom: calc(-1 * var(--space-5)); margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-4) var(--space-4); gap: var(--space-2) var(--space-3); background: var(--color-bg); }   /* phones: the sticky contact row on the page colour */
    .coll__contact { flex-basis: 100%; }
-  .coll__col h3 { font-size: var(--text-item); margin-bottom: var(--space-1); }   /* phones: the wider sans would make the page scroll */
+  .coll__title { font-size: var(--text-h3); } .coll__col h3 { margin-bottom: var(--space-1); }   /* phones: the wider sans would make the page scroll */
   .fw.is-coll { left: 50%; top: 30%; width: min(80vw, 38vh); }
 }
 .panel__org b { display: block; font-weight: 400; }
@@ -630,6 +630,7 @@ p, ul, h1, h2 { margin: 0; }
 }
 @media (min-width: 721px) {   /* About on desktop: the page a little taller, every part with more room around it (Maarten) */
   .coll__page { padding: var(--space-7); max-height: calc(100% - 120px); }
+  .coll__title { margin-bottom: var(--space-4); }
   .coll__cols { margin: var(--space-7) 0 var(--space-6); }
   .coll__team { margin-bottom: var(--space-7); }
 }
@@ -658,3 +659,4 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-4); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
+@media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet--fw { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-alone { top: var(--nav-top); } }   /* phones: the menu right-aligned, About us above Our framework with a small gap (Maarten) */

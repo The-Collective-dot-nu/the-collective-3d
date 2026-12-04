@@ -9,13 +9,14 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 ## v1.7.1 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
-- Menu: de opmaak terug zoals in v1.6, met de oorspronkelijke afstand tussen de twee knoppen, op de telefoon weer naast elkaar. De tekst blijft "Our framework".
+- Menu: op desktop de opmaak terug zoals in v1.6 (de oorspronkelijke afstand tussen de twee knoppen); de tekst blijft "Our framework". Op de telefoon staan de knoppen rechts uitgelijnd onder elkaar, met een kleine ruimte ertussen.
+- About terug zoals in v1.6: de grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst.
 
 **Waarom**
-- Het menu was mooier zoals het was; alleen de nieuwe naam blijft.
+- Het menu en About waren mooier zoals ze waren; alleen de nieuwe naam blijft.
 
 **Hoe bekijk je het**
-- Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard). Kijk rechtsboven, ook op de telefoon.
+- Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard). Kijk rechtsboven en op About, ook op de telefoon.
 
 **Wat is nog open**
 - Na de merge: tag v1.7.1.
