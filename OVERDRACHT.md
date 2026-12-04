@@ -22,7 +22,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 **Hoe bekijk je het**
 - Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard).
-- Open de framework-pagina (The Framework rechtsboven), tik een onderdeel aan en daarna Backstage; bekijk een uitlegkaart in de story en About, ook op de telefoon.
+- Open de framework-pagina (Our framework rechtsboven), tik een onderdeel aan en daarna Backstage; bekijk een uitlegkaart in de story en About, ook op de telefoon.
 
 **Wat is nog open**
 - Kai: akkoord dat de probleemlijst van de framework-pagina weg is en alleen in Backstage staat?
