@@ -312,7 +312,7 @@ p, ul, h1, h2 { margin: 0; }
 .coll__copy { font-size: var(--text-micro); color: var(--color-highlight); opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }   /* "Copy" on hover, "Copied" after a click */
 .coll__mail:hover .coll__copy, .coll__mail:focus-visible .coll__copy, .coll__mail.is-copied .coll__copy { opacity: 1; transform: none; }
 .meet { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); }
-.meet--fw { right: calc(var(--gutter) + 5.2rem - var(--space-3));   /* the menu items about 20px apart */ transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
+.meet--fw { right: calc(var(--gutter) + 5.2rem); transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
 .meet--fw.is-alone { right: var(--gutter); }   /* on the About page it takes the place of About us */   /* The Framework: straight to the problems and the framework (Kai), left of About us */
 .meet:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .meet.is-hidden { opacity: 0; pointer-events: none; }
@@ -658,4 +658,3 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-4); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
-@media (max-width: 720px) { .meet--fw { right: calc(var(--gutter) + 5.2rem - var(--space-3) - var(--space-2)); } }   /* phones: the menu items side by side, closer (about 12px) */
