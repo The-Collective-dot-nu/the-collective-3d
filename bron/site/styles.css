@@ -665,7 +665,8 @@ p, ul, h1, h2 { margin: 0; }
 }
 /* the opening (Maarten): no player bar yet; after the sound question an arrow down; the first step brings the bar */
 .is-intro .timeline { opacity: 0 !important; pointer-events: none !important; }
-.scroll-cue { all: unset; cursor: pointer; position: absolute; z-index: 4; left: 50%; bottom: calc(var(--timeline-offset) - 10px); width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; border-radius: 50%;
+.scroll-cue { all: unset; cursor: pointer; position: absolute; z-index: 4; left: 50%; bottom: calc(var(--timeline-offset) - 10px); width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; border-radius: var(--radius-btn);
+  background: rgb(var(--rgb-shadow) / .42); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); box-shadow: var(--shadow-glass);   /* the same misty glass as Sound on? and the player bar */
   color: var(--color-text); opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
 .scroll-cue.is-on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
 .scroll-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
