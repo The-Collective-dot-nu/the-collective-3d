@@ -80,12 +80,12 @@
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
-    { id: "t1", panel: "twist", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
-    { id: "t2", panel: "twist", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
-    { id: "t3", panel: "twist", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
-    { id: "t4", panel: "twist", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
-    { id: "t6", panel: "twist", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
-    { id: "t5", panel: "twist", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
+    { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
+    { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
+    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
+    { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
+    { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
+    { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
     { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
     { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
@@ -185,16 +185,16 @@
     const CX = 320, CY = 262, R = 192;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
     const pill = (x, y, w, h) => `<rect class="part" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(w, h) / 2).toFixed(1)}"/>`;
     const band = (d, k, l, sub) => { const hw = Math.sqrt(R * R - (Math.abs(d) + 32) ** 2);
-      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 6}">${l.toUpperCase()}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 12}">${sub}</text></g>`; };   // label and sub centred in the band as a block
+      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 4}">${l}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 16}">${sub}</text></g>`; };   // label and sub centred in the band as a block
     const SPAN = 104 + 30;   // Run and Change reach from the top of Plan to the bottom of Means, so their labels line up
     const col = (dx, k, l, sub) => { const hh = SPAN;
-      return `<g class="k" data-k="${k}">${pill(CX + dx - 28, CY - hh, 56, 2 * hh)}<text class="lab" x="${CX + dx}" y="${(CY - hh - 10).toFixed(1)}" text-anchor="middle">${l.toUpperCase()}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${CX + dx}" y="${CY + hh + 18 + j * 14}" text-anchor="middle">${t}</text>`).join("")}</g>`; };   // RUN and CHANGE: label above the column, the sub small below it (Kai, 27 Nov; up the column was rejected)
+      return `<g class="k" data-k="${k}">${pill(CX + dx - 28, CY - hh, 56, 2 * hh)}<text class="lab" x="${CX + dx}" y="${(CY - hh - 10).toFixed(1)}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${CX + dx}" y="${CY + hh + 18 + j * 14}" text-anchor="middle">${t}</text>`).join("")}</g>`; };   // RUN and CHANGE: label above the column, the sub small below it (Kai, 27 Nov; up the column was rejected)
     const RO = 228, a = 0.2;   // the arrow ends just before its start: almost a full circle
     fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
       <circle class="ring" cx="${CX}" cy="${CY}" r="205"/>`
       + band(-104, "p", "Plan", "the piece") + band(0, "b", "Blueprint", "the score") + band(104, "m", "Means", "the orchestra") + col(40, "r", "Run", ["tonight's", "concert"]) + col(110, "c", "Change", ["next season's", "symphony"])
       + `<g class="k" data-k="o"><path d="M ${CX} ${CY - RO} A ${RO} ${RO} 0 1 1 ${(CX - RO * Math.sin(a)).toFixed(1)} ${(CY - RO * Math.cos(a)).toFixed(1)}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
-        <text class="lab lab--big" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">ORCHESTRATION</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
+        <text class="lab" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
   }
   { // the Orchestration arrow: the line draws itself clockwise and its head rides on the drawn end, so the head appears and moves with the line.
     // Once elsewhere; on the framework frame it loops: drawn, held, then the tail runs after the head until both are gone, and again.
@@ -287,7 +287,7 @@
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);
       if (on && fresh.length === 1 && fresh[0] === k) { g.style.opacity = 0; if (k === "o") drawArc(false); flyIn(g, () => { g.style.opacity = 1; if (k === "o") drawArc(true, true); }); return; }   // one new part: its name first, big
       g.style.opacity = on ? 1 : 0; if (k === "o") drawArc(!!S.fw && on, S.fw === "big"); });
-    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel && S.panel !== "twist");   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
+    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel);   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
     if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openProblem >= 0 || openPart) return; const c = cards[0], g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one card, then one part, light up briefly
       c.classList.add("is-hint"); setTimeout(() => g.classList.add("is-hint"), 900); setTimeout(() => { c.classList.remove("is-hint"); g.classList.remove("is-hint"); }, 3400); }, reduceMQ.matches ? 0 : 2200); }
     if (S.problems && backstageTo) { const k = backstageTo; backstageTo = null; setTimeout(() => { if (STOPS[at].problems) openPartFn(k); }, reduceMQ.matches ? 0 : 1400); }   // Backstage on a story card: the part opens once the problems are there
@@ -313,7 +313,7 @@
       const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
-    const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";
+    const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";   // a bar per step: the cut scenes of a part that plays by itself
     const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
   let stepFills = [];
   function panelSteps(S) {
@@ -521,10 +521,10 @@
   const section = (label, html) => `<h3 class="drawer__h">${esc(label)}</h3>${html}`;
   function problemHTML(n) { const P = PROBLEMS[n];   // the title is the recognition; the figure beside it lights the parts and opens them
     return `<h2 class="drawer__title">${esc(P.line)}</h2>`
-      + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`) + doorHTML("problem", n); }
+      + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`); }
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
     return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.title)}</h2><p class="drawer__question">${esc(T.question)}</p><p class="drawer__text">${esc(T.text)}</p>`
-      + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`) + doorHTML("part", k); }
+      + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`); }
   /* ---------- Backstage pass (the paid part): the texts are encrypted in site/backstage.json and decrypted here with the password; the key stays for this visit only ---------- */
   const bs = { file: null, key: null };
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
@@ -539,7 +539,7 @@
   /* ---------- the instruments per part (Kai): in a part's panel on the problems stop, the methods we use for it and a small picture of where each plays; how it plays in the framework is behind the Backstage pass ("i-<id>") ---------- */
   const INST_KEY = { p: "p", b: "b", m: "m", o: "o", r: "rc", c: "rc" };
   function instSVG(key) {
-    const T = INSTRUMENTS[key], nm = k => esc(T.stages.find(x => x.k === k).name.toUpperCase()), out = [];
+    const T = INSTRUMENTS[key], nm = k => esc(T.stages.find(x => x.k === k).name), out = [];
     const g = (k, x, y, w, h, inner, lx, ly, anchor) => out.push(`<g class="ts" data-st="${k}"><rect class="halo" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="stn" x="${lx}" y="${ly}" text-anchor="${anchor || "middle"}">${nm(k)}</text>${inner}</g>`);
     const ln = (d, c) => `<path class="lnk${c ? " " + c : ""}" d="${d}"/>`, nd = (x, y, w, h, t, st) => `<rect class="nd" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"${st ? ` style="${st}"` : ""}/>` + (t ? `<text class="lbl" x="${x + 10}" y="${y + h / 2 + 3.5}">${t}</text>` : "");
     if (key === "p") {
@@ -554,7 +554,7 @@
     } else if (key === "b") {   // Maarten: functional domains across, value streams as arrows down the side, capabilities over them; pointing at one opens it (process, data, tech)
       const B = BLUEPRINT_MAP, X0 = 80, CW = 76, CG = 4, Y0 = 24, RH = 40, RG = 4, cx = i => X0 + i * (CW + CG), ry = j => Y0 + j * (RH + RG), rc = j => ry(j) + RH / 2;
       const box = c => { const x = cx(c.col) + 6, y = ry(c.rows[0]) + 6; return { x, y, w: CW - 12, h: ry(c.rows[1]) + RH - 6 - y }; }, at = id => B.caps.find(c => c.id === id);
-      out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d.toUpperCase())}</text>`).join(""));   // the domains: always there
+      out.push(B.domains.map((d, i) => `<rect class="dom" x="${cx(i)}" y="0" width="${CW}" height="${ry(4) - RG + 2}" rx="5"/><text class="stn sm" x="${cx(i) + CW / 2}" y="14" text-anchor="middle">${esc(d)}</text>`).join(""));   // the domains: always there
       out.push(`<g class="ts" data-st="stream"><rect class="halo" rx="6"/>${B.streams.map((n, j) => { const y = ry(j), m = rc(j);
         return `<rect class="vs" x="${X0}" y="${y}" width="${cx(3) + CW - X0}" height="${RH}" rx="5"/><path class="vsa" d="M0 ${y + 3}H64L74 ${m}L64 ${y + RH - 3}H0L7 ${m}z"/><text class="lbl vsl" x="12" y="${m - 2}">${esc(n[0])}</text><text class="lbl vsl" x="12" y="${m + 9}">${esc(n[1])}</text>`; }).join("")}</g>`);   // value streams: arrow-shaped boxes at the side, a band across
       let L = B.sequence.slice(1).map((id, k) => { const f = B.sequence[k], a = box(at(f)), b = box(at(id)), ay = a.y + a.h / 2, by = b.y + b.h / 2; let d;   // sequential process lines: each capability hands on to the next
@@ -611,7 +611,6 @@
      (the paid part: a button with a small window for the password) and the close cross. A tab: the part's question, then the repertoire (picture and methods) left;
      right the chosen method (a paragraph running into the pass text, fading out), how the part connects to the others (CONNECTS) and the problems it helps solve.
      A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
-  const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
   const tabOf = k => k === "c" ? "r" : k, partsOf = P => [...new Set(P.parts.map(tabOf))], keysOf = t => t === "r" ? ["r", "c"] : [t];
   const LOCK_SVG = '<svg class="lock" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path class="lock__arc" d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>';
@@ -704,7 +703,7 @@
   }
   const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
   function openDoor(kind, k, btn) {
-    const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = card ? card.getBoundingClientRect() : null;
+    const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = (card || btn).getBoundingClientRect();   // unfolds from the card, or from the button under the framework
     doorLens = kind === "problem" ? k : -1; passOpen(false);
     clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; doorScroll.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
@@ -720,7 +719,7 @@
     door.inert = true; if (doorFrom && doorFrom.isConnected) doorFrom.focus({ preventScroll: true }); doorFrom = null;
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
-    const b = t.closest("[data-door]"); if (b) { const [kind, k] = b.dataset.door.split(":"); openDoor(kind, kind === "problem" ? +k : k, b); return; }
+    const fb = t.closest("[data-door-fw]"); if (fb) { if (openPart) openDoor("part", openPart, fb); else if (openProblem >= 0) openDoor("problem", openProblem, fb); else openDoor("part", "p", fb); return; }   // the button under the framework: the open part, else the open problem, else Plan
     if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
     if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
@@ -738,7 +737,7 @@
     const x = Math.min(rx, vb.x + vb.width - W), y = Math.max(+nest.dataset.top, Math.min(ry0, +nest.dataset.bottom - H));
     const from = `translate(${(rx - x).toFixed(1)}px, ${(ry0 - y).toFixed(1)}px) scale(${(rw / W).toFixed(3)}, ${(rh / H).toFixed(3)})`;   // it starts as the capability itself and grows open
     nest.innerHTML = `<rect class="nest__box" x="${x}" y="${y}" width="${W}" height="${H}" rx="6" style="--from: ${from}"/><text class="lbl nest__name" x="${x + 9}" y="${y + 16}">${esc(C.n)}</text>`
-      + BLUEPRINT_MAP.layers.map((n, i) => { const yy = y + 26 + i * (RH2 + GAP); return `<g class="nest__row" style="--i:${i}"><rect x="${x + 8}" y="${yy}" width="${W - 16}" height="${RH2}" rx="4"/><text class="stn sm" x="${x + 16}" y="${yy + RH2 / 2 + 3}">${esc(n.toUpperCase())}</text></g>`; }).join("");
+      + BLUEPRINT_MAP.layers.map((n, i) => { const yy = y + 26 + i * (RH2 + GAP); return `<g class="nest__row" style="--i:${i}"><rect x="${x + 8}" y="${yy}" width="${W - 16}" height="${RH2}" rx="4"/><text class="stn sm" x="${x + 16}" y="${yy + RH2 / 2 + 3}">${esc(n)}</text></g>`; }).join("");
     svg.classList.add("has-cap"); g.classList.add("is-on"); svg.querySelectorAll(".flow").forEach(f => f.classList.toggle("is-on", f.dataset.from === C.id || f.dataset.to === C.id));
     requestAnimationFrame(() => requestAnimationFrame(() => nest.classList.add("is-on")));
   }
@@ -792,7 +791,7 @@
     if (part) { const k = part.dataset.openPart || part.dataset.k; k === openPart ? closeDrawer("part") : openPartFn(k); return; }
     if (prob) { openProblemFn(+prob.dataset.openProblem); return; }
     if (close) { closeDrawer(close.closest("[data-drawer]").dataset.drawer); return; }
-    if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door")) closeDrawers(false);   // a click anywhere else closes them
+    if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door, [data-door-fw]")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
   document.querySelectorAll("[data-rel]").forEach(r => { const c = r.closest(".panel").querySelector(".compass"), refs = r.dataset.rel.split(" ");   // How it connects (Kai, B): the related parts light up in the compass once the line is there

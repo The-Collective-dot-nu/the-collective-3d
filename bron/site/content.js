@@ -6,7 +6,7 @@
      (first = where it starts): p b m o r c; the figure beside the panel lights them.
      ================================================================ */
   // CONTACT: the address the About page shows, copies and opens in an email (Let's talk)
-  const CONTACT = { email: "soundcheck@thecollective.nu", subject: "Sounds familiar" };
+  const CONTACT = { email: "soundcheck@thecollective.nu", subject: "Recognise this" };
 
   const PROBLEMS = [
     { id: "everything-reports-green", theme: "Everyone is playing", parts: ["o", "p"],
