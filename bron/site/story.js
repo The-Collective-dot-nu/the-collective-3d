@@ -189,7 +189,7 @@
     const bandL = Lf + P, bandR = Rf - P, colTop = T + P, bandTop = colTop + HH;
     const box = (x, y, w, h) => `<rect class="part" x="${x}" y="${y}" width="${w}" height="${h}" rx="${RX}"/>`;
     const band = (n, k, l, sub) => { const y = bandTop + n * (BH + BG);
-      return `<g class="k" data-k="${k}">${box(bandL, y, bandR - bandL, BH)}<text class="lab band" x="${bandL + 20}" y="${y + 32}">${l}</text><text class="sub" x="${bandL + 20}" y="${y + 52}">${sub}</text></g>`; };
+      return `<g class="k" data-k="${k}">${box(bandL, y, bandR - bandL, BH)}<text class="lab band" x="${bandL + 14}" y="${y + 32}">${l}</text><text class="sub" x="${bandL + 14}" y="${y + 52}">${sub}</text></g>`; };
     const col = (x, k, l, sub) => `<g class="k" data-k="${k}">${box(x, colTop, CW, HH + 3 * BH + 2 * BG)}<text class="lab" x="${x + CW / 2}" y="${colTop + 24}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${x + CW / 2}" y="${colTop + 41 + j * 13}" text-anchor="middle">${t}</text>`).join("")}</g>`;   // the name and its note at the top of the column, above the bands
     const frame = `M ${CX} ${T} H ${Rf - FR} A ${FR} ${FR} 0 0 1 ${Rf} ${T + FR} V ${B - FR} A ${FR} ${FR} 0 0 1 ${Rf - FR} ${B} H ${Lf + FR} A ${FR} ${FR} 0 0 1 ${Lf} ${B - FR} V ${T + FR} A ${FR} ${FR} 0 0 1 ${Lf + FR} ${T} H ${CX - 26}`;   // clockwise from the top, ending just before its start
     FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`;
@@ -277,8 +277,9 @@
   }
   function applyStop(S) {
     for (const k in beats) beats[k].classList.toggle("is-on", (S.beats || []).includes(k));
-    for (const k in panels) panels[k].classList.toggle("is-on", S.panel === k);
-    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel);   // a card on screen: the player bar stays with it, under it (Maarten)
+    const cardOn = k => { if (S.panel !== k) return false; const t = panels[k].querySelector(".panel__title[data-build]"); return !(t && S.seq && S.bar < +t.dataset.build); };   // a card waits for its title (Maarten: the first step showed a near-empty card)
+    for (const k in panels) panels[k].classList.toggle("is-on", cardOn(k));
+    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel && cardOn(S.panel));   // a card on screen: the player bar stays with it, under it (Maarten)
     caption.classList.toggle("is-on", !!S.caption); caption.classList.toggle("is-low", !!S.capLow);
     if (S.caption) capText.textContent = S.caption;
     problems.classList.toggle("is-on", !!S.problems); if (!S.problems && problems.scrollTop) { problems.scrollTop = 0; setProblemsScroll(); } if (!S.problems) { closeDoor(); closeDrawers(); }
@@ -661,7 +662,7 @@
     inkTo(door.classList.contains("is-on"));
     const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
-    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
+    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
@@ -828,7 +829,7 @@
   function placeBeats() {   // beats marked data-anchor sit centred above the conductor, as on the site
     const [, y] = toScreen(V(0, STAGE.floor + STAGE.wall.high + 0.9, -STAGE.zb));   // above the back wall
     for (const k in beats) { const el = beats[k]; if (!el.dataset.anchor || !el.classList.contains("is-on")) continue;
-      const h = el.offsetHeight; el.style.top = clamp(y - h - 10, Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
+      const h = el.offsetHeight; el.style.top = clamp(y - h - (+el.dataset.gap || 10), Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
   }
   function drawMelody(now, dt) {
     const S = STOPS[at], live = !anim || anim.k > 0.6;

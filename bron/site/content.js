@@ -75,7 +75,7 @@
 
   // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title, then the part's "intro" in italics
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
-  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow in rehearsal?" };
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow being built?" };
 
   // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
   // spread over them and the process that runs through them in sequence. Pointing at a capability opens it: process, data and tech appear inside, one by one.
@@ -90,7 +90,7 @@
 
   // INSTRUMENTS: in the part panel of the problems stop (Kai), the methods we use for that part, each linked to where it plays in a small picture.
   // Per part key (r and c share "rc"): stages of the picture and instruments { id (its Backstage text is "i-<id>"), n, st, w = what it does (public) }. How it plays in the framework is behind the Backstage pass.
-  const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we play from. Alone a fragment; in the framework, one piece.", hint: "Point at a method to see where it plays." };
+  const INSTRUMENTS_TEXT = { label: "The repertoire", lead: "The methods we work with. Alone a fragment; in the framework, one whole.", hint: "Point at a method to see where it fits." };
   const INSTRUMENTS = {"p": {"stages": [{"k": "ambition","name": "Ambition"},
     {"k": "goals","name": "Goals"},
     {"k": "initiatives","name": "Initiatives"},
@@ -256,9 +256,9 @@
   // the Backstage pass (the paid part: how each method plays in the framework, how we would tackle a problem) opens with a password.
   // Those texts are encrypted in site/backstage.json (bron/backstage/encrypt.py; the readable texts never go in the repo)
   const BACKSTAGE = { label: "Backstage", pass: "Backstage pass", passOn: "Pass active", passIn: "You’re in. Every text behind the pass is open, for this visit.",
-    lock: "How each method plays in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
+    lock: "How each method works in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
     ask: "No pass yet?", askLink: "Ask for one", askSubject: "Backstage pass",
-    lockMethod: "How it plays in the framework", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
+    lockMethod: "How it works in the framework", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
 
   const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
