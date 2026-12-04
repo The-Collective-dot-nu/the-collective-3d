@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=0d99ba4b">
+<link rel="stylesheet" href="site/styles.css?v=50813da0">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -98,6 +98,7 @@
   <section class="problems" id="problems" aria-label="Problems companies recognise">
     <p class="problems__head problems__head--fw">Our framework</p>
     <p class="problems__hint problems__hint--fw">Or open a part of the framework.</p>
+    <button class="backstage__open problems__door" type="button" data-door-fw>Backstage<span aria-hidden="true">&rarr;</span></button>   <!-- under the framework (Maarten): opens Backstage at the open part or problem, else at Plan -->
     <div class="problems__col" data-problems-list>
       <p class="problems__head">Problems we see</p>
       <p class="problems__hint">Pick a problem to see where it goes wrong.</p>
@@ -2401,10 +2402,10 @@
   const section = (label, html) => `<h3 class="drawer__h">${esc(label)}</h3>${html}`;
   function problemHTML(n) { const P = PROBLEMS[n];   // the title is the recognition; the figure beside it lights the parts and opens them
     return `<h2 class="drawer__title">${esc(P.line)}</h2>`
-      + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`) + doorHTML("problem", n); }
+      + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`); }
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
     return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.title)}</h2><p class="drawer__question">${esc(T.question)}</p><p class="drawer__text">${esc(T.text)}</p>`
-      + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`) + doorHTML("part", k); }
+      + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`); }
   /* ---------- Backstage pass (the paid part): the texts are encrypted in site/backstage.json and decrypted here with the password; the key stays for this visit only ---------- */
   const bs = { file: null, key: null };
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
@@ -2491,7 +2492,6 @@
      (the paid part: a button with a small window for the password) and the close cross. A tab: the part's question, then the repertoire (picture and methods) left;
      right the chosen method (a paragraph running into the pass text, fading out), how the part connects to the others (CONNECTS) and the problems it helps solve.
      A problem can be the lens: a band on top, its parts marked in the tabs; a problem panel's button opens the page that way. ---------- */
-  const doorHTML = (kind, k) => `<div class="backstage"><button class="backstage__open" type="button" data-door="${kind}:${esc(k)}">${esc(BACKSTAGE.label)}<span aria-hidden="true">&rarr;</span></button></div>`;
   const PART_TABS = ["p", "b", "m", "o", "r"], PART_TAB_NAME = { p: "Plan", b: "Blueprint", m: "Means", o: "Orchestration", r: "Run and Change" };
   const tabOf = k => k === "c" ? "r" : k, partsOf = P => [...new Set(P.parts.map(tabOf))], keysOf = t => t === "r" ? ["r", "c"] : [t];
   const LOCK_SVG = '<svg class="lock" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path class="lock__arc" d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>';
@@ -2584,7 +2584,7 @@
   }
   const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
   function openDoor(kind, k, btn) {
-    const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = card ? card.getBoundingClientRect() : null;
+    const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = (card || btn).getBoundingClientRect();   // unfolds from the card, or from the button under the framework
     doorLens = kind === "problem" ? k : -1; passOpen(false);
     clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; doorScroll.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
@@ -2600,7 +2600,7 @@
     door.inert = true; if (doorFrom && doorFrom.isConnected) doorFrom.focus({ preventScroll: true }); doorFrom = null;
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
-    const b = t.closest("[data-door]"); if (b) { const [kind, k] = b.dataset.door.split(":"); openDoor(kind, kind === "problem" ? +k : k, b); return; }
+    const fb = t.closest("[data-door-fw]"); if (fb) { if (openPart) openDoor("part", openPart, fb); else if (openProblem >= 0) openDoor("problem", openProblem, fb); else openDoor("part", "p", fb); return; }   // the button under the framework: the open part, else the open problem, else Plan
     if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
     if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
@@ -2672,7 +2672,7 @@
     if (part) { const k = part.dataset.openPart || part.dataset.k; k === openPart ? closeDrawer("part") : openPartFn(k); return; }
     if (prob) { openProblemFn(+prob.dataset.openProblem); return; }
     if (close) { closeDrawer(close.closest("[data-drawer]").dataset.drawer); return; }
-    if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door")) closeDrawers(false);   // a click anywhere else closes them
+    if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door, [data-door-fw]")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
   document.querySelectorAll("[data-rel]").forEach(r => { const c = r.closest(".panel").querySelector(".compass"), refs = r.dataset.rel.split(" ");   // How it connects (Kai, B): the related parts light up in the compass once the line is there
