@@ -705,7 +705,7 @@
     for (const el of door.querySelectorAll("[data-deep]:not([data-done])")) { const item = bs.file.items[el.dataset.deep]; if (!item) continue; el.dataset.done = 1;
       try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
-  const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
+  const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 8px)`;
   function openDoor(kind, k, btn) {
     const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = (card || btn).getBoundingClientRect();   // unfolds from the card, or from the button under the framework
     doorLens = kind === "problem" ? k : -1; passOpen(false);
