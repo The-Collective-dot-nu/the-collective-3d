@@ -10,7 +10,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 **Wat is veranderd**
 - Menu: op desktop de opmaak terug zoals in v1.6 (de oorspronkelijke afstand tussen de twee knoppen); de tekst blijft "Our framework". Op de telefoon staan de knoppen rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
-- About terug zoals in v1.6: de grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst.
+- About terug zoals in v1.6: de grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst. Het paneel is nu één egaal wazig glasvlak (sterkere waas, zoals Backstage).
 
 **Waarom**
 - Het menu en About waren mooier zoals ze waren; alleen de nieuwe naam blijft.

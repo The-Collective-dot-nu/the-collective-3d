@@ -278,6 +278,7 @@ p, ul, h1, h2 { margin: 0; }
 .coll { position: absolute; inset: 0; pointer-events: none; }
 .coll__page { position: absolute; left: 50%; top: 50%; width: min(58rem, calc(100% - 2 * var(--gutter))); max-height: calc(100% - 150px); overflow: auto;
   padding: var(--space-6); opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 16px)); transition: opacity .4s ease, transform .5s ease, visibility 0s linear .4s; }
+.coll__page.glass { background: var(--color-glass-strong); -webkit-backdrop-filter: blur(40px) saturate(1.1); backdrop-filter: blur(40px) saturate(1.1); }   /* About: one fully blurred sheet (Maarten), stronger than the cards */
 .coll.is-on .coll__page { opacity: 1; visibility: visible; transform: translate(-50%, -50%); pointer-events: auto; transition: opacity .9s ease .3s, transform 1s var(--ease-out) .3s, visibility 0s; }
 /* close: one cross for every panel (About, problems, framework parts); placement by modifier */
 .close { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; width: var(--close-size); height: var(--close-size); border-radius: 50%;
