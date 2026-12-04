@@ -422,15 +422,16 @@ p, ul, h1, h2 { margin: 0; }
 .timeline .sound { margin-left: 4px; }   /* the speaker sits in the player bar, right of Next (Kai: all controls together) */
 .sound svg { width: 15px; height: 15px; stroke-width: 1.4; }
 .sound .sound__spk { fill: currentColor; stroke: none; } .sound .sound__on { display: none; } .sound.is-on .sound__on { display: block; } .sound.is-on .sound__off { display: none; }
-.sound-ask { position: absolute; z-index: 5; right: var(--gutter); bottom: calc(var(--timeline-offset) - 10px); display: flex; align-items: center; gap: var(--space-2); padding: 6px 6px 6px 16px;
+.sound-ask { position: absolute; z-index: 5; right: var(--gutter); bottom: calc(var(--timeline-offset) - 10px); display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1);
   border-radius: var(--radius-btn); background: rgb(var(--rgb-shadow) / .42); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); box-shadow: var(--shadow-glass);
-  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .5s ease, transform .6s var(--ease-out), visibility 0s linear .6s; }
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .5s ease, transform .6s var(--ease-out), visibility 0s linear .6s; }   /* one quiet offer (Maarten): Play with sound, and a cross to say no */
 .sound-ask.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease, transform .8s var(--ease-out), visibility 0s; }
-.sound-ask p { margin-right: var(--space-2); white-space: nowrap; font: 400 1.05rem/1 var(--font-sans); color: var(--color-text); }
-.sound-ask button { all: unset; cursor: pointer; padding: var(--pad-btn); border-radius: var(--radius-btn); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text); background: var(--btn-fill); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.sound-ask button[data-sound-yes] { background: var(--color-text); color: var(--palette-shadow); }
-.sound-ask button:hover { background: var(--btn-fill-hover); } .sound-ask button[data-sound-yes]:hover { background: var(--color-highlight); } .sound-ask button:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: calc(var(--timeline-offset) + 52px); } .sound-ask.is-on { transform: translate(-50%, 0); } }
+.sound-ask__on { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); white-space: nowrap;
+  font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text); background: var(--btn-fill); transition: background-color var(--dur-fast) ease; }
+.sound-ask__on svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; } .sound-ask__on .sound__spk { fill: currentColor; stroke: none; }
+.sound-ask__on:hover { background: var(--btn-fill-hover); } .sound-ask__on:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+.sound-ask__x { width: 28px; height: 28px; color: var(--color-text-muted); } .sound-ask__x:hover { color: var(--color-text); }
+@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; bottom: auto; top: calc(var(--nav-top) + 44px); transform: translate(-50%, -8px); } .sound-ask.is-on { transform: translate(-50%, 0); } }   /* phones: under the header, clear of the cards at the bottom */
 
 /* ---- the instruments per part (Kai): in a part's panel on the problems stop; a small picture and the methods light each other; the deeper text sits behind the Backstage pass ---- */
 .inst__lead { margin: 0; font: 400 1rem/1.3 var(--font-sans); color: var(--color-highlight); }
