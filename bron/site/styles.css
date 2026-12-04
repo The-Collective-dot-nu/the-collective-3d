@@ -659,4 +659,4 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-4); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
-@media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet--fw { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-alone { top: var(--nav-top); } }   /* phones: the menu right-aligned, About us above Our framework with a small gap (Maarten) */
+@media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet:not(.meet--fw) { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-hidden + .meet { top: var(--nav-top); } }   /* phones: the menu right-aligned, Our framework above About us with a small gap; About us moves up when Our framework is hidden (Maarten) */

@@ -9,7 +9,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 ## v1.7.1 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
-- Menu: op desktop de opmaak terug zoals in v1.6 (de oorspronkelijke afstand tussen de twee knoppen); de tekst blijft "Our framework". Op de telefoon staan de knoppen rechts uitgelijnd onder elkaar, met een kleine ruimte ertussen.
+- Menu: op desktop de opmaak terug zoals in v1.6 (de oorspronkelijke afstand tussen de twee knoppen); de tekst blijft "Our framework". Op de telefoon staan de knoppen rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
 - About terug zoals in v1.6: de grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst.
 
 **Waarom**
