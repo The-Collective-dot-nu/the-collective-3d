@@ -655,10 +655,10 @@ p, ul, h1, h2 { margin: 0; }
 .coll__person span { display: block; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 @media (max-width: 720px) { .coll__team { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-4); margin-bottom: 16px; } .coll__person img { width: 48px; height: 48px; } .coll__person span { font-size: .72rem; line-height: 1.35; } }
 /* Backstage under the framework on the problems stop (Maarten): centred under the figure, below "Orchestration" */
-.problems__door { position: absolute; left: 72%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + var(--space-5)); transform: translateX(-50%); white-space: nowrap; }
+.problems .problems__door { position: absolute; left: 72%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + var(--space-5)); transform: translateX(-50%); white-space: nowrap; }
 .problems.is-on .problems__door { pointer-events: auto; }
 @media (max-width: 720px) {
-  .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px); }   /* inside the scrolling list, so it scrolls along by itself */
+  .problems .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px); }   /* inside the scrolling list, so it scrolls along by itself */
   .problems { padding-top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 44px + 2.6rem); }   /* room for the button under the framework */
 }
 @media (min-width: 721px) {   /* About on desktop: the page a little taller, every part with more room around it (Maarten) */
