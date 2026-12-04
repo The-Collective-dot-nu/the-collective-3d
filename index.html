@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=9d1bd509">
+<link rel="stylesheet" href="site/styles.css?v=4c1ecd3d">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -2154,6 +2154,7 @@
   function applyStop(S) {
     for (const k in beats) beats[k].classList.toggle("is-on", (S.beats || []).includes(k));
     for (const k in panels) panels[k].classList.toggle("is-on", S.panel === k);
+    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel);   // a card on screen: the player bar stays with it, under it (Maarten)
     caption.classList.toggle("is-on", !!S.caption);
     if (S.caption) capText.textContent = S.caption;
     problems.classList.toggle("is-on", !!S.problems); if (!S.problems && problems.scrollTop) { problems.scrollTop = 0; setProblemsScroll(); } if (!S.problems) { closeDoor(); closeDrawers(); }

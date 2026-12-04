@@ -275,6 +275,7 @@
   function applyStop(S) {
     for (const k in beats) beats[k].classList.toggle("is-on", (S.beats || []).includes(k));
     for (const k in panels) panels[k].classList.toggle("is-on", S.panel === k);
+    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel);   // a card on screen: the player bar stays with it, under it (Maarten)
     caption.classList.toggle("is-on", !!S.caption);
     if (S.caption) capText.textContent = S.caption;
     problems.classList.toggle("is-on", !!S.problems); if (!S.problems && problems.scrollTop) { problems.scrollTop = 0; setProblemsScroll(); } if (!S.problems) { closeDoor(); closeDrawers(); }
