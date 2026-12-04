@@ -6,6 +6,25 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.7.1 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Menu terug zoals in v1.6: "The Framework" (niet "Our framework"), en de oorspronkelijke afstand tussen The Framework en About us, op desktop en telefoon (op de telefoon weer naast elkaar).
+
+**Waarom**
+- Het menu was mooier zoals het was.
+
+**Hoe bekijk je het**
+- Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard). Kijk rechtsboven, ook op de telefoon.
+
+**Wat is nog open**
+- Na de merge: tag v1.7.1.
+
+**Volgende stap voor de ander**
+- Kai: kort bekijken en mergen. Merge betekent live.
+
+---
+
 ## v1.7 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
