@@ -13,7 +13,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 - De Backstage-link onder het framework opent bij het onderdeel dat open staat, anders bij het laatst bekeken onderdeel (op de telefoon ligt het paneel over de link), anders bij Plan.
 - Uitlegkaarten in de story: het kleine grijze label blijft, de titel in de maat van de zijpanelen, daarna de lopende tekst.
 - Op de telefoon verschijnt het paneel van een onderdeel onder het framework (onder de Backstage-link), zodat het framework zichtbaar blijft; op een kleine telefoon is het minstens 260px hoog en mag het de onderrand van het figuur bedekken. Op desktop staat het paneel rechts naast het framework.
-- About terug zoals in v1.6 (grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst), nu als één egaal wazig paneel.
+- About terug zoals in v1.6 (grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst), nu als één egaal wazig paneel. De zin "Not just the loudest section." is weg uit de eerste kolom.
 - Menu: op desktop de opmaak van v1.6 met de naam "Our framework"; op de telefoon rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
 
 **Waarom**
