@@ -6,24 +6,29 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
-## v1.7.1 – 4 december 2026 – Maarten
+## v1.8 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
-- Menu: op desktop de opmaak terug zoals in v1.6 (de oorspronkelijke afstand tussen de twee knoppen); de tekst blijft "Our framework". Op de telefoon staan de knoppen rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
-- About terug zoals in v1.6: de grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst. Het paneel is nu één egaal wazig glasvlak (sterkere waas, zoals Backstage).
+- De problemen zijn verhuisd naar Backstage (overal). De framework-pagina toont alleen nog het framework, in het midden, met de Backstage-link eronder; op de telefoon is het framework zo groot als in de eerste verhaalstap. In Backstage staan de problemen per onderdeel ("Problems it helps solve"), en een probleem aantikken zet het als lens bovenaan. De lijst "Problems we see" en het zijpaneel per probleem zijn weg (ook uit de code). De stap in de tijdlijn heet nu "Our framework".
+- De Backstage-link onder het framework opent bij het onderdeel dat open staat, anders bij het laatst bekeken onderdeel (op de telefoon ligt het paneel over de link), anders bij Plan.
+- Uitlegkaarten in de story hebben de opmaak van de zijpanelen: label grijs en titel wit in één maat, daarna de lopende tekst.
+- About terug zoals in v1.6 (grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst), nu als één egaal wazig paneel.
+- Menu: op desktop de opmaak van v1.6 met de naam "Our framework"; op de telefoon rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
 
 **Waarom**
-- Het menu en About waren mooier zoals ze waren; alleen de nieuwe naam blijft.
+- Eén plek voor de problemen (Backstage) en een rustige framework-pagina.
+- Overal dezelfde kaart-opmaak; menu en About waren mooier zoals ze waren.
 
 **Hoe bekijk je het**
-- Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard). Kijk rechtsboven en op About, ook op de telefoon.
+- Branch `maarten/verder`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/verder/index.html (ververs hard).
+- Open de framework-pagina (The Framework rechtsboven), tik een onderdeel aan en daarna Backstage; bekijk een uitlegkaart in de story en About, ook op de telefoon.
 
 **Wat is nog open**
-- Na de merge: tag v1.7.1.
+- Kai: akkoord dat de probleemlijst van de framework-pagina weg is en alleen in Backstage staat?
+- Na de merge: tag v1.8.
 
 **Volgende stap voor de ander**
-- Kai: kort bekijken en mergen. Merge betekent live.
-
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
 ---
 
 ## v1.7 – 4 december 2026 – Maarten

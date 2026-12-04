@@ -91,20 +91,12 @@
   </div>
 
   <div class="caption" id="caption" aria-live="polite"><span class="caption__text" id="captionText"></span></div>
-  <section class="problems" id="problems" aria-label="Problems companies recognise">
+  <section class="problems" id="problems" aria-label="Our framework">
     <p class="problems__head problems__head--fw">Our framework</p>
-    <p class="problems__hint problems__hint--fw">Or open a part of the framework.</p>
+    <p class="problems__hint problems__hint--fw">Open a part to see what it does.</p>
     <button class="backstage__open problems__door" type="button" data-door-fw>Backstage<span aria-hidden="true">&rarr;</span></button>   <!-- under the framework (Maarten): opens Backstage at the open part or problem, else at Plan -->
-    <div class="problems__col" data-problems-list>
-      <p class="problems__head">Problems we see</p>
-      <p class="problems__hint">Pick a problem to see where it goes wrong.</p>
-    </div>
   </section>
-  <!-- side panels: a problem (from the left) and a framework part (from the right); filled from content.js -->
-  <aside class="drawer drawer--left glass" id="drawerProblem" data-drawer="problem" aria-label="Problem" tabindex="-1" inert>
-    <button class="close close--sticky" type="button" data-drawer-close aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button>
-    <div data-drawer-body></div>
-  </aside>
+  <!-- side panel: a framework part (from the right); filled from content.js -->
   <aside class="drawer drawer--right glass" id="drawerPart" data-drawer="part" aria-label="Framework part" tabindex="-1" inert>
     <button class="close close--sticky" type="button" data-drawer-close aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button>
     <div data-drawer-body></div>
