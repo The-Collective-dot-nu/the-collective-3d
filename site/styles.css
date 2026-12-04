@@ -120,6 +120,7 @@ p, ul, h1, h2 { margin: 0; }
 .caption { position: absolute; left: 50%; top: max(96px, 15vh); transform: translate(-50%, 6px); opacity: 0; pointer-events: none; text-align: center;
   transition: opacity .4s ease, transform .5s var(--ease-out); text-shadow: var(--shadow-text); }
 .caption.is-on { opacity: 1; transform: translate(-50%, 0); }
+.caption.is-low { top: max(140px, 24vh); }   /* a caption over an empty sky sits lower (The score on every stand, Maarten) */
 .caption__text { display: block; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; }
 
 /* ---- problems: four left, four right, the framework in the middle (later the navigation) ---- */
@@ -245,11 +246,10 @@ p, ul, h1, h2 { margin: 0; }
 .drawer.is-on { opacity: 1; visibility: visible; transform: none; transition: transform .5s var(--ease-out), opacity .35s ease, visibility 0s; }
 .drawer__kicker { margin: 0; font: 400 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label, title and question: one voice, stacked, in white and grey */
 .drawer__title { margin: 0; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text); text-wrap: balance; }
-.drawer__question { margin: 0; font: 400 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }
 .drawer__h { margin: var(--space-6) 0 var(--space-2); font: 500 var(--text-body)/1.4 var(--font-sans); color: var(--color-text); }
 .drawer__text { font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 .drawer__text + .drawer__text { margin-top: var(--space-4); }
-.drawer__question + .drawer__text { margin-top: var(--space-4); }
+.drawer__title + .drawer__text { margin-top: var(--space-4); }
 .fw.has-focus .k:not(.is-lit):not(:hover) { opacity: .2 !important; }   /* the parts the open panel is about stay lit */
 @media (max-width: 720px) {
   .drawer { --drawer-width: auto; left: var(--gutter); right: var(--gutter); top: calc(50% - 6px); translate: 0 -50%; max-height: calc(100% - 64px - var(--timeline-offset) - 44px); padding: var(--space-5); }   /* phones: centred (equal gutters; translate leaves the slide-in transform alone), as tall as the room between the header and the timeline */
@@ -286,9 +286,9 @@ p, ul, h1, h2 { margin: 0; }
 .close svg { width: var(--close-icon); height: var(--close-icon); fill: none; stroke: currentColor; stroke-width: var(--close-stroke); stroke-linecap: round; }
 .close:hover { color: var(--color-highlight); }
 .close:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
-.close--corner { position: absolute; top: 20px; right: 25px; }   /* top right, its right edge on the text edge */
+.close--corner { position: absolute; top: var(--space-2); right: var(--space-2); }   /* in the corner (Maarten): the hit area 8px from the edges */
 .coll:not(.is-overlay) .close--corner { display: none; }   /* About: the cross only when the page lies over another stop (opened with the button); on its own stop it is the stop */
-.close--sticky { position: sticky; top: 0; float: right; margin: -8px -8px 0 var(--space-4); }   /* stays in view while the panel scrolls */
+.close--sticky { position: sticky; top: calc(var(--space-2) - var(--space-6)); float: right; margin: calc(var(--space-2) - var(--space-6)) calc(var(--space-2) - var(--space-6)) 0 var(--space-4); }   /* in the corner: the hit area 8px from the edges (the drawer's padding taken off); stays in view while the panel scrolls */
 .coll__title { margin: 0 0 var(--space-3); font: 500 var(--text-title)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--color-text); }
 .coll__intro { max-width: 46rem; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 .coll__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0 var(--space-5); }
@@ -313,7 +313,7 @@ p, ul, h1, h2 { margin: 0; }
 .coll__copy { font-size: var(--text-micro); color: var(--color-highlight); opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }   /* "Copy" on hover, "Copied" after a click */
 .coll__mail:hover .coll__copy, .coll__mail:focus-visible .coll__copy, .coll__mail.is-copied .coll__copy { opacity: 1; transform: none; }
 .meet { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); }
-.meet--fw { right: calc(var(--gutter) + 5.2rem); transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
+.meet--fw { right: calc(var(--gutter) + 5.2rem - var(--space-3));   /* the menu items about 20px apart */ transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
 .meet--fw.is-alone { right: var(--gutter); }   /* on the About page it takes the place of About us */   /* The Framework: straight to the problems and the framework (Kai), left of About us */
 .meet:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .meet.is-hidden { opacity: 0; pointer-events: none; }
@@ -322,7 +322,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw.is-coll { left: 72%; top: 50%; width: min(60vh, 40vw); }
 @media (max-width: 720px) {
   .coll__page { max-height: calc(100% - 64px - var(--timeline-offset) - 44px); padding: var(--space-5) var(--space-4); }   /* as tall as the room between the header and the timeline, so it rarely scrolls */
-  .close--corner { top: 9px; right: 9px; }
+  .close--corner { top: var(--space-2); right: var(--space-2); }
+  .drawer .close--sticky { top: calc(var(--space-2) - var(--space-5)); margin: calc(var(--space-2) - var(--space-5)) calc(var(--space-2) - var(--space-5)) 0 var(--space-4); }   /* phones: the drawer's padding is smaller */
   .coll__cols { grid-template-columns: 1fr; gap: var(--space-3); margin: var(--space-4) 0; }
   .coll__cta { position: sticky; bottom: calc(-1 * var(--space-5)); margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-4) var(--space-4); gap: var(--space-2) var(--space-3); background: var(--color-bg); }   /* phones: the sticky contact row on the page colour */
    .coll__contact { flex-basis: 100%; }
