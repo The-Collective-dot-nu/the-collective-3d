@@ -112,7 +112,7 @@
     { id: "d2", ch: 6, seq: "dims", bar: 1, hold: 3.0, dur: 2.6, cam: NARROW ? abovePanel(frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.15), 310) : frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.35), panel: "dims", late: 1 },
     // Frame 9 and 10: your organisation
     { id: "question", name: "Your organisation", ch: 7, cam: NARROW ? K([0, 2.2, 46], [0, 2.2, -3], 28) : K([0, 1.7, 45.5], [0, 3.0, -3], 46), beats: ["question"], shade: 0.25, fore: 1 },
-    { id: "problems", name: "The problems", ch: 7, cam: NARROW ? K([0, 13, 33], [0, -16, -3]) : K([0, 24, 46], [0, 12.5, -3]), problems: true, shade: 0.72, fw: "side", show: "pbmorc" },   // the list on dark ground: the stage below it (desktop) or up behind the framework (phones)
+    { id: "problems", name: "Our framework", ch: 7, cam: NARROW ? K([0, 13, 33], [0, -16, -3]) : K([0, 24, 46], [0, 12.5, -3]), problems: true, shade: 0.72, fw: "side", show: "pbmorc" },   // the list on dark ground: the stage below it (desktop) or up behind the framework (phones)
     // Part 4: The Collective. The camera rises over the bowl: tonight's concert and next season's rehearsal in one view
     { id: "c0", name: "The Collective", ch: 8, cam: CAMC, coll: 1, shade: 0.45 },
   ];
@@ -295,8 +295,8 @@
       if (on && fresh.length === 1 && fresh[0] === k) { g.style.opacity = 0; if (k === "o") drawArc(false); flyIn(g, () => { g.style.opacity = 1; if (k === "o") drawArc(true, true); }); return; }   // one new part: its name first, big
       g.style.opacity = on ? 1 : 0; if (k === "o") drawArc(!!S.fw && on, S.fw === "big"); });
     shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel);   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
-    if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openProblem >= 0 || openPart) return; const c = cards[0], g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one card, then one part, light up briefly
-      c.classList.add("is-hint"); setTimeout(() => g.classList.add("is-hint"), 900); setTimeout(() => { c.classList.remove("is-hint"); g.classList.remove("is-hint"); }, 3400); }, reduceMQ.matches ? 0 : 2200); }
+    if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openPart) return; const g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one part lights up briefly
+      g.classList.add("is-hint"); setTimeout(() => g.classList.remove("is-hint"), 2500); }, reduceMQ.matches ? 0 : 2200); }
     if (S.problems && backstageTo) { const k = backstageTo; backstageTo = null; setTimeout(() => { if (STOPS[at].problems) openPartFn(k); }, reduceMQ.matches ? 0 : 1400); }   // Backstage on a story card: the part opens once the problems are there
     const n = segOf(at), lastSeg = n === SEGS.length - 1;
     segBtns.forEach((b, k) => { b.setAttribute("aria-current", k === n ? "step" : "false"); b.tabIndex = k === n ? 0 : -1; segFills[k].style.transform = `scaleX(${k < n ? 1 : 0})`; });
@@ -491,7 +491,7 @@
   addEventListener("keydown", e => {
     if (e.key === "Escape" && door.classList.contains("is-on")) { if (!passEl.hidden) { passOpen(false); passBtn.focus({ preventScroll: true }); } else closeDoor(); return; }   // Esc: first the pass window, then the page
     if (e.target.closest && e.target.closest(".door")) return;   // inside Backstage, keys type and scroll
-    if (e.key === "Escape" && (openProblem >= 0 || openPart)) { closeDrawers(true); return; }
+    if (e.key === "Escape" && openPart) { closeDrawers(true); return; }
     if (e.target.closest && e.target.closest("[data-drawer], input")) return;   // arrows and space scroll the open side panel, and type in the Backstage password
     if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
     if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
@@ -523,13 +523,10 @@
   $("[data-brand]").addEventListener("click", () => {   // the logo: back to the opening
     if (document.body.classList.contains("is-loading")) return; paused = false; meetFrom = null; goTo(0); });
   /* ---------- side panels: a problem slides in from the left, a framework part from the right; words in content.js ---------- */
-  const drawers = { problem: $("[data-drawer='problem']"), part: $("[data-drawer='part']") };
-  let openProblem = -1, openPart = null, drawerFrom = null;
+  const drawers = { part: $("[data-drawer='part']") };   // the problems moved to Backstage (Maarten): only the framework part opens a side panel here
+  let openPart = null, lastPart = null, drawerFrom = null;
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const section = (label, html) => `<h3 class="drawer__h">${esc(label)}</h3>${html}`;
-  function problemHTML(n) { const P = PROBLEMS[n];   // the title is the recognition; the figure beside it lights the parts and opens them
-    return `<h2 class="drawer__title">${esc(P.line)}</h2>`
-      + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`); }
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
     return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.question)}</h2><p class="drawer__text">${esc(T.text)}</p>`   /* one title under the label: the question, in white (Maarten) */
       + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`); }
@@ -727,7 +724,7 @@
     door.inert = true; if (doorFrom && doorFrom.isConnected) doorFrom.focus({ preventScroll: true }); doorFrom = null;
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
-    const fb = t.closest("[data-door-fw]"); if (fb) { if (openPart) openDoor("part", openPart, fb); else if (openProblem >= 0) openDoor("problem", openProblem, fb); else openDoor("part", "p", fb); return; }   // the button under the framework: the open part, else the open problem, else Plan
+    const fb = t.closest("[data-door-fw]"); if (fb) { openDoor("part", openPart || lastPart || "p", fb); return; }   // the button under the framework: the open part, else the last one opened (phones: the panel lies over the link), else Plan
     if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
     if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
@@ -763,42 +760,29 @@
     try { bs.key = await bsKey(input.value); door.querySelectorAll("[data-pass-open], .door__peek").forEach(l => l.remove()); door.querySelectorAll(".door__teaser").forEach(t => t.classList.add("is-open")); passFill(); doorText(); setTimeout(() => passOpen(false), 1400); }
     catch (err) { msg.textContent = err.message === "nocrypto" ? BACKSTAGE.nocrypto : BACKSTAGE.wrong; input.select(); } });
   function showDrawer(kind, html) {
-    const d = drawers[kind], other = drawers[kind === "problem" ? "part" : "problem"];
+    const d = drawers[kind];
     if (!drawerFrom || !drawerFrom.isConnected) drawerFrom = document.activeElement;
-    if (innerWidth <= 720 && other.classList.contains("is-on")) { other.classList.remove("is-on"); other.inert = true; if (kind === "problem") openPart = null; else openProblem = -1; }   // one at a time on a phone
     d.querySelector("[data-drawer-body]").innerHTML = html; d.scrollTop = 0; d.inert = false; d.classList.add("is-on"); d.focus({ preventScroll: true });
     markDrawers();
   }
   function closeDrawers(back) {
-    if (openProblem < 0 && !openPart) return;
+    if (!openPart) return;
     for (const k in drawers) { drawers[k].classList.remove("is-on"); drawers[k].inert = true; }
-    openProblem = -1; openPart = null; markDrawers();
+    openPart = null; markDrawers();
     if (back && drawerFrom && drawerFrom.isConnected) drawerFrom.focus({ preventScroll: true }); drawerFrom = null;
   }
-  function closeDrawer(kind) {   // close one panel; if it was the only one open, close all and give focus back
-    if (!(kind === "problem" ? openPart : openProblem >= 0)) return closeDrawers(true);
-    drawers[kind].classList.remove("is-on"); drawers[kind].inert = true;
-    if (kind === "problem") openProblem = -1; else openPart = null;
-    markDrawers();
-  }
-  const openProblemFn = n => { openProblem = n; showDrawer("problem", problemHTML(n)); }, openPartFn = k => { openPart = k; showDrawer("part", partHTML(k)); };
+  function closeDrawer() { closeDrawers(true); }
+  const openPartFn = k => { openPart = lastPart = k; showDrawer("part", partHTML(k)); };
   function markDrawers() {   // the open problem's card; in the figure, the parts that problem (or the open part) is about
-    cards.forEach((c, n) => { c.classList.toggle("is-active", n === openProblem); c.setAttribute("aria-expanded", n === openProblem); c.classList.toggle("is-lit", !!openPart && PROBLEMS[n].parts.includes(openPart)); });
     problems.classList.toggle("has-focus", !!openPart);   // an open part: its problems light up in the list
-    const lit = openPart ? [openPart] : openProblem >= 0 ? PROBLEMS[openProblem].parts : [];
+    const lit = openPart ? [openPart] : [];
     fwEl.classList.toggle("has-focus", lit.length > 0); fwEl.querySelectorAll(".k").forEach(g => g.classList.toggle("is-lit", lit.includes(g.dataset.k)));
   }
-  const cards = PROBLEMS.map((P, n) => { const b = document.createElement("button");
-    b.type = "button"; b.className = "prob glass"; b.dataset.problem = n; b.style.setProperty("--i", n); b.setAttribute("aria-controls", "drawerProblem"); b.setAttribute("aria-expanded", "false");
-    b.innerHTML = `<span class="prob__line">${esc(P.short)}</span>`; $("[data-problems-list]").appendChild(b); return b; });
   document.addEventListener("click", e => {
     if (!STOPS[at].problems || !e.target.closest) return;
-    const card = e.target.closest("[data-problem]"), part = e.target.closest("[data-open-part]") || (fwEl.classList.contains("is-side") && e.target.closest("#fw .k"));
-    const prob = e.target.closest("[data-open-problem]"), close = e.target.closest("[data-drawer-close]");
-    if (card) { const n = +card.dataset.problem; n === openProblem ? closeDrawer("problem") : openProblemFn(n); return; }
-    if (part) { const k = part.dataset.openPart || part.dataset.k; k === openPart ? closeDrawer("part") : openPartFn(k); return; }
-    if (prob) { openProblemFn(+prob.dataset.openProblem); return; }
-    if (close) { closeDrawer(close.closest("[data-drawer]").dataset.drawer); return; }
+    const part = e.target.closest("[data-open-part]") || (fwEl.classList.contains("is-side") && e.target.closest("#fw .k")), close = e.target.closest("[data-drawer-close]");
+    if (part) { const k = part.dataset.openPart || part.dataset.k; k === openPart ? closeDrawer() : openPartFn(k); return; }
+    if (close) { closeDrawer(); return; }
     if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door, [data-door-fw]")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
