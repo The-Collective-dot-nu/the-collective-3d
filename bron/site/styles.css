@@ -160,10 +160,10 @@ p, ul, h1, h2 { margin: 0; }
 /* ---- timeline: the story navigator, a player bar bottom centre (Kai). It shows on mouse movement, at the start and at every new part, then fades;
    one segment per scroll step, the active one fills as its steps play; previous, pause and next beside it; hovering a segment shows its name above it ---- */
 .timeline {
-  --timeline-width: min(30rem, calc(100vw - 2 * var(--gutter))); --timeline-seg-min: 18px; --timeline-hit: 32px; --timeline-line: 2px; --timeline-line-hover: 4px;
+  --timeline-width: min(var(--panel-width), calc(100vw - 2 * var(--gutter))); --timeline-seg-min: 6px; --timeline-hit: 32px; --timeline-line: 2px; --timeline-line-hover: 4px;
   --timeline-dot-size: 7px; --timeline-label-x: 50%;
-  position: absolute; z-index: 4; left: 50%; bottom: calc(var(--timeline-offset) - 10px); width: var(--timeline-width); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: var(--radius-btn);
+  position: absolute; z-index: 4; left: var(--gutter); bottom: calc(var(--timeline-offset) - 10px); width: var(--timeline-width);   /* bottom left, as wide as the card and right under it (Maarten) */
+  display: flex; align-items: center; gap: 2px; padding: 4px 8px 4px var(--space-5); border-radius: var(--radius-btn);
   background: rgb(var(--rgb-shadow) / .42); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); box-shadow: var(--shadow-glass);
   font: 400 var(--text-ui)/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--color-text-muted);
   opacity: 0; pointer-events: none; transition: opacity .8s ease; }
@@ -176,8 +176,7 @@ p, ul, h1, h2 { margin: 0; }
 .timeline__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--color-text); transform-origin: 0 0; transform: scaleX(0); }
 .timeline__dot { position: absolute; top: 50%; width: var(--timeline-dot-size); height: var(--timeline-dot-size); margin: calc(var(--timeline-dot-size) / -2) 0 0 calc(var(--timeline-dot-size) / -2);
   border-radius: 50%; background: var(--color-highlight); }
-.timeline__label { position: absolute; left: var(--timeline-label-x); bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; padding: 5px 10px; border-radius: var(--radius-btn);
-  background: rgb(var(--rgb-shadow) / .42); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); color: var(--color-text); transition: left .2s var(--ease-out); }
+.timeline__label { flex: none; min-width: 0; margin-right: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); }   /* the name inside the bar, left (desktop and phones) */
 .timeline__btn { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: grid; place-items: center; width: var(--timeline-hit); height: var(--timeline-hit); border-radius: 50%; color: var(--color-text);
   transition: background-color var(--dur-fast) ease, opacity var(--dur-fast) ease; }
 .timeline__btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -208,7 +207,7 @@ p, ul, h1, h2 { margin: 0; }
   .beat:not(.beat--centred) { top: 13vh; }
   .problems__col { padding: var(--space-4) var(--space-5); background: var(--panel-fill); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); border-radius: var(--radius-glass); }   /* phones: the list lies over the stage, so it sits on a panel */
   .timeline { --timeline-width: calc(100vw - 2 * var(--gutter)); --timeline-seg-min: 4px; --timeline-hit: 28px; --space-segment: 3px; --timeline-label-x: 0; padding: 2px 4px 2px 10px; }   /* the segments give way, so a long name never pushes the sound button out of the bar */
-  .timeline__label { position: static; transform: none; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; margin-right: 2px; font-size: .6875rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* phones: the name inside the bar, nothing over the panel; on a very narrow screen it is cut off with … rather than pushing the buttons out */
+  .timeline__label { font-size: var(--text-micro); flex: 0 1 auto; }   /* phones: the name inside the bar, nothing over the panel; on a very narrow screen it is cut off with … rather than pushing the buttons out */
   .timeline__bar { margin: 0 4px; }
   .panel { left: var(--gutter); right: var(--gutter); width: auto; padding: var(--space-4) var(--space-5); }
   .panel__title { max-width: 12em; font-size: var(--text-h3-sm); }   /* wraps sooner on phones: shorter lines read better */
