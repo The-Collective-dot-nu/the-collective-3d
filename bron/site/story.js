@@ -80,12 +80,12 @@
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
-    { id: "t1", panel: "twist", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
-    { id: "t2", panel: "twist", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
-    { id: "t3", panel: "twist", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
-    { id: "t4", panel: "twist", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
-    { id: "t6", panel: "twist", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
-    { id: "t5", panel: "twist", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
+    { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
+    { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
+    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
+    { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
+    { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
+    { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
     { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
     { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
@@ -287,7 +287,7 @@
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);
       if (on && fresh.length === 1 && fresh[0] === k) { g.style.opacity = 0; if (k === "o") drawArc(false); flyIn(g, () => { g.style.opacity = 1; if (k === "o") drawArc(true, true); }); return; }   // one new part: its name first, big
       g.style.opacity = on ? 1 : 0; if (k === "o") drawArc(!!S.fw && on, S.fw === "big"); });
-    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel && S.panel !== "twist");   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
+    shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel);   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
     if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openProblem >= 0 || openPart) return; const c = cards[0], g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one card, then one part, light up briefly
       c.classList.add("is-hint"); setTimeout(() => g.classList.add("is-hint"), 900); setTimeout(() => { c.classList.remove("is-hint"); g.classList.remove("is-hint"); }, 3400); }, reduceMQ.matches ? 0 : 2200); }
     if (S.problems && backstageTo) { const k = backstageTo; backstageTo = null; setTimeout(() => { if (STOPS[at].problems) openPartFn(k); }, reduceMQ.matches ? 0 : 1400); }   // Backstage on a story card: the part opens once the problems are there
@@ -313,20 +313,15 @@
       const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
-    const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";
-    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
-  let stepFills = [];
+    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
   function panelSteps(S) {
     const q = S.seq && S.panel && SEQS[S.seq]; if (!S.panel) return;
-    const P = panels[S.panel], more = P.querySelector("[data-panel-more]"), steps = P.querySelector("[data-panel-steps]");
+    const P = panels[S.panel], more = P.querySelector("[data-panel-more]");
     const b = q ? S.bar : 99;   // the card builds up with the steps (Kai): header and compass, then the title, then the text
     P.querySelectorAll("[data-build]").forEach(el => { const later = +el.dataset.build > b, was = el.classList.contains("is-later");
       el.classList.toggle("is-later", later); if (was && !later && P.classList.contains("is-on")) { el.classList.remove("step-in"); void el.offsetWidth; el.classList.add("step-in"); } });
-    if (!q) { more.innerHTML = steps.innerHTML = ""; steps.dataset.seq = ""; stepFills = []; return; }
-    if (steps.dataset.seq !== S.seq) { steps.dataset.seq = S.seq; more.innerHTML = "";
-      steps.innerHTML = q.bars.map((_, b) => `<button class="panel__step" type="button" data-step="${b}" aria-label="Step ${b + 1}"><span><i></i></span></button>`).join("");
-      steps.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { const j = STOPS.findIndex((T, j) => j >= q.first && j <= q.last && T.bar === +b.dataset.step); if (j >= 0) goTo(j); })); }   // back (or on) to that step
-    stepFills = [...steps.querySelectorAll("i")];
+    if (!q) { more.innerHTML = ""; more.dataset.seq = ""; return; }   // no bar per step in the card: the player bar shows the progress (Maarten: it stood there twice)
+    if (more.dataset.seq !== S.seq) { more.dataset.seq = S.seq; more.innerHTML = ""; }
     for (let j = q.first; j <= q.last; j++) { const T = STOPS[j]; if (!T.more) continue; let el = more.querySelector(`[data-j="${j}"]`);
       if (j <= at && !el) { el = document.createElement("div"); el.className = "panel__more-text"; el.dataset.j = j; el.innerHTML = `<p>${T.more}</p>`; more.appendChild(el);
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in"))); }   // the newest text comes last, after the camera and the caption
@@ -985,7 +980,7 @@
       let f = anim ? anim.k : 1;
       if (Q) { let done = 0, all = 0; Q.bars.forEach((d, b) => { all += d; if (b < S.bar) done += d; }); f = (done + clamp((now - barStart) / Q.bars[S.bar], 0, 1) * Q.bars[S.bar]) / all; }
       segFills[segOf(at)].style.transform = `scaleX(${f.toFixed(3)})`; tlDot.style.left = (f * 100).toFixed(2) + "%";
-      if (Q && stepFills.length) stepFills.forEach((el, b) => { el.style.transform = `scaleX(${b < S.bar ? 1 : b > S.bar ? 0 : clamp((now - barStart) / Q.bars[S.bar], 0, 1).toFixed(3)})`; }); }   // the panel's bar per step
+    }
     // focus
     const ease = 1 - Math.exp(-dt * 7);
     // the audience and the grass (hidden in the opening) change only where nobody sees it: while the camera still sees their place during a move
