@@ -6,6 +6,25 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.8.1 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Telefoon: de balk met de tijd bovenin (iPhone) krijgt de kleur van de bovenkant van het beeld, per stap (de lucht, of de donkere kom), in plaats van altijd donkerrood. De site leest bij aankomst één pixel bovenin en geeft die kleur door (`theme-color`).
+
+**Waarom**
+- De lucht loopt zo door tot achter de tijd en de rand van de iPhone.
+
+**Hoe bekijk je het**
+- Na de merge op een iPhone in Safari: de balk bovenin kleurt mee met elke stap.
+
+**Wat is nog open**
+- Na de merge: tag v1.8.1.
+
+**Volgende stap voor de ander**
+- Kai: kort bekijken en mergen. Merge betekent live.
+
+---
+
 ## v1.8 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
@@ -14,7 +33,6 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 - Uitlegkaarten in de story: het kleine grijze label blijft, de titel in de maat van de zijpanelen, daarna de lopende tekst.
 - Op de telefoon verschijnt het paneel van een onderdeel onder het framework (onder de Backstage-link), zodat het framework zichtbaar blijft; op een kleine telefoon is het minstens 260px hoog en mag het de onderrand van het figuur bedekken. Op desktop staat het paneel rechts naast het framework.
 - About terug zoals in v1.6 (grote titel, kleinere kolomkoppen, overal dezelfde maat lopende tekst), nu als één egaal wazig paneel. De zin "Not just the loudest section." is weg uit de eerste kolom.
-- Telefoon: de balk met de tijd bovenin (iPhone) krijgt de kleur van de bovenkant van het beeld, per stap (de lucht, of de donkere kom), in plaats van altijd donkerrood. De site leest bij aankomst één pixel bovenin en geeft die kleur door (`theme-color`).
 - Menu: op desktop de opmaak van v1.6 met de naam "Our framework"; op de telefoon rechts uitgelijnd onder elkaar (Our framework boven, About us eronder), met een kleine ruimte ertussen.
 
 **Waarom**
