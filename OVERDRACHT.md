@@ -6,6 +6,37 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.7 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Framework-figuur: vierkant in plaats van rond. Orchestration is het vierkante kader met de pijl rondom; Plan, Blueprint en Means stoppen waar Change stopt; Run en Change steken erboven uit met hun naam en bijschrift erin; overal dezelfde marge; een wazig glasvlak erachter. Het kleine figuur in de uitlegkaarten is hetzelfde vierkant, kleiner, zonder lijnen en zonder kleur (tinten wit).
+- Uitlegkaarten: een kaart verschijnt pas als zijn titel er is (de eerste stap toonde een bijna lege kaart). Op de telefoon staat "How it connects" er niet meer in (drie delen).
+- Zijpanelen bij het framework: onder het label één witte titel (de vraag). Kruisjes 8px uit de hoek. About en de Backstage-koppen hebben hetzelfde ontwerp: één titelmaat, label grijs, titel wit.
+- Backstage: geen verwijzingen meer naar het orkest (label alleen "Blueprint" enz., "works in the framework", Run and Change: "Does today flow, and is tomorrow being built?").
+- 3D: het licht is dramatischer (bijna geen vullicht, iets donkerder; de lage zon zet de accenten). De heuvels zijn gladder (geen scherpe glitchpuntjes). Het publiek draagt zwart (opnieuw gebakken; het orkestbestand is gelijk gebleven).
+- Opening: "Sound on?" en de pijl komen sneller; het laadpercentage staat dicht onder de tekst. "It isn't" staat iets hoger, "The score on every stand" lager.
+- Menu: "Our framework" in plaats van "The Framework"; op de telefoon staan de twee knoppen onder elkaar rechtsboven. "So, how does your organisation sound?" staat op de telefoon lager.
+- Kai's foto op About laadt nu meteen (lui laden werkte niet goed op de telefoon).
+
+**Waarom**
+- Een rustiger, strakker figuur dat bij de panelen past, en een beeld met meer drama rond het orkest.
+- Minder lege of dubbele elementen; overal dezelfde koppen.
+
+**Hoe bekijk je het**
+- Branch `maarten/diagram-en-mobiel`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/diagram-en-mobiel/index.html (ververs hard).
+- Kijk naar "What holds it together", de problemen-pagina, een uitlegkaart, Backstage, About en de opening, ook op de telefoon.
+
+**Wat is nog open**
+- Kai: het figuur is nu vierkant. Jij koos op 20 oktober de ronde variant B2 en hield het open; graag akkoord of terug naar rond.
+- Op een kleine telefoon (375×667) scrolt About iets meer dan voorheen.
+- Op de telefoon ligt "Sound on?" nog over de Backstage-link in de uitlegkaart.
+- Na de merge: tag v1.7.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.6 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
