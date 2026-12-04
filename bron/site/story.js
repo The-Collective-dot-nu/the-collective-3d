@@ -97,7 +97,7 @@
     // Frame 4: Plan
     { id: "plan", name: "Plan", ch: 2, cam: NARROW ? abovePanel(frame(boardBox, V(0.62, 0.2, 1), 40, 1.25, 0.2), 155, 0.6) : frame(boardBox, V(0.62, 0.2, 1), 40, 1.9, 0.2), panel: "plan" },   // phones: close on the board, above the panel
     // Frame 5: Blueprint
-    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
+    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand", capLow: 1 },
     { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
     { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: frame(orchBox, V(0, 0.75, 1), 42, 0.74), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
     { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
@@ -181,20 +181,23 @@
   // "It isn't": each step shows one more line (S.lines), and one thing happens with it (t1-t6)
   const showLines = S => { const n = S.lines ?? 4; lineEls.forEach(li => li.classList.toggle("is-shown", +li.dataset.line <= n)); };
   const lineEls = [...document.querySelectorAll("[data-line]")], dimsLate = $("#dimsLate"), fwEl = $("#fw");
-  { // the framework figure, B2: floating rounded bands inside a circle, two columns, the Orchestration ring with its arrow
-    const CX = 320, CY = 262, R = 192;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
-    const pill = (x, y, w, h) => `<rect class="part" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(w, h) / 2).toFixed(1)}"/>`;
-    const band = (d, k, l, sub) => { const hw = Math.sqrt(R * R - (Math.abs(d) + 32) ** 2);
-      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 4}">${l}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 16}">${sub}</text></g>`; };   // label and sub centred in the band as a block
-    const SPAN = 104 + 30;   // Run and Change reach from the top of Plan to the bottom of Means, so their labels line up
-    const col = (dx, k, l, sub) => { const hh = SPAN;
-      return `<g class="k" data-k="${k}">${pill(CX + dx - 28, CY - hh, 56, 2 * hh)}<text class="lab" x="${CX + dx}" y="${(CY - hh - 10).toFixed(1)}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${CX + dx}" y="${CY + hh + 18 + j * 14}" text-anchor="middle">${t}</text>`).join("")}</g>`; };   // RUN and CHANGE: label above the column, the sub small below it (Kai, 27 Nov; up the column was rejected)
-    const RO = 228, a = 0.2;   // the arrow ends just before its start: almost a full circle
+  let FW_BOX = "0 0 640 560";   // the frame's box, for the compass
+  { // the framework figure (Maarten, Dec 2026; was the round B2): a square frame for Orchestration with its arrow, three bands, two columns that rise above them with their names inside
+    const CX = 320, CY = 262;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
+    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 8, FR = 12;   // P: one margin all round inside the frame; the bands end where Change ends
+    const H = 2 * P + HH + 3 * BH + 2 * BG, T = CY - H / 2, B = T + H, Lf = CX - H / 2, Rf = CX + H / 2;   // a square
+    const bandL = Lf + P, bandR = Rf - P, colTop = T + P, bandTop = colTop + HH;
+    const box = (x, y, w, h) => `<rect class="part" x="${x}" y="${y}" width="${w}" height="${h}" rx="${RX}"/>`;
+    const band = (n, k, l, sub) => { const y = bandTop + n * (BH + BG);
+      return `<g class="k" data-k="${k}">${box(bandL, y, bandR - bandL, BH)}<text class="lab band" x="${bandL + 14}" y="${y + 32}">${l}</text><text class="sub" x="${bandL + 14}" y="${y + 52}">${sub}</text></g>`; };
+    const col = (x, k, l, sub) => `<g class="k" data-k="${k}">${box(x, colTop, CW, HH + 3 * BH + 2 * BG)}<text class="lab" x="${x + CW / 2}" y="${colTop + 24}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${x + CW / 2}" y="${colTop + 41 + j * 13}" text-anchor="middle">${t}</text>`).join("")}</g>`;   // the name and its note at the top of the column, above the bands
+    const frame = `M ${CX} ${T} H ${Rf - FR} A ${FR} ${FR} 0 0 1 ${Rf} ${T + FR} V ${B - FR} A ${FR} ${FR} 0 0 1 ${Rf - FR} ${B} H ${Lf + FR} A ${FR} ${FR} 0 0 1 ${Lf} ${B - FR} V ${T + FR} A ${FR} ${FR} 0 0 1 ${Lf + FR} ${T} H ${CX - 26}`;   // clockwise from the top, ending just before its start
+    FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`;
     fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
-      <circle class="ring" cx="${CX}" cy="${CY}" r="205"/>`
-      + band(-104, "p", "Plan", "the piece") + band(0, "b", "Blueprint", "the score") + band(104, "m", "Means", "the orchestra") + col(40, "r", "Run", ["tonight's", "concert"]) + col(110, "c", "Change", ["next season's", "symphony"])
-      + `<g class="k" data-k="o"><path d="M ${CX} ${CY - RO} A ${RO} ${RO} 0 1 1 ${(CX - RO * Math.sin(a)).toFixed(1)} ${(CY - RO * Math.cos(a)).toFixed(1)}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
-        <text class="lab" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
+      <rect class="ring" x="${Lf}" y="${T}" width="${H}" height="${H}" rx="${FR}"/>`
+      + band(0, "p", "Plan", "the piece") + band(1, "b", "Blueprint", "the score") + band(2, "m", "Means", "the orchestra") + col(bandR - 2 * CW - CG, "r", "Run", ["tonight's", "concert"]) + col(bandR - CW, "c", "Change", ["next season's", "symphony"])
+      + `<g class="k" data-k="o"><path d="${frame}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
+        <text class="lab" x="${CX}" y="${B + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${B + 50}" text-anchor="middle">the conductor</text></g>`;
   }
   { // the Orchestration arrow: the line draws itself clockwise and its head rides on the drawn end, so the head appears and moves with the line.
     // Once elsewhere; on the framework frame it loops: drawn, held, then the tail runs after the head until both are gone, and again.
@@ -274,9 +277,10 @@
   }
   function applyStop(S) {
     for (const k in beats) beats[k].classList.toggle("is-on", (S.beats || []).includes(k));
-    for (const k in panels) panels[k].classList.toggle("is-on", S.panel === k);
-    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel);   // a card on screen: the player bar stays with it, under it (Maarten)
-    caption.classList.toggle("is-on", !!S.caption);
+    const cardOn = k => { if (S.panel !== k) return false; const t = panels[k].querySelector(".panel__title[data-build]"); return !(t && S.seq && S.bar < +t.dataset.build); };   // a card waits for its title (Maarten: the first step showed a near-empty card)
+    for (const k in panels) panels[k].classList.toggle("is-on", cardOn(k));
+    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel && cardOn(S.panel));   // a card on screen: the player bar stays with it, under it (Maarten)
+    caption.classList.toggle("is-on", !!S.caption); caption.classList.toggle("is-low", !!S.capLow);
     if (S.caption) capText.textContent = S.caption;
     problems.classList.toggle("is-on", !!S.problems); if (!S.problems && problems.scrollTop) { problems.scrollTop = 0; setProblemsScroll(); } if (!S.problems) { closeDoor(); closeDrawers(); }
     showLines(S);
@@ -307,8 +311,8 @@
   /* ---------- the story panels: a small framework on top (where we are), and in a part that plays by itself one more text per step, with a bar per step ---------- */
   const PANEL_PART = { plan: "p", blueprint: "b", means: "m", orchestration: "o", dims: "rc" }, PART_ORDER = ["plan", "blueprint", "means", "orchestration", "dims"];
   // the compass in the cards (Kai): the framework small on top of each story panel, without words; the panel's own part bright, the parts told before half lit
-  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, ""), end = fig.lastIndexOf("</g>");   // the same figure without its words; the arrow's head drawn fixed
-    return `<svg viewBox="0 0 640 560">${fig.slice(0, end)}<path class="tip" d="M-9 -8L9 0L-9 8z" transform="translate(274.7 38.6) rotate(-11)"/>${fig.slice(end)}</svg>`; })();   // also used on the Backstage page (Plays with)
+  const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, "");   // the same figure without its words; no lines, no colour (styles.css)
+    return `<svg viewBox="${FW_BOX}">${fig}</svg>`; })();
   { PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
       c.innerHTML = COMPASS_SVG;
@@ -527,7 +531,7 @@
     return `<h2 class="drawer__title">${esc(P.line)}</h2>`
       + section(LABELS.wrong, `<p class="drawer__text">${esc(P.wrong)}</p>`) + section(LABELS.solve, `<p class="drawer__text">${esc(P.solve)}</p>`); }
   function partHTML(k) { const T = PARTS[k];   // the problems it helps solve light up in the list on the left, not here (Kai: they stood there twice)
-    return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.title)}</h2><p class="drawer__question">${esc(T.question)}</p><p class="drawer__text">${esc(T.text)}</p>`
+    return `<p class="drawer__kicker">${esc(T.name)} · ${esc(T.sub)}</p><h2 class="drawer__title">${esc(T.question)}</h2><p class="drawer__text">${esc(T.text)}</p>`   /* one title under the label: the question, in white (Maarten) */
       + section(LABELS.org, `<p class="drawer__text">${esc(T.org)}</p>`); }
   /* ---------- Backstage pass (the paid part): the texts are encrypted in site/backstage.json and decrypted here with the password; the key stays for this visit only ---------- */
   const bs = { file: null, key: null };
@@ -658,7 +662,7 @@
     inkTo(door.classList.contains("is-on"));
     const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
-    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)} · ${esc(H.sub)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
+    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
@@ -825,7 +829,7 @@
   function placeBeats() {   // beats marked data-anchor sit centred above the conductor, as on the site
     const [, y] = toScreen(V(0, STAGE.floor + STAGE.wall.high + 0.9, -STAGE.zb));   // above the back wall
     for (const k in beats) { const el = beats[k]; if (!el.dataset.anchor || !el.classList.contains("is-on")) continue;
-      const h = el.offsetHeight; el.style.top = clamp(y - h - 10, Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
+      const h = el.offsetHeight; el.style.top = clamp(y - h - (+el.dataset.gap || 10), Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
   }
   function drawMelody(now, dt) {
     const S = STOPS[at], live = !anim || anim.k > 0.6;
@@ -979,9 +983,9 @@
     if (Q && !paused && at < Q.last && (anim ? S.fw && sameCam(STOPS[at + 1].cam, STOPS[anim.to].cam) && now - started >= S.hold : now - arrived >= S.hold)) goTo(at + 1);   // the framework's steps don't wait for the camera; every other sequence goes on once it has arrived ("It isn't" dimmed the orchestra mid-flight)
     if (paused && Q) barStart += dt;
     if (held && !anim) arrived += dt;   // pause: the step's own clock stands still too (timed focus, its hold)
-    { // the glass disc behind the diagram follows its circle: place, size and fade
+    { // the glass behind the diagram follows its frame: place, size and fade
       const o = +getComputedStyle(fwEl).opacity;
-      if (o > 0.005) { const c = fwEl.querySelector(":scope > circle").getBoundingClientRect(), p = fwGlass.offsetParent.getBoundingClientRect();
+      if (o > 0.005) { const c = fwEl.querySelector(":scope > .ring").getBoundingClientRect(), p = fwGlass.offsetParent.getBoundingClientRect();
         fwGlass.style.transform = `translate(${(c.left - p.left).toFixed(1)}px, ${(c.top - p.top).toFixed(1)}px)`; fwGlass.style.width = c.width.toFixed(1) + "px"; fwGlass.style.height = c.height.toFixed(1) + "px"; }
       fwGlass.style.opacity = o.toFixed(3);
     }
@@ -1040,7 +1044,7 @@
       if (ready && shown > 0.995) {
         if (!doneAt) doneAt = performance.now();
         if (performance.now() - doneAt > 250) {
-          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 3200);   // then: sound on?, then the arrow down
+          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1000); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 1900);   /* a little sooner after the line (Maarten) */   // then: sound on?, then the arrow down
           // no replay of the opening text: it already sits exactly under the loader text, so the hand-over is seamless
           return;
         }

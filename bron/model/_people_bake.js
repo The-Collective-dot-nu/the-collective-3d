@@ -199,9 +199,9 @@
       lsh: r3(loc(body.getObjectByName("Bip01_L_UpperArm"))), rsh: r3(loc(body.getObjectByName("Bip01_R_UpperArm"))), neck: r3(loc(body.getObjectByName("Bip01_Neck"))) };
   }
   let womenSeen = 0;
-  // audience and rehearsal colours (sRGB): dark evening wear (charcoal, navy, deep brown, black, a little deep garnet); the rehearsal in dark charcoal
-  const AUD_MEN = [0x1f1e22, 0x2a221c, 0x1c222b, 0x2b2927, 0x241c18, 0x302a24, 0x201a1a];
-  const AUD_WOMEN = [0x3a0e0a, 0x3a2a16, 0x2a1220, 0x18171a, 0x2e2a26, 0x3d1a0e, 0x111113, 0x330906];
+  // audience and rehearsal colours (sRGB): the audience in black (Maarten, Dec 2026; was dark evening wear in colour), only a hair of variation so it does not read flat; the rehearsal in dark charcoal
+  const AUD_MEN = [0x111112, 0x131213, 0x0f1011, 0x141313, 0x121111, 0x101011, 0x131212];   // same lengths as before: the bake must keep the same order
+  const AUD_WOMEN = [0x121112, 0x101011, 0x141314, 0x0f0f10, 0x131213, 0x111011, 0x0e0e0f, 0x121212];
   const REH = [0x2b2927];   // the rehearsal in one dark charcoal: what the site showed at d2 until phase 6 (Kai's choice), instead of the everyday greys and creams 0x8a8078, 0xcfc2ae, 0x4d5563, 0xa89a84, 0x5a5040
   function audiencePose(i, h) {   // seated, watching the stage; some hands clasped, some turned to a neighbour
     const r = k => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };

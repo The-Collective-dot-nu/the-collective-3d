@@ -8,7 +8,7 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.9;
+  renderer.toneMappingExposure = 0.8;   // a little darker (Maarten): with almost no fill, only what the low sun touches lights up
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x4a2a24, 90, 420);   // warm dark haze inside the bowl; the far ranges carry their own haze   // pale haze, no beige: distant land fades into the AD sky
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2600);   // far enough for the land to run to the horizon
@@ -64,7 +64,7 @@
   })();
   controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.2; controls.maxDistance = 140;
 
-  scene.add(new THREE.HemisphereLight(0x9a9cb8, 0x2a140c, 0.22));   // little fill: AD wants deep shadow
+  scene.add(new THREE.HemisphereLight(0x9a9cb8, 0x2a140c, 0.08));   // almost no fill (Maarten, was .22): deep shadow, the highlights of the low sun carry the image
   const sun = new THREE.DirectionalLight(SUN.color, SUN.intensity);
   sun.position.set(...SUN.pos); sun.target.position.set(...SUN.target); scene.add(sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 : 4096);

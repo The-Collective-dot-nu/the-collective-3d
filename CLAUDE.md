@@ -43,7 +43,7 @@ Two people work on this site, each with their own Claude. These rules keep the w
 - 2 dimensions: **Run** (tonight's concert, organised by function) and **Change** (next season's symphony, in rehearsal; multidisciplinary teams around a value stream).
 - **Orchestration** = the conductor. The conductor is NOT The Collective; The Collective is not in the picture, it helps the orchestra.
 - "The score" = Blueprint only, never the whole framework. Part 4 must not name specific services or products; cheeky tone is wanted.
-- Framework figure = round variant "B2" (three bands, two columns, circle with arrow).
+- Framework figure: a square (Maarten, 4 Dec 2026; Kai had chosen the round "B2" on 20 Oct and kept it open, to confirm in the pull request): Orchestration as the square frame with its arrow, three bands (Plan, Blueprint, Means) ending where Change ends, two columns Run and Change rising above the bands with their names and notes inside, one margin all round; a blurred glass square behind it. The compass in the cards is the same square without words, lines or colour (tints of white).
 
 ## Visual rules (art direction, see `docs/inputs/`)
 
@@ -59,6 +59,8 @@ Every size on the page comes from a token; don't type a px or rem value for spac
 - Padding: every button `--pad-btn`, every chip `--pad-chip`; radius `--radius-btn` (buttons, chips), `--radius-glass` (panels).
 - Type, one role per size: `--text-micro` (logo, name in the player bar) · `--text-ui` (kickers, small headings, buttons, labels) · `--text-body` (running text) · `--text-chip` (chips, tabs, link lists) · `--text-item` / `--text-item-sm` (problems; the smaller on low screens and phones) · `--problems-head` (Problems we see, Our framework; both hints sit `--space-1` under their heading) · `--text-card` / `--text-card-body` (the story cards: title as large as the lines over the film, text a little larger than in drawers) · `--text-voice` (one voice for a heading block in drawers and on About: label, title and question stacked in one size, white what it is and grey the context; every link is body-size text with a small square arrow `--arrow-sq`, grey and white on hover, no button; the story cards keep their larger title with a grey label) · `--text-h4` (column heading, method name) · `--text-h3` / `--text-h3-sm` (card and drawer titles) · `--text-title` (page titles) · `--text-beat` and `--text-lede` (every line over the film: the opening, beats, captions, and the line under it).
 - Pictures in their own units: `--fw-fly`/`--fw-fly-sub` (the big name while the figure builds), `--pic-text`/`--pic-text-sm` (Backstage pictures).
+- One heading design for drawers, About and the Backstage page: label grey and title white in `--text-voice`, then running text (Maarten, 4 Dec 2026). The story cards keep their large title (`--text-card`) with a small grey label.
+- A story card that builds up with its steps appears only once its title is there (`cardOn` in story.js); phones leave out How it connects in the cards; the phone menu stacks About us above Our framework, top right.
 - No hardcoded sizes in components and no unused rules: when a part goes, its CSS goes too (cleaned 4 Dec 2026).
 - The framework figure (SVG units): every name (Plan, Blueprint, Means, Run, Change, Orchestration) and every sub (the piece, the conductor...) is `--fw-text`; only the notes under Run and Change are `--fw-note`.
 
