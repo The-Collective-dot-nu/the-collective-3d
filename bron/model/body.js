@@ -680,6 +680,14 @@
         return 70 * (c(perm[ii + perm[jj]], 0, x0, y0) + c(perm[ii + i1 + perm[jj + j1]], 0, x1, y1) + c(perm[ii + 1 + perm[jj + 1]], 0, x2, y2)); }; })();
     const fbm = (x, y, oct) => { let a = 1, f = 1, sum = 0, n = 0; for (let k = 0; k < oct; k++) { sum += a * simplex(x * f + k * 31.7, y * f - k * 17.3); n += a; a *= T.gain; f *= T.lacunarity; } return sum / n; };
     const hills = (x, z) => {   // warped fBm, softened: no sharp crests, rounded tops and smooth valleys
+      if (T.dune) {   // dunes (Maarten, Dec 2026): ridged noise, sharp crests between steep flanks; the ridges run at duneDir to the view, so the low sun lights one flank and leaves the other in hard shadow
+        const c = Math.cos(T.duneDir), sn = Math.sin(T.duneDir), u = x * c + z * sn, v = -x * sn + z * c;
+        const px = u / (T.wavelength * (T.stretch || 1)), pz = v / T.wavelength;
+        const qx = fbm(px * 0.5 + 3.1, pz * 0.5 - 1.7, 3), qz = fbm(px * 0.5 - 8.3, pz * 0.5 + 4.4, 3);
+        let a = 1, f = 1, sum = 0, n = 0;
+        for (let k = 0; k < T.duneOct; k++) { const r = 1 - Math.abs(simplex((px + T.warp * qx) * f + k * 31.7, (pz + T.warp * qz) * f - k * 17.3)); sum += a * Math.pow(r, T.duneSharp); n += a; a *= T.gain; f *= T.lacunarity; }
+        return (sum / n) * 2 - 1;
+      }
       const px = x / (T.wavelength * (T.stretch || 1)), pz = z / T.wavelength;   // stretch > 1: longer along x, so the hills line up in long ridges across the view
       const qx = fbm(px * 0.55 + 3.1, pz * 0.55 - 1.7, 4), qz = fbm(px * 0.55 - 8.3, pz * 0.55 + 4.4, 4);
       const n = fbm(px + T.warp * qx, pz + T.warp * qz, T.octaves) * 1.6;

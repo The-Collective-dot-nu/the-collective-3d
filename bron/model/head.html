@@ -139,5 +139,9 @@ details[open] > summary .tw { transform: rotate(90deg); }
     color: 0x090a10, shade: 0x34548a, shadeAmount: 0.52, rose: "0.30, 0.16, 0.16", roseAmount: 0.5, sunFrom: 0.1, sunTo: 0.9,   // soft contrast: slate blue, a gentle rose toward the low sun
     relief: 0.18, reliefScale: 0.05,                                              // fine folds on every slope
     haze: 0x3a4468, hazeFrom: 700, hazeTo: 2400, hazeMax: 0.28 };   // linear colour: after the film look it meets the sky
+  Object.assign(LAND, {   // dunes (Maarten, Dec 2026): the far land in the red of the bowl, long smooth dunes with sharp crests, so the low sun draws hard light and shadow
+    dune: 1, duneDir: 1.15, duneOct: 2, duneSharp: 2.0, wavelength: 150, stretch: 4, warp: 0.6, gain: 0.3, ampNear: 4, ampFar: 10, relief: 0.06,
+    color: 0x2c0604, shade: 0x0c0302, shadeAmount: 1.0, rose: "0.15, 0.03, 0.012", roseAmount: 0.7, sunFrom: 0.0, sunTo: 0.35,
+    haze: 0x2a1418, hazeMax: 0.22 });
   const SUN = { color: 0xff9650, intensity: 3.4, pos: [70, 21, 26], target: [0, 0, -6] };   // golden hour: very low, warm, raking from the right
   const GHOST = 0.07;
