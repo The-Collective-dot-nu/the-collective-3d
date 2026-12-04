@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=c226d2b3">
+<link rel="stylesheet" href="site/styles.css?v=80daff78">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -2703,7 +2703,7 @@
   function placeBeats() {   // beats marked data-anchor sit centred above the conductor, as on the site
     const [, y] = toScreen(V(0, STAGE.floor + STAGE.wall.high + 0.9, -STAGE.zb));   // above the back wall
     for (const k in beats) { const el = beats[k]; if (!el.dataset.anchor || !el.classList.contains("is-on")) continue;
-      const h = el.offsetHeight; el.style.top = clamp(y - h - 26, vh < 600 ? 64 : 84, vh * OPEN_TOP).toFixed(0) + "px"; }
+      const h = el.offsetHeight; el.style.top = clamp(y - h - 10, Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
   }
   function drawMelody(now, dt) {
     const S = STOPS[at], live = !anim || anim.k > 0.6;
