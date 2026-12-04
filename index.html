@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=729a5e8d">
+<link rel="stylesheet" href="site/styles.css?v=164568f1">
 </head>
 <body class="is-loading">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -2063,7 +2063,7 @@
     const CX = 320, CY = 262, R = 192;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
     const pill = (x, y, w, h) => `<rect class="part" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(w, h) / 2).toFixed(1)}"/>`;
     const band = (d, k, l, sub) => { const hw = Math.sqrt(R * R - (Math.abs(d) + 32) ** 2);
-      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 6}">${l}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 12}">${sub}</text></g>`; };   // label and sub centred in the band as a block
+      return `<g class="k" data-k="${k}">${pill(CX - hw, CY + d - 30, 2 * hw, 60)}<text class="lab band" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d - 4}">${l}</text><text class="sub" x="${(CX - hw + 26).toFixed(1)}" y="${CY + d + 16}">${sub}</text></g>`; };   // label and sub centred in the band as a block
     const SPAN = 104 + 30;   // Run and Change reach from the top of Plan to the bottom of Means, so their labels line up
     const col = (dx, k, l, sub) => { const hh = SPAN;
       return `<g class="k" data-k="${k}">${pill(CX + dx - 28, CY - hh, 56, 2 * hh)}<text class="lab" x="${CX + dx}" y="${(CY - hh - 10).toFixed(1)}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${CX + dx}" y="${CY + hh + 18 + j * 14}" text-anchor="middle">${t}</text>`).join("")}</g>`; };   // RUN and CHANGE: label above the column, the sub small below it (Kai, 27 Nov; up the column was rejected)
@@ -2072,7 +2072,7 @@
       <circle class="ring" cx="${CX}" cy="${CY}" r="205"/>`
       + band(-104, "p", "Plan", "the piece") + band(0, "b", "Blueprint", "the score") + band(104, "m", "Means", "the orchestra") + col(40, "r", "Run", ["tonight's", "concert"]) + col(110, "c", "Change", ["next season's", "symphony"])
       + `<g class="k" data-k="o"><path d="M ${CX} ${CY - RO} A ${RO} ${RO} 0 1 1 ${(CX - RO * Math.sin(a)).toFixed(1)} ${(CY - RO * Math.cos(a)).toFixed(1)}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>
-        <text class="lab lab--big" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
+        <text class="lab" x="${CX}" y="${CY + RO + 30}" text-anchor="middle">Orchestration</text><text class="sub" x="${CX}" y="${CY + RO + 50}" text-anchor="middle">the conductor</text></g>`;
   }
   { // the Orchestration arrow: the line draws itself clockwise and its head rides on the drawn end, so the head appears and moves with the line.
     // Once elsewhere; on the framework frame it loops: drawn, held, then the tail runs after the head until both are gone, and again.
@@ -2191,15 +2191,20 @@
       const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
   for (const k in panels) { const P = panels[k];
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
-    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
+    const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";   // a bar per step: the cut scenes of a part that plays by itself
+    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
+  let stepFills = [];
   function panelSteps(S) {
     const q = S.seq && S.panel && SEQS[S.seq]; if (!S.panel) return;
-    const P = panels[S.panel], more = P.querySelector("[data-panel-more]");
+    const P = panels[S.panel], more = P.querySelector("[data-panel-more]"), steps = P.querySelector("[data-panel-steps]");
     const b = q ? S.bar : 99;   // the card builds up with the steps (Kai): header and compass, then the title, then the text
     P.querySelectorAll("[data-build]").forEach(el => { const later = +el.dataset.build > b, was = el.classList.contains("is-later");
       el.classList.toggle("is-later", later); if (was && !later && P.classList.contains("is-on")) { el.classList.remove("step-in"); void el.offsetWidth; el.classList.add("step-in"); } });
-    if (!q) { more.innerHTML = ""; more.dataset.seq = ""; return; }   // no bar per step in the card: the player bar shows the progress (Maarten: it stood there twice)
-    if (more.dataset.seq !== S.seq) { more.dataset.seq = S.seq; more.innerHTML = ""; }
+    if (!q) { more.innerHTML = steps.innerHTML = ""; steps.dataset.seq = ""; stepFills = []; return; }
+    if (steps.dataset.seq !== S.seq) { steps.dataset.seq = S.seq; more.innerHTML = "";
+      steps.innerHTML = q.bars.map((_, b) => `<button class="panel__step" type="button" data-step="${b}" aria-label="Step ${b + 1}"><span><i></i></span></button>`).join("");
+      steps.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { const j = STOPS.findIndex((T, j) => j >= q.first && j <= q.last && T.bar === +b.dataset.step); if (j >= 0) goTo(j); })); }   // back (or on) to that step
+    stepFills = [...steps.querySelectorAll("i")];
     for (let j = q.first; j <= q.last; j++) { const T = STOPS[j]; if (!T.more) continue; let el = more.querySelector(`[data-j="${j}"]`);
       if (j <= at && !el) { el = document.createElement("div"); el.className = "panel__more-text"; el.dataset.j = j; el.innerHTML = `<p>${T.more}</p>`; more.appendChild(el);
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in"))); }   // the newest text comes last, after the camera and the caption
@@ -2858,7 +2863,7 @@
       let f = anim ? anim.k : 1;
       if (Q) { let done = 0, all = 0; Q.bars.forEach((d, b) => { all += d; if (b < S.bar) done += d; }); f = (done + clamp((now - barStart) / Q.bars[S.bar], 0, 1) * Q.bars[S.bar]) / all; }
       segFills[segOf(at)].style.transform = `scaleX(${f.toFixed(3)})`; tlDot.style.left = (f * 100).toFixed(2) + "%";
-    }
+      if (Q && stepFills.length) stepFills.forEach((el, b) => { el.style.transform = `scaleX(${b < S.bar ? 1 : b > S.bar ? 0 : clamp((now - barStart) / Q.bars[S.bar], 0, 1).toFixed(3)})`; }); }   // the panel's bar per step
     // focus
     const ease = 1 - Math.exp(-dt * 7);
     // the audience and the grass (hidden in the opening) change only where nobody sees it: while the camera still sees their place during a move
