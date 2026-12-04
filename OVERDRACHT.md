@@ -6,6 +6,37 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.5 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Nieuwe stijl zonder de typische "AI-look": één lettertype, Inter (gratis, lijkt op Apples SF), in plaats van Garamond met schuine subteksten. Geen kleine HOOFDLETTER-labels meer (alleen het logo "THE COLLECTIVE" linksboven), geen pilvormige knoppen en geen randen of scheidingslijnen. Knoppen, blokjes en panelen hebben een zachte vulling.
+- Design systeem: alle afstanden en tekstgroottes komen uit één lijst bovenin `bron/site/styles.css` (ruimte in stappen van 4px, tekstgroottes per rol). Uitleg in CLAUDE.md onder "Design system".
+- Framework-figuur: getekend met vlakken in plaats van lijnen. Plan, Blueprint, Means, Run, Change en Orchestration met hun bijschriften in één grootte.
+- Problemen-pagina: één knop Backstage onder het framework-figuur. Die opent Backstage bij het deel dat open staat, anders met het open probleem als lens, anders bij Plan. In de zijpanelen staat geen Backstage-knop meer.
+- Uitlegkaarten: meer ruimte boven de knop Backstage. Het kompasje kleurt de verwante delen rustiger, zodat de dirigent het felst blijft. De kaart "The complexity" bij "It isn't" is weg (de spelerbalk toont de naam en voortgang al). De streepjes per stap in de andere kaarten blijven.
+- About: titel "We help organisations work as one.", de link heet "The framework", "Recognise this?" in plaats van "Sounds familiar?", meer ruimte tussen de onderdelen.
+- Kleiner: "Sound on?" in een kleinere letter; The Framework en About us dichter bij elkaar.
+- Telefoon: de kaart staat dichter op de spelerbalk; een lange naam duwt de geluidsknop niet meer uit de balk; de kop "Our framework" scrolt even snel mee als het figuur.
+
+**Waarom**
+- Een eigen, rustige uitstraling in plaats van standaardpatronen die naar AI ruiken.
+- Eén systeem voor maten, zodat alles overal klopt en nieuwe onderdelen vanzelf passen.
+
+**Hoe bekijk je het**
+- Branch `maarten/design-aanpassingen`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/design-aanpassingen/index.html (ververs hard).
+- Loop de hele story door, open About, de problemen (klik een deel aan en dan Backstage onder het figuur), en kijk ook op de telefoon.
+
+**Wat is nog open**
+- Teksten op About zijn voorstellen van Maarten: titel "We help organisations work as one." en "Recognise this?". Kai: akkoord of beter?
+- Op de telefoon ligt "Sound on?" nog over de knop Backstage van de uitlegkaart (al gezien in v1.3).
+- Restart Soft (het lettertype van de 2D-site) hebben we alleen als trial; dat mag niet op een publieke site. Wil je het toch, dan is een webfontlicentie nodig.
+- Na de merge: tag v1.5 (en v1.4 als die er nog niet is).
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.4 – 2 december 2026 – Maarten
 
 **Wat is veranderd**
