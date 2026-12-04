@@ -247,11 +247,13 @@
     seeCam.updateMatrixWorld(); seeCam.updateProjectionMatrix(); seeFrustum.setFromProjectionMatrix(seeM.multiplyMatrices(seeCam.projectionMatrix, seeCam.matrixWorldInverse));
     return seeFrustum.intersectsBox(pubBox);
   }
+  const cue = $("[data-scroll-cue]");   // the arrow down at the opening (Maarten)
   function goTo(i, instant) {
     i = clamp(i, 0, N - 1); if (i === at && !anim) return;
     if (!window.__audience && clock.getElapsedTime() - (waitGo ? waitGo.since : clock.getElapsedTime()) < AUDIENCE_WAIT && showsAudience(STOPS[i])) {
       waitGo = { i, instant, since: waitGo ? waitGo.since : clock.getElapsedTime() }; return; }   // the latest wish wins; see frameLoop
     waitGo = null;
+    if (i > 0 && document.body.classList.contains("is-intro")) { document.body.classList.remove("is-intro"); cue.classList.remove("is-on"); wake(3200); }   // the first step: the arrow goes, the player bar arrives
     if (held && segOf(i) !== segOf(at)) setHeld(false);   // a new part plays again
     const now = clock.getElapsedTime(), S = STOPS[i], P = STOPS[at];
     if (anim && !instant && sameCam(S.cam, STOPS[anim.to].cam)) {   // same view as where the camera is heading: let that move run on
@@ -462,6 +464,7 @@
   // the bar shows when the mouse moves, at the start and at each new part, then fades; it stays while the pointer or the keyboard is on it
   let wakeT = 0; function wake(ms = 2600) { tlNav.classList.add("is-awake"); clearTimeout(wakeT); wakeT = setTimeout(() => { if (!held) tlNav.classList.remove("is-awake"); }, ms); }   // paused: it stays, as in a video player
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") wake(); }, { passive: true });
+  cue.addEventListener("click", () => step(1));   // the arrow down at the opening: the same as a scroll
   function step(d) {   // one gesture = one scene; a running sequence counts as one scene
     if (document.body.classList.contains("is-loading")) return;
     meetFrom = null;
@@ -1036,7 +1039,7 @@
       if (ready && shown > 0.995) {
         if (!doneAt) doneAt = performance.now();
         if (performance.now() - doneAt > 250) {
-          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800);   // then: sound on?
+          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 3200);   // then: sound on?, then the arrow down
           // no replay of the opening text: it already sits exactly under the loader text, so the hand-over is seamless
           return;
         }

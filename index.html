@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=08757814">
+<link rel="stylesheet" href="site/styles.css?v=bbb0ef5f">
 </head>
-<body class="is-loading">
+<body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
   <canvas id="c" role="img" aria-label="An orchestra and its conductor playing in a white plaster pit, in a bowl of red earth with a grain field in front"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -149,6 +149,7 @@
   <button class="meet meet--fw" id="toFw" type="button">The Framework</button>
   <button class="meet" id="meet" type="button">About us</button>
   <div class="sound-ask" data-sound-ask role="dialog" aria-label="Sound"><p>Sound on?</p><button type="button" data-sound-yes>Yes</button><button type="button" data-sound-no>No</button></div>
+  <button class="scroll-cue" type="button" data-scroll-cue aria-label="Begin the story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>   <!-- the opening: an arrow down after the sound question; the player bar only after the first scroll (Maarten) -->
   <nav class="timeline" data-timeline aria-label="Story">
     <span class="timeline__label" data-timeline-label>The concert</span>
     <button class="timeline__btn" type="button" data-timeline-prev aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5"/></svg></button>
@@ -2125,11 +2126,13 @@
     seeCam.updateMatrixWorld(); seeCam.updateProjectionMatrix(); seeFrustum.setFromProjectionMatrix(seeM.multiplyMatrices(seeCam.projectionMatrix, seeCam.matrixWorldInverse));
     return seeFrustum.intersectsBox(pubBox);
   }
+  const cue = $("[data-scroll-cue]");   // the arrow down at the opening (Maarten)
   function goTo(i, instant) {
     i = clamp(i, 0, N - 1); if (i === at && !anim) return;
     if (!window.__audience && clock.getElapsedTime() - (waitGo ? waitGo.since : clock.getElapsedTime()) < AUDIENCE_WAIT && showsAudience(STOPS[i])) {
       waitGo = { i, instant, since: waitGo ? waitGo.since : clock.getElapsedTime() }; return; }   // the latest wish wins; see frameLoop
     waitGo = null;
+    if (i > 0 && document.body.classList.contains("is-intro")) { document.body.classList.remove("is-intro"); cue.classList.remove("is-on"); wake(3200); }   // the first step: the arrow goes, the player bar arrives
     if (held && segOf(i) !== segOf(at)) setHeld(false);   // a new part plays again
     const now = clock.getElapsedTime(), S = STOPS[i], P = STOPS[at];
     if (anim && !instant && sameCam(S.cam, STOPS[anim.to].cam)) {   // same view as where the camera is heading: let that move run on
@@ -2340,6 +2343,7 @@
   // the bar shows when the mouse moves, at the start and at each new part, then fades; it stays while the pointer or the keyboard is on it
   let wakeT = 0; function wake(ms = 2600) { tlNav.classList.add("is-awake"); clearTimeout(wakeT); wakeT = setTimeout(() => { if (!held) tlNav.classList.remove("is-awake"); }, ms); }   // paused: it stays, as in a video player
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") wake(); }, { passive: true });
+  cue.addEventListener("click", () => step(1));   // the arrow down at the opening: the same as a scroll
   function step(d) {   // one gesture = one scene; a running sequence counts as one scene
     if (document.body.classList.contains("is-loading")) return;
     meetFrom = null;
@@ -2914,7 +2918,7 @@
       if (ready && shown > 0.995) {
         if (!doneAt) doneAt = performance.now();
         if (performance.now() - doneAt > 250) {
-          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800);   // then: sound on?
+          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1800); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 3200);   // then: sound on?, then the arrow down
           // no replay of the opening text: it already sits exactly under the loader text, so the hand-over is seamless
           return;
         }

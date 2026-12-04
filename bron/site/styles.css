@@ -664,3 +664,14 @@ p, ul, h1, h2 { margin: 0; }
   .coll__cols { margin: var(--space-7) 0 var(--space-6); }
   .coll__team { margin-bottom: var(--space-7); }
 }
+/* the opening (Maarten): no player bar yet; after the sound question an arrow down; the first step brings the bar */
+.is-intro .timeline { opacity: 0 !important; pointer-events: none !important; }
+.scroll-cue { all: unset; cursor: pointer; position: absolute; z-index: 4; left: 50%; bottom: var(--timeline-offset); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50%;
+  color: var(--color-text); opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
+.scroll-cue.is-on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+.scroll-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-cue.is-on svg { animation: cue-drift 2.4s var(--ease-in-out) infinite; }   /* a slow drift down, nothing more */
+@keyframes cue-drift { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.scroll-cue:hover { color: var(--color-highlight); } .scroll-cue:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .scroll-cue.is-on svg { animation: none; } }
+
