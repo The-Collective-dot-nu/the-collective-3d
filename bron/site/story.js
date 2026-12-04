@@ -945,6 +945,14 @@
     }
     if (!merged.aud && window.__audience && !window.__audience.failed) { merged.aud = true; mergeUnit(pub); }
   }
+  const themeMeta = document.querySelector('meta[name="theme-color"]'), themePx = new Uint8Array(4); let themeAt = -1;
+  addEventListener("resize", () => { themeAt = -1; });
+  function themeTick(now) {   // the phone's status bar takes the colour at the top of the image (the sky, or the dark bowl), read once on arrival at each stop
+    if (themeAt === at || anim || now - arrived < 0.6 || document.body.classList.contains("is-loading")) return;
+    themeAt = at; const gl = renderer.getContext(); gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight - 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, themePx);   // right after the film pass, before the browser clears the buffer
+    const a = 0.55 * (STOPS[at].shade || 0), mix = (v, w) => Math.round(v * (1 - a) + w * a);   // the CSS shade over the scene darkens what the eye sees
+    themeMeta.content = `rgb(${mix(themePx[0], 26)}, ${mix(themePx[1], 14)}, ${mix(themePx[2], 10)})`;
+  }
   function frameLoop() {
     const now = clock.getElapsedTime(), dt = Math.min(0.1, now - (frameLoop.last || now)); frameLoop.last = now;
     let kk = 1;
@@ -1002,7 +1010,7 @@
     drawMelody(now, dt); drawChaos(now, dt); glowTick(dt); placeBeats(); arcTick(now);
     windU.value = now; tickPeople(now); tension(now, dt);
     if (document.body.classList.contains("is-loading") && now - (frameLoop.drawn || -1) < 0.25) return;   // behind the loader nobody sees the scene: draw it 4 times a second, so slow devices load sooner
-    mergeTick(); frameLoop.drawn = now; shadowTick(now); film.render();
+    mergeTick(); frameLoop.drawn = now; shadowTick(now); film.render(); themeTick(now);
   }
 
   function resize() {

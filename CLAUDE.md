@@ -154,6 +154,7 @@ PFX=out/a STOPS='["open","t5","c0"]' WAIT=4000 node story10.js     # MOB=1 for a
 - Tension (stop `t5`): brass players rotate away (`rotation.y`), conductor arms lowered via `poseArms`, see `tension()`.
 - Mesh tags (`tagsOf`): section, player, stand, conductor, audience, env, booth, grass; litOf decides opacity per stop. The focus loop updates opacity until it is exactly on its goal (an older skip of small steps let fades stall just above the cut-off, leaving faded people casting shadows).
 - Shadows: `renderer.shadowMap.autoUpdate` is false; `shadowTick` redraws the map when a caster's `visible` changes, when the people arrive, while the brass turn (t5), and 15 times per second while the live conductor moves. Anything new that moves and casts a shadow must set `shadows.dirty = true`.
+- The phone's status bar (`<meta name="theme-color">`) follows the image: `themeTick` reads one pixel at the top of the canvas right after the film pass, once on arrival at each stop (and after a resize), darkened by the stop's CSS shade.
 - Gotcha: a `//` comment in the middle of a line swallows the rest of the line once built; keep comments at line end.
 
 ## Performance rules (keep these on every change; background in docs/perf.md)
