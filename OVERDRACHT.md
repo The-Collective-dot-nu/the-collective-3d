@@ -6,6 +6,34 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.6 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Opening: de tijdlijnbalk is er pas na de eerste scroll. Na "Sound on?" verschijnt onderin een pijl naar beneden (zelfde hoogte als "Sound on?"); klikken op de pijl is een stap. De openingstekst is kleiner en staat in het laadscherm en daarna precies in het midden, op dezelfde plek.
+- Titels over het beeld (opening, "It isn't.", "What holds it together", bijschriften, de vraag): één maat en de dikte van de kaarttitels. Na de opening staan ze iets lager; "So, how does your organisation sound?" op desktop op 2/5 van het scherm.
+- Tijdlijnbalk: linksonder, even breed als de uitlegkaart en er recht onder, in hetzelfde glas en met dezelfde hoeken (8px voor alle panelen). Geen naam meer in de balk (wijs een streepje aan voor de naam). Staat er een kaart, dan blijft de balk staan.
+- Typografie naar het voorbeeld van Maarten: in de zijpanelen staan label, titel en vraag als één blok in één maat (wit en grijs). Op About hebben de kolomkoppen die maat. Alle links (Backstage, Let's talk, The framework) zijn tekst met een klein vierkant pijltje, zo groot als de lopende tekst. Het label in de verhaalkaarten is grijs.
+- Menu bovenin, "Sound on?" en de pijl: alleen tekst, geen achtergrondvlak.
+- Opgeschoond: zo'n 38 regels oude stijl die niet meer gebruikt werden zijn weg; alle tekstmaten komen uit het design systeem. "Problems we see" en "Our framework" hebben nu dezelfde ruimte tot hun subregel.
+
+**Waarom**
+- Rustiger begin en een rustiger beeld: minder bediening in beeld, één typografische stem.
+- De code blijft schoon, zodat nieuwe onderdelen vanzelf in het systeem passen.
+
+**Hoe bekijk je het**
+- Branch `maarten/model-aanpassingen`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/model-aanpassingen/index.html (ververs hard).
+- Laad de site (laadscherm, pijl, eerste scroll), loop de story door, open de problemen en About, en kijk op de telefoon.
+
+**Wat is nog open**
+- Op de telefoon ligt "Sound on?" nog over de Backstage-link in de uitlegkaart.
+- De tijdlijnbalk lijkt iets donkerder dan de kaart doordat onderin een donkere laag over het beeld ligt; die kan weg als we dat willen.
+- Na de merge: tag v1.6.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.5 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
