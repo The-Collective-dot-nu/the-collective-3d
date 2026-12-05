@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=15acde9e">
+<link rel="stylesheet" href="site/styles.css?v=d27679f9">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -117,8 +117,7 @@
         </div>
         <div class="coll__col">
           <h3>We bring our framework.</h3>
-          <p>Proven theory and hard-won experience. Not another 200-slide deck.</p>
-          <p class="coll__links"><button class="coll__link" type="button" data-coll-go="problems">The framework</button></p>
+          <p>Proven theory and hard-won experience. In plain language everyone understands.</p>
         </div>
         <div class="coll__col">
           <h3>We stay for the performance.</h3>
@@ -2674,7 +2673,6 @@
     leaveColl();
   });
   $("[data-coll-close]").addEventListener("click", () => { if (STOPS[at].coll) leaveColl(); });   // the small cross does the same as a click beside the page
-  document.querySelectorAll("[data-coll-go]").forEach(b => b.addEventListener("click", () => { meetFrom = null; goTo(idx(b.dataset.collGo)); }));   // About page: the link to the problems and the framework
   { // contact: one address (CONTACT in content.js) for the text, the copy button and Let's talk
     const mail = $("[data-mailto]"), copyBtn = $("[data-copy-email]"), label = $("[data-copy-label]"), COPY = { idle: "Copy", done: "Copied" };
     $("[data-email]").textContent = CONTACT.email; mail.href = "mailto:" + CONTACT.email + (CONTACT.subject ? "?subject=" + encodeURIComponent(CONTACT.subject) : "");
