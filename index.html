@@ -1948,7 +1948,7 @@
     // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
   const LINE_HOLD = 2.4, TW_DUR = 0.3;   // "It isn't": one line per step and one thing happening with it, each held LINE_HOLD seconds (Kai: calmer, one thing per sentence)
   const SECTION_STEP = 0.8;
-  const FW_SENT = 2.9;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
+  const FW_SENT = 2.5;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
@@ -2219,10 +2219,10 @@
   /* ---------- framework build-up: a new part's name appears big in the middle of the figure, then shrinks into its place and the part appears ---------- */
   let fwShown = new Set(), flyTimers = [];
   const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
-    p: ["A *plan*, which *piece*", "we choose to play", "and leave out."],
-    b: ["A *blueprint* that turns", "the piece into a *score*", "every section can play."],
-    m: ["*Means*, the people,", "their instruments and", "the budget that keeps", "them playing as", "an *orchestra*."],
-    o: ["The *orchestration*,", "keeping every part", "in time and the whole", "in tune, like", "a *conductor*."] };
+    p: ["*Plan*, the *piece*", "we choose to play."],
+    b: ["*Blueprint*, the *score*", "every section can play."],
+    m: ["*Means*, the people,", "instruments and budget", "to play as an", "*orchestra*."],
+    o: ["*Orchestration*,", "keeping everything", "in time, as a", "*conductor*."] };   // short (Maarten, 5 Dec 2026)
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
   function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
   function flyIn(g, done) {
@@ -2234,7 +2234,7 @@
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
-    const hold = sent ? 2200 : 1250;   // a sentence stays long enough to read
+    const hold = sent ? 1800 : 1250;   // a sentence stays long enough to read
     flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, hold),
       setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
