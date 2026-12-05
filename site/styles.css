@@ -222,7 +222,7 @@ p, ul, h1, h2 { margin: 0; }
 .drawer__title + .drawer__text { margin-top: var(--space-4); }
 .fw.has-focus .k:not(.is-lit):not(:hover) { opacity: .2 !important; }   /* the parts the open panel is about stay lit */
 @media (max-width: 720px) {
-  .drawer { translate: none; --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-3) + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
+  .drawer { translate: none; --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-4) + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
 }
 .problems__head--fw { position: absolute; left: 50%; top: var(--problems-top); transform: translateX(-50%); white-space: nowrap; }
 @media (max-width: 720px) {
@@ -328,7 +328,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw .fly__name { font: 500 var(--fw-fly)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text); }
 .fw .fly__sub { font: 400 var(--fw-fly-sub)/1 var(--font-sans); fill: var(--color-highlight); }
 .fw .fly__line { font: 500 var(--fw-fly-line)/1 var(--font-sans); letter-spacing: -.01em; fill: var(--color-text-muted); }   /* the build-up sentence: grey, its key words white (Maarten) */
-.fw .fly__hl { fill: var(--color-text); }
+.fw .fly__hl { fill: var(--color-text); fill-opacity: 1; }
+.fw .fly.is-out .fly__line { fill-opacity: 0; transition: fill-opacity .2s ease; }   /* on the way out the grey words go at once; the white ones fly into the label */
 
 /* ---- Backstage pass: a quiet link at the end of a side panel; teaser, password, then the full text ---- */
 .backstage__open { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); background: var(--btn-fill);
@@ -571,10 +572,10 @@ p, ul, h1, h2 { margin: 0; }
 .coll__person span { display: block; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 @media (max-width: 720px) { .coll__team { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-4); margin-bottom: var(--space-4); } .coll__person img { width: 48px; height: 48px; } .coll__person span { font-size: var(--text-body); line-height: 1.35; } }
 /* Backstage under the framework on the problems stop (Maarten): centred under the figure, below "Orchestration" */
-.problems .problems__door { position: absolute; left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-4));   /* close under the figure (Maarten) */ transform: translateX(-50%); white-space: nowrap; }
+.problems .problems__door { position: absolute; left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-5));   /* close under the figure (Maarten) */ transform: translateX(-50%); white-space: nowrap; }
 .problems.is-on .problems__door { pointer-events: auto; }
 @media (max-width: 720px) {
-  .problems .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-3)); }   /* inside the scrolling list, so it scrolls along by itself */
+  .problems .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-4)); }   /* inside the scrolling list, so it scrolls along by itself */
 }
 @media (min-width: 721px) {   /* About on desktop: the page a little taller, every part with more room around it (Maarten) */
   .coll__page { padding: var(--space-7); max-height: calc(100% - 120px); }

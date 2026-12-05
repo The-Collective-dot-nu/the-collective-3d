@@ -349,7 +349,7 @@
   let fwShown = new Set(), flyTimers = [];
   const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
     p: ["A *plan*, which *piece*", "we choose to play", "and leave out."],
-    b: ["A *blueprint* that turns", "the *piece* into a *score*", "every section can play."],
+    b: ["A *blueprint* that turns", "the piece into a *score*", "every section can play."],
     m: ["*Means*, the people,", "their instruments and", "the budget that keeps", "them playing as", "an *orchestra*."],
     o: ["The *orchestration*,", "keeping every part", "in time and the whole", "in tune, like", "a *conductor*."] };
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
