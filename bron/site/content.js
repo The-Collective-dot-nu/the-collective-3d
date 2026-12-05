@@ -75,7 +75,7 @@
 
   // The Backstage page opens each tab with its part (Maarten): kicker "name · sub", the question as title, then the part's "intro" in italics
   // (only Blueprint has one so far; the others show INSTRUMENTS_TEXT.lead); Run and Change share one tab
-  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow being built?" };
+  const RUN_AND_CHANGE = { name: "Run and Change", sub: "tonight and next season", question: "Does today flow, and is tomorrow being built?", intro: "While today runs, what comes next is already being built." };   // intro: moved here from the Run and Change card, in plain words (Maarten)
 
   // BLUEPRINT_MAP: the Blueprint picture on the Backstage page (Maarten): functional domains as columns, value streams as arrows down the side, capabilities
   // spread over them and the process that runs through them in sequence. Pointing at a capability opens it: process, data and tech appear inside, one by one.
