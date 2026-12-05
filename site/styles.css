@@ -326,7 +326,7 @@ p, ul, h1, h2 { margin: 0; }
 .fw .fly.is-in { opacity: 1; transform: none; }
 .fw .fly.is-out { opacity: 0; transition: opacity .5s ease .1s, transform .55s var(--ease-in-out); }
 .fw .fly__name { font: 500 var(--fw-fly)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text); }
-.fw .fly__sub { font: 400 var(--fw-fly-sub)/1 var(--font-sans); fill: var(--color-highlight); }
+.fw .fly__sub { font: 400 var(--fw-fly-sub)/1 var(--font-sans); fill: var(--color-text-muted); }   /* the same grey as the rest of the build-up sentences (Maarten) */
 .fw .fly__line { font: 500 var(--fw-fly-line)/1 var(--font-sans); letter-spacing: -.01em; fill: var(--color-text-muted); }   /* the build-up sentence: grey, its key words white (Maarten) */
 .fw .fly__hl { fill: var(--color-text); }
 
