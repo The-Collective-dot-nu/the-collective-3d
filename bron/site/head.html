@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="site/styles.css">
 </head>
 <body class="is-loading is-intro">
+  <div class="edge edge--top" aria-hidden="true"></div><div class="edge edge--bottom" aria-hidden="true"></div>
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
   <canvas id="c" role="img" aria-label="An orchestra and its conductor playing in a white plaster pit, in a bowl of red earth with a grain field in front"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -24,7 +25,7 @@
 
   <div class="beats">
     <div class="beat beat--centred" data-beat="opening">
-      <p class="beat__title">When an organisation plays as one,</p>
+      <p class="beat__title">When an organisation plays as one</p>
       <p class="beat__lead">it sounds effortless.</p>
     </div>
     <div class="beat" data-beat="twist" data-anchor="conductor" data-gap="40">
@@ -62,14 +63,14 @@
     </aside>
     <aside class="panel glass" data-panel="blueprint" aria-label="Blueprint">
       <p class="panel__kicker" data-build="0">Blueprint &middot; the score</p>
-      <p class="panel__title" data-build="1">Turning the piece into parts every section can play.</p>
+      <p class="panel__title">Turning the piece into parts every section can play.</p>
       <p class="panel__body" data-build="2">How value flows through your business, data and technology, and what it must grow into.</p>
       <p class="panel__rel" data-rel="p" data-build="3"><span class="panel__relk">How it connects</span>Blueprint and Plan sharpen each other: each round of design makes the goals clearer, and the goals decide what to design next.</p>
       <button class="panel__back" type="button" data-backstage="b">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="means" aria-label="Means">
       <p class="panel__kicker" data-build="0">Means &middot; the orchestra</p>
-      <p class="panel__title" data-build="1">The musicians, their instruments, and the budget that keeps them playing.</p>
+      <p class="panel__title">The musicians, their instruments, and the budget that keeps them playing.</p>
       <p class="panel__body" data-build="2">People, skills, tools and funding: who and what you have to run today and change for tomorrow.</p>
       <p class="panel__rel" data-rel="r c" data-build="2"><span class="panel__relk">How it connects</span>Run and Change play with the same people. Fixed teams per value stream keep what they learn; a new band for every project doesn&rsquo;t.</p>
       <button class="panel__back" type="button" data-backstage="m">Backstage</button>
@@ -84,14 +85,12 @@
     <aside class="panel glass" data-panel="dims" aria-label="Run and Change">
       <p class="panel__kicker">Run and Change &middot; tonight and next season</p>
       <p class="panel__title">Tonight’s concert has to be perfect. But if that is all we play, next season the hall stays silent.</p>
-      <p class="panel__extra" id="dimsLate">So while tonight&rsquo;s concert plays, next season&rsquo;s symphony is already in rehearsal.</p>
       <p class="panel__org"><b class="org-run">Run: keep today&rsquo;s value flowing, with stable value streams steered by function.</b><b class="org-chg" id="dimsOrgC">Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end.</b></p>
       <p class="panel__rel" data-rel="m p" data-build="1"><span class="panel__relk">How it connects</span>Run is owned by function, Change by value stream, and both draw on the same Means. The Plan decides who goes first when they collide.</p>
       <button class="panel__back" type="button" data-backstage="r">Backstage</button>
     </aside>
   </div>
 
-  <div class="caption" id="caption" aria-live="polite"><span class="caption__text" id="captionText"></span></div>
   <section class="problems" id="problems" aria-label="Our framework">
     <p class="problems__head problems__head--fw">Our framework</p>
     <p class="problems__hint problems__hint--fw">Open a part to see what it does.</p>
@@ -118,8 +117,7 @@
         </div>
         <div class="coll__col">
           <h3>We bring our framework.</h3>
-          <p>Proven theory and hard-won experience. Not another 200-slide deck.</p>
-          <p class="coll__links"><button class="coll__link" type="button" data-coll-go="problems">The framework</button></p>
+          <p>Proven theory and hard-won experience. In plain language everyone understands.</p>
         </div>
         <div class="coll__col">
           <h3>We stay for the performance.</h3>
@@ -152,7 +150,7 @@
   </nav>
   <div class="loading" id="loading" aria-hidden="true">Musicians arriving…</div>
   <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader__open"><b>When an organisation plays as one,</b><i>it sounds effortless.</i><span class="loader__pct" id="loaderPct">0%</span></div>
+    <div class="loader__open"><b>When an organisation plays as one</b><i>it sounds effortless.</i><span class="loader__pct" id="loaderPct">0%</span></div>
     <script>(function () { var l = document.getElementById("loader"), go = function () { l.classList.add("is-in"); }; if (!document.fonts) return go(); Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () { requestAnimationFrame(go); }); })();</script>
   </div>
 </main>
