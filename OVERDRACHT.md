@@ -6,6 +6,26 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.8.1 – 4 december 2026 – Maarten
+
+**Wat is veranderd**
+- Telefoon: de balk met de tijd bovenin (iPhone) krijgt de kleur van de bovenkant van het beeld, per stap (de lucht, of de donkere kom), in plaats van altijd donkerrood. De site leest bij aankomst één pixel bovenin en geeft die kleur door (`theme-color`).
+- Framework-opbouw op de iPhone: als een naam groot in het midden verschijnt, worden de andere delen nu ook daar wazig en gedimd (zoals op desktop). Safari negeerde het CSS-filter op delen van de tekening; nu is het een filter in de tekening zelf plus gewone doorzichtigheid.
+
+**Waarom**
+- De lucht loopt zo door tot achter de tijd en de rand van de iPhone; de opbouw van het framework ziet er op de iPhone hetzelfde uit als op desktop.
+
+**Hoe bekijk je het**
+- Na de merge op een iPhone in Safari: de balk bovenin kleurt mee met elke stap, en bij "What holds it together" wordt de rest wazig als een naam groot verschijnt.
+
+**Wat is nog open**
+- Na de merge: tag v1.8.1.
+
+**Volgende stap voor de ander**
+- Kai: kort bekijken en mergen. Merge betekent live.
+
+---
+
 ## v1.8 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
