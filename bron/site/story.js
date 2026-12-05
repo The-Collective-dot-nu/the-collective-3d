@@ -71,6 +71,8 @@
   const CAMC = sideOrUp(frame(BOWL, V(0.1, 0.75, 1), 40, NARROW ? 0.9 : 0.75, -1));            // high over the bowl: both stages
   const SECT = ["Strijkers", "Houtblazers", "Koper", "Slagwerk"];
   const CAM2 = NARROW ? frame(orchBox, V(0, 0.62, 1), 40, 0.84) : K([0, 3.2, 25], [0, 2.4, -4], 38);   // the closer view of frame 2, reused by Blueprint, Means and the dimensions; phones look down a little more, so the orchestra fills the width instead of a thin strip
+  const AP = (c, h, fit = 0.5) => NARROW ? abovePanel({ pos: c.pos.clone(), target: c.target.clone(), fov: c.fov }, h, fit) : c;   // phones: the scene of a part above its card (h: the card's height once built, Maarten)
+  const CAM2_BP = AP(CAM2, 260, 0.6), CAM2_M = AP(CAM2, 300, 0.6), CAM2_D = AP(CAM2, 270, 0.6);   // one object per part, so its steps share the camera
   const oneByOne = (t, s, t0 = 0.6, step = 0.8) => { const i = Math.floor((s - t0) / step); return t.env || t.conductor || i < 0 || i > 3 || t.section === SECT[i] || (i === 0 && (t.section === "Harp" || t.section === "Piano")); };   // the whole orchestra first, then section by section (harp and piano with the strings), then all again: never the conductor alone
   const condStandBox = box(lessen.getObjectByName("Dirigent (partituur)"));
   const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
@@ -98,18 +100,18 @@
     // Frame 4: Plan
     { id: "plan", name: "Plan", ch: 2, cam: NARROW ? abovePanel(frame(boardBox, V(0.62, 0.2, 1), 40, 1.25, 0.2), 155, 0.6) : frame(boardBox, V(0.62, 0.2, 1), 40, 1.9, 0.2), panel: "plan" },   // phones: close on the board, above the panel
     // Frame 5: Blueprint
-    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
-    { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
-    { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: frame(orchBox, V(0, 0.75, 1), 42, 0.74), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
-    { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
+    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2_BP, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
+    { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: AP(frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), 260, 0.426), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
+    { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: AP(frame(orchBox, V(0, 0.75, 1), 42, 0.74), 260), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
+    { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: AP(frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), 260), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
     // Frame 6: Means
-    { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
-    { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2, panel: "means", glow: 1, caption: "Their instruments" },
-    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), panel: "means", booth: 1, caption: "The box office funds the season" },
+    { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2_M, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
+    { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2_M, panel: "means", glow: 1, caption: "Their instruments" },
+    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: AP(frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), 300, 0.45), panel: "means", booth: 1, caption: "The box office funds the season" },
     // Frame 7: Orchestration
-    { id: "orch", name: "Orchestration", ch: 5, cam: frame(condBox, V(0.1, 0.22, 1), 34, 1.7, 0.1), panel: "orchestration", focus: t => t.env || t.conductor || (t.stand && t.condStand) },
+    { id: "orch", name: "Orchestration", ch: 5, cam: AP(frame(condBox, V(0.1, 0.22, 1), 34, 1.7, 0.1), 210, 0.426), panel: "orchestration", focus: t => t.env || t.conductor || (t.stand && t.condStand) },
     // Frame 8: the two dimensions
-    { id: "d1", name: "Run and Change", ch: 6, seq: "dims", bar: 0, hold: 3.4, dur: 2.2, cam: CAM2, panel: "dims" },
+    { id: "d1", name: "Run and Change", ch: 6, seq: "dims", bar: 0, hold: 3.4, dur: 2.2, cam: CAM2_D, panel: "dims" },
     { id: "d2", ch: 6, seq: "dims", bar: 1, hold: 3.0, dur: 2.6, cam: NARROW ? abovePanel(frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.15), 310) : frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.35), panel: "dims", late: 1 },
     // Frame 9 and 10: your organisation
     { id: "question", name: "Your organisation", ch: 7, cam: NARROW ? K([0, 2.2, 46], [0, 2.2, -3], 28) : K([0, 1.7, 45.5], [0, 3.0, -3], 46), beats: ["question"], shade: 0.25, fore: 1 },
@@ -307,13 +309,13 @@
   }
   /* ---------- the story panels: a small framework on top (where we are), and in a part that plays by itself one more text per step, with a bar per step ---------- */
   const PANEL_PART = { plan: "p", blueprint: "b", means: "m", orchestration: "o", dims: "rc" }, PART_ORDER = ["plan", "blueprint", "means", "orchestration", "dims"];
-  // the compass in the cards (Kai): the framework small on top of each story panel, without words; the panel's own part bright, the parts told before half lit
+  // the compass in the cards (Kai): the framework small on top of each story panel, without words; only the panel's own part lit
   const COMPASS_SVG = (() => { const fig = fwEl.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<text[\s\S]*?<\/text>/g, "").replace(/ marker-end="[^"]*"/, "").replace(/ pathLength="1"/, "");   // the same figure without its words; no lines, no colour (styles.css)
     return `<svg viewBox="${FW_BOX}">${fig}</svg>`; })();
   { PART_ORDER.forEach((part, here) => { const panel = $(`[data-panel="${part}"]`); if (!panel) return;
       const c = document.createElement("div"); c.className = "compass"; c.setAttribute("aria-hidden", "true");
       c.innerHTML = COMPASS_SVG;
-      c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", "k " + (pos === here ? "is-now" : pos < here ? "is-seen" : "is-later")); });
+      c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", pos === here ? "k is-now" : "k"); });   // only the own part lit, the rest grey (Maarten)
       const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
   const panelsEl = $(".panels");
   for (const k in panels) { const P = panels[k];
@@ -800,8 +802,6 @@
     if (!e.target.closest("[data-drawer], [data-timeline], .meet, .brand, .door, [data-door-fw]")) closeDrawers(false);   // a click anywhere else closes them
   });
   let meetFrom = null;   // the stop the Meet button was pressed on; a click outside the page goes back there
-  document.querySelectorAll("[data-rel]").forEach(r => { const c = r.closest(".panel").querySelector(".compass"), refs = r.dataset.rel.split(" ");   // How it connects (Kai, B): the related parts light up in the compass once the line is there
-    if (c) c.querySelectorAll(".k").forEach(g => { if (refs.includes(g.dataset.k)) g.classList.add("is-ref"); }); });
   document.querySelectorAll("[data-backstage]").forEach(b => b.addEventListener("click", () => { backstageTo = b.dataset.backstage; meetFrom = null; goTo(idx("problems")); }));   // Backstage (Kai): to the problems and the framework, with this part open
   fwBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; meetFrom = null; goTo(idx("problems")); });   // The Framework (Kai): straight to the problems and the framework
   meetBtn.addEventListener("click", () => { if (document.body.classList.contains("is-loading")) return; if (!STOPS[at].coll) meetFrom = at; goTo(idx("c0")); });
@@ -958,14 +958,6 @@
     }
     if (!merged.aud && window.__audience && !window.__audience.failed) { merged.aud = true; mergeUnit(pub); }
   }
-  const themeMeta = document.querySelector('meta[name="theme-color"]'), themePx = new Uint8Array(4); let themeAt = -1;
-  addEventListener("resize", () => { themeAt = -1; });
-  function themeTick(now) {   // the phone's status bar takes the colour at the top of the image (the sky, or the dark bowl), read once on arrival at each stop
-    if (themeAt === at || anim || now - arrived < 0.6 || document.body.classList.contains("is-loading")) return;
-    themeAt = at; const gl = renderer.getContext(); gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight - 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, themePx);   // right after the film pass, before the browser clears the buffer
-    const a = 0.55 * (STOPS[at].shade || 0), mix = (v, w) => Math.round(v * (1 - a) + w * a);   // the CSS shade over the scene darkens what the eye sees
-    themeMeta.content = `rgb(${mix(themePx[0], 26)}, ${mix(themePx[1], 14)}, ${mix(themePx[2], 10)})`; document.documentElement.style.setProperty("--edge-top", themeMeta.content);   // and the strip at the top edge, for the Safari versions that ignore theme-color
-  }
   function frameLoop() {
     const now = clock.getElapsedTime(), dt = Math.min(0.1, now - (frameLoop.last || now)); frameLoop.last = now;
     let kk = 1;
@@ -1023,7 +1015,7 @@
     drawMelody(now, dt); drawChaos(now, dt); glowTick(dt); placeBeats(); arcTick(now);
     windU.value = now; tickPeople(now); tension(now, dt);
     if (document.body.classList.contains("is-loading") && now - (frameLoop.drawn || -1) < 0.25) return;   // behind the loader nobody sees the scene: draw it 4 times a second, so slow devices load sooner
-    mergeTick(); frameLoop.drawn = now; shadowTick(now); film.render(); themeTick(now);
+    mergeTick(); frameLoop.drawn = now; shadowTick(now); film.render();
   }
 
   function resize() {
