@@ -97,14 +97,14 @@
     // Frame 4: Plan
     { id: "plan", name: "Plan", ch: 2, cam: NARROW ? abovePanel(frame(boardBox, V(0.62, 0.2, 1), 40, 1.25, 0.2), 155, 0.6) : frame(boardBox, V(0.62, 0.2, 1), 40, 1.9, 0.2), panel: "plan" },   // phones: close on the board, above the panel
     // Frame 5: Blueprint
-    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand", capLow: 1 },
+    { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
     { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
     { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: frame(orchBox, V(0, 0.75, 1), 42, 0.74), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
     { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
     // Frame 6: Means
     { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
     { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2, panel: "means", glow: 1, caption: "Their instruments" },
-    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), panel: "means", booth: 1, caption: "And the budget that keeps them playing" },
+    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), panel: "means", booth: 1, caption: "The box office funds the season" },
     // Frame 7: Orchestration
     { id: "orch", name: "Orchestration", ch: 5, cam: frame(condBox, V(0.1, 0.22, 1), 34, 1.7, 0.1), panel: "orchestration", focus: t => t.env || t.conductor || (t.stand && t.condStand) },
     // Frame 8: the two dimensions
@@ -170,7 +170,6 @@
   const stage = $("#stage"), fx = $("#fx"), fctx = fx.getContext("2d");
   const beats = {}; document.querySelectorAll("[data-beat]").forEach(el => (beats[el.dataset.beat] = el));
   const panels = {}; document.querySelectorAll("[data-panel]").forEach(el => (panels[el.dataset.panel] = el));
-  const caption = $("#caption"), capText = $("#captionText");
   const shade = $("#shade"), fore = $("#fore"), veil = $("#veil"), problems = $("#problems"); let backstageTo = null, hinted = false;
   let scrollRest = 0; const setProblemsScroll = () => { document.documentElement.style.setProperty("--problems-scroll", problems.scrollTop + "px");   // phones: the framework above the list scrolls along
     fwEl.classList.add("is-scrolling"); clearTimeout(scrollRest); scrollRest = setTimeout(() => fwEl.classList.remove("is-scrolling"), 150); };
@@ -277,11 +276,10 @@
   }
   function applyStop(S) {
     for (const k in beats) beats[k].classList.toggle("is-on", (S.beats || []).includes(k));
-    const cardOn = k => { if (S.panel !== k) return false; const t = panels[k].querySelector(".panel__title[data-build]"); return !(t && S.seq && S.bar < +t.dataset.build); };   // a card waits for its title (Maarten: the first step showed a near-empty card)
-    for (const k in panels) panels[k].classList.toggle("is-on", cardOn(k));
-    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel && cardOn(S.panel));   // a card on screen: the player bar stays with it, under it (Maarten)
-    caption.classList.toggle("is-on", !!S.caption); caption.classList.toggle("is-low", !!S.capLow);
-    if (S.caption) capText.textContent = S.caption;
+    // one card for the five parts (Maarten): the card slides in once, on entering Plan, and leaves at "question"; between the parts only its content changes, crossfading as the camera starts to move
+    panelsEl.classList.toggle("is-up", !!S.panel);
+    for (const k in panels) panels[k].classList.toggle("is-on", S.panel === k);
+    document.querySelector("[data-timeline]").classList.toggle("has-card", !!S.panel);   // a card on screen: the player bar stays with it, under it (Maarten)
     problems.classList.toggle("is-on", !!S.problems); if (!S.problems && problems.scrollTop) { problems.scrollTop = 0; setProblemsScroll(); } if (!S.problems) { closeDoor(); closeDrawers(); }
     showLines(S);
     dimsLate.classList.toggle("is-late", !!S.late); $("#dimsOrgC").classList.toggle("is-late", !!S.late);
@@ -318,14 +316,23 @@
       c.innerHTML = COMPASS_SVG;
       c.querySelectorAll(".k").forEach(g => { const pos = PART_ORDER.findIndex(q => PANEL_PART[q].includes(g.dataset.k)); g.setAttribute("class", "k " + (pos === here ? "is-now" : pos < here ? "is-seen" : "is-later")); });
       const kick = panel.querySelector(".panel__kicker[data-build]"); if (kick) c.dataset.build = kick.dataset.build; panel.prepend(c); }); }
+  const panelsEl = $(".panels");
   for (const k in panels) { const P = panels[k];
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
+    const cap = document.createElement("p"); cap.className = "panel__cap"; cap.dataset.panelCap = "";   // what the scene shows, as one line by the bars: "2/4 · One melody, many hands" (it was a caption over the scene)
     const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";   // a bar per step: the cut scenes of a part that plays by itself
-    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
+    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(cap, steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
   let stepFills = [];
+  function setCap(el, txt, live) {   // the line by the bars changes with a short crossfade; reduced motion, or a card that is only now coming in: at once
+    if (el.dataset.txt === txt) return; el.dataset.txt = txt; clearTimeout(el._t);
+    const put = () => { el.textContent = txt; el.hidden = !txt; el.classList.remove("is-swap"); };
+    if (!live || reduceMQ.matches || !el.textContent || !txt) return put();
+    el.classList.add("is-swap"); el._t = setTimeout(put, 120);
+  }
   function panelSteps(S) {
     const q = S.seq && S.panel && SEQS[S.seq]; if (!S.panel) return;
     const P = panels[S.panel], more = P.querySelector("[data-panel-more]"), steps = P.querySelector("[data-panel-steps]");
+    setCap(P.querySelector("[data-panel-cap]"), q && S.caption ? `${S.bar + 1}/${q.bars.length} · ${S.caption}` : "", P.classList.contains("is-on"));
     const b = q ? S.bar : 99;   // the card builds up with the steps (Kai): header and compass, then the title, then the text
     P.querySelectorAll("[data-build]").forEach(el => { const later = +el.dataset.build > b, was = el.classList.contains("is-later");
       el.classList.toggle("is-later", later); if (was && !later && P.classList.contains("is-on")) { el.classList.remove("step-in"); void el.offsetWidth; el.classList.add("step-in"); } });
