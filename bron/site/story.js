@@ -193,7 +193,7 @@
     const col = (x, k, l, sub) => `<g class="k" data-k="${k}">${box(x, colTop, CW, HH + 3 * BH + 2 * BG)}<text class="lab" x="${x + CW / 2}" y="${colTop + 24}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${x + CW / 2}" y="${colTop + 41 + j * 13}" text-anchor="middle">${t}</text>`).join("")}</g>`;   // the name and its note at the top of the column, above the bands
     const frame = `M ${CX} ${T} H ${Rf - FR} A ${FR} ${FR} 0 0 1 ${Rf} ${T + FR} V ${B - FR} A ${FR} ${FR} 0 0 1 ${Rf - FR} ${B} H ${Lf + FR} A ${FR} ${FR} 0 0 1 ${Lf} ${B - FR} V ${T + FR} A ${FR} ${FR} 0 0 1 ${Lf + FR} ${T} H ${CX - 26}`;   // clockwise from the top, ending just before its start
     FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`;
-    fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
+    fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker><filter id="fwBlur" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
       <rect class="ring" x="${Lf}" y="${T}" width="${H}" height="${H}" rx="${FR}"/>`
       + band(0, "p", "Plan", "the piece") + band(1, "b", "Blueprint", "the score") + band(2, "m", "Means", "the orchestra") + col(bandR - 2 * CW - CG, "r", "Run", ["tonight's", "concert"]) + col(bandR - CW, "c", "Change", ["next season's", "symphony"])
       + `<g class="k" data-k="o"><path d="${frame}" class="arc" pathLength="1" marker-end="url(#fwArrow)"/>

@@ -211,8 +211,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw .tip { fill: var(--color-text); }
 .fw .sub { font-size: var(--fw-text); opacity: .78; }
 .fw .sub.sub--foot { font-size: var(--fw-note); }   /* Run and Change: the notes under the columns (no room for more) */
-.fw .k, .fw .ring { transition: opacity .45s ease, filter .45s ease; }
-.fw.is-flying > .k, .fw.is-flying > .ring { filter: blur(4px) opacity(.35); }   /* the big name reads on a calm ground; sharp again as it flies to its place */
+.fw .k, .fw .ring { transition: opacity .45s ease; } .fw .k > * { transition: opacity .45s ease; }
+.fw.is-flying > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
 .fw text { font-family: var(--font-sans); fill: var(--color-text); }
 .fw .lab { font-family: var(--font-sans); font-size: var(--fw-text); font-weight: 500; }   /* Plan, Blueprint, Means, Run, Change and Orchestration: one size */
 .beat--top { top: max(96px, 12vh); }   /* What holds it together: a little lower (Maarten) */
