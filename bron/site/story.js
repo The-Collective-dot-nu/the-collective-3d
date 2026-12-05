@@ -321,7 +321,7 @@
     const more = document.createElement("div"); more.className = "panel__more"; more.dataset.panelMore = "";
     const cap = document.createElement("p"); cap.className = "panel__cap"; cap.dataset.panelCap = "";   // what the scene shows, as one line by the bars: "2/4 · One melody, many hands" (it was a caption over the scene)
     const steps = document.createElement("div"); steps.className = "panel__steps"; steps.dataset.panelSteps = "";   // a bar per step: the cut scenes of a part that plays by itself
-    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.append(cap, steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
+    const org = P.querySelector(".panel__org"); org ? org.before(more) : P.append(more); P.querySelector(".panel__title").after(cap); P.append(steps); const bk = P.querySelector(".panel__back"); if (bk) P.append(bk); }
   let stepFills = [];
   function setCap(el, txt, live) {   // the line by the bars changes with a short crossfade; reduced motion, or a card that is only now coming in: at once
     if (el.dataset.txt === txt) return; el.dataset.txt = txt; clearTimeout(el._t);
@@ -957,7 +957,7 @@
     if (themeAt === at || anim || now - arrived < 0.6 || document.body.classList.contains("is-loading")) return;
     themeAt = at; const gl = renderer.getContext(); gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight - 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, themePx);   // right after the film pass, before the browser clears the buffer
     const a = 0.55 * (STOPS[at].shade || 0), mix = (v, w) => Math.round(v * (1 - a) + w * a);   // the CSS shade over the scene darkens what the eye sees
-    themeMeta.content = `rgb(${mix(themePx[0], 26)}, ${mix(themePx[1], 14)}, ${mix(themePx[2], 10)})`;
+    themeMeta.content = `rgb(${mix(themePx[0], 26)}, ${mix(themePx[1], 14)}, ${mix(themePx[2], 10)})`; document.documentElement.style.setProperty("--edge-top", themeMeta.content);   // and the strip at the top edge, for the Safari versions that ignore theme-color
   }
   function frameLoop() {
     const now = clock.getElapsedTime(), dt = Math.min(0.1, now - (frameLoop.last || now)); frameLoop.last = now;
