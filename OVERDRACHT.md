@@ -6,6 +6,36 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.9 – 5 december 2026 – Maarten
+
+**Wat is veranderd**
+- Vertelstructuur: binnen de vijf onderdelen (Plan t/m Run & Change) spreekt alleen het paneel. Het paneel schuift één keer omhoog bij Plan en één keer weg bij "question"; daartussen wisselt alleen de inhoud met een korte crossfade, op het moment dat de camera beweegt (geen overlap meer van Blueprint en Means). Terug en via de tijdlijn werkt het net zo. Bij verminderde beweging wisselt het direct.
+- Geen tekst meer bovenin beeld binnen de onderdelen: de caption staat in het paneel, direct onder de titel, even groot maar grijs ("1/4 · The score on every stand"). De titel staat er vanaf de eerste stap. m3: "The box office funds the season".
+- Het paneel wordt nooit hoger dan ongeveer 60% van het scherm. Run & Change: de zin "So while tonight's concert plays…" is uit het paneel en staat in gewone taal in Backstage ("While today runs, what comes next is already being built."). Minder ruimte rond de Backstage-knop.
+- Framework-opbouw: Plan, Blueprint, Means en Orchestration verschijnen als korte zin met de kernwoorden in wit (bijv. "A plan, which piece we choose to play and leave out."). Die stappen duren daardoor iets langer (2,9 s; Orchestration 4,3 s). De harp verdwijnt nu even snel als de rest.
+- Framework-pagina: het diagram is even groot als bij de opbouw, staat dichter onder de kop, de Backstage-link er dicht onder; met een open onderdeel schuift het alleen opzij als dat nodig is (breed scherm: blijft staan). Het rode oplichten van Plan bij het eerste bezoek is weg. Het paneel staat op desktop verticaal in het midden.
+- Backstage: rechts staat eerst de uitleg van het onderdeel; de tekst van een methode pas na een klik op een pill.
+- About: kleine kolomkoppen, "In plain language everyone understands." in plaats van de 200-slide deck, de link naar het framework weg (staat in het menu). Geen komma meer achter de openingszin.
+- iPhone: de balk bovenin kleurt ook mee via een vast randje bovenin (nieuwere Safari negeert theme-color), onderin blijft donker. De teamfoto's zonder CSS-filter (kon in Safari leeg blijven).
+
+**Waarom**
+- Meer eenheid in de storyline: grote tekst alleen tussen de bedrijven, één paneel binnen de onderdelen.
+- Rustiger framework-pagina en Backstage die eerst uitlegt wat een onderdeel is.
+
+**Hoe bekijk je het**
+- Branch `maarten/volgende`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/volgende/index.html (ververs hard).
+- Loop de story door van "What holds it together" tot "question", vooruit en terug; open de framework-pagina, een onderdeel en Backstage; kijk ook op de iPhone (balk bovenin, foto van Kai).
+
+**Wat is nog open**
+- Op een echte iPhone controleren: de kleur van de balk bovenin en de foto van Kai.
+- In Backstage staan in de uitlegteksten van Means, Orchestration, Run en Change nog orkestbeelden; gewone-taalversies voorstellen?
+- Na de merge: tag v1.9.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.8.1 – 4 december 2026 – Maarten
 
 **Wat is veranderd**
