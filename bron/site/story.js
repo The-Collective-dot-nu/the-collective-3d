@@ -113,7 +113,7 @@
     { id: "d2", ch: 6, seq: "dims", bar: 1, hold: 3.0, dur: 2.6, cam: NARROW ? abovePanel(frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.15), 310) : frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.35), panel: "dims", late: 1 },
     // Frame 9 and 10: your organisation
     { id: "question", name: "Your organisation", ch: 7, cam: NARROW ? K([0, 2.2, 46], [0, 2.2, -3], 28) : K([0, 1.7, 45.5], [0, 3.0, -3], 46), beats: ["question"], shade: 0.25, fore: 1 },
-    { id: "problems", name: "Our framework", ch: 7, cam: NARROW ? K([0, 13, 33], [0, -16, -3]) : K([0, 24, 46], [0, 12.5, -3]), problems: true, shade: 0.72, fw: "side", show: "pbmorc" },   // the list on dark ground: the stage below it (desktop) or up behind the framework (phones)
+    { id: "problems", name: "Our framework", ch: 7, cam: NARROW ? K([0, 13, 33], [0, -27, -3]) : K([0, 24, 46], [0, 12.5, -3]), problems: true, shade: 0.72, fw: "side", show: "pbmorc" },   // the list on dark ground: the stage below it (desktop) or up behind the framework (phones)
     // Part 4: The Collective. The camera rises over the bowl: tonight's concert and next season's rehearsal in one view
     { id: "c0", name: "The Collective", ch: 8, cam: CAMC, coll: 1, shade: 0.45 },
   ];
@@ -776,12 +776,12 @@
   function showDrawer(kind, html) {
     const d = drawers[kind];
     if (!drawerFrom || !drawerFrom.isConnected) drawerFrom = document.activeElement;
-    d.querySelector("[data-drawer-body]").innerHTML = html; d.scrollTop = 0; d.inert = false; d.classList.add("is-on"); d.focus({ preventScroll: true });
+    d.querySelector("[data-drawer-body]").innerHTML = html; d.scrollTop = 0; d.inert = false; d.classList.add("is-on"); document.body.classList.add("has-part"); d.focus({ preventScroll: true });
     markDrawers();
   }
   function closeDrawers(back) {
     if (!openPart) return;
-    for (const k in drawers) { drawers[k].classList.remove("is-on"); drawers[k].inert = true; }
+    for (const k in drawers) { drawers[k].classList.remove("is-on"); drawers[k].inert = true; } document.body.classList.remove("has-part");
     openPart = null; markDrawers();
     if (back && drawerFrom && drawerFrom.isConnected) drawerFrom.focus({ preventScroll: true }); drawerFrom = null;
   }

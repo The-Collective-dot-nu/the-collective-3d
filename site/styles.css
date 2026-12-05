@@ -49,7 +49,7 @@
   --ease-out: cubic-bezier(.16, .84, .24, 1); --ease-in-out: cubic-bezier(.4, 0, .6, 1);
   --dur-fast: .3s; --dur-base: .6s; --dur-slow: .9s; --stagger: .08s;
 }
-@media (max-width: 720px) { :root { --open-top: 47%; --text-body: .72rem; --problems-top: 96px; --problems-fw-size: min(92vw, 56vh); --panel-offset: calc(74px + env(safe-area-inset-bottom, 0px)); --timeline-offset: calc(36px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 720px) { :root { --open-top: 47%; --text-body: .72rem; --problems-top: max(84px, calc((100vh - 2.3rem - var(--problems-hint) - var(--fw-foot) + var(--fw-lift) - var(--space-4) - 1.25rem) / 2));   /* phones: the heading, the figure and the Backstage link as one block in the middle of the screen (Maarten) */ --problems-fw-size: min(92vw, 56vh); --panel-offset: calc(74px + env(safe-area-inset-bottom, 0px)); --timeline-offset: calc(36px + env(safe-area-inset-bottom, 0px)); } body.has-part { --problems-top: 96px; } }   /* a part open: the block goes up so the panel under it leaves the figure in view */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--color-bg); color: var(--color-text); overflow: hidden; overscroll-behavior: none; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
@@ -232,6 +232,7 @@ p, ul, h1, h2 { margin: 0; }
   .fw.is-side { left: 50%; transform: translate(-50%, calc(-50% - var(--problems-scroll, 0px))); }   /* phones: the framework scrolls with the list below it */
   .fw.is-side.is-scrolling { transition: opacity .7s ease, visibility 0s; }   /* follows the finger directly while scrolling */
   :root { --problems-head: var(--text-h3-sm); }
+  .problems__head--fw, .problems__hint--fw, .problems .problems__door { transition: top 1s var(--ease-in-out), opacity .8s ease; }   /* with the figure when a part opens (has-part) */
   .problems__head--fw { left: 50%; }   /* inside the scrolling list: it scrolls along by itself (the extra shift moved it twice as fast as the figure) */
 }
 
