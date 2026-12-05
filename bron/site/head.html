@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1A0E0A">   <!-- the phone's status bar; story.js sets it to the colour at the top of the image on every stop (Maarten) -->
+<meta name="theme-color" content="#1A0E0A">   <!-- the phone's status bar (Android, older Safari): the dark of the page -->
 <title>The Collective · 3D</title>
 <link rel="icon" href="site/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="site/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="site/styles.css">
 </head>
 <body class="is-loading is-intro">
-  <div class="edge edge--top" aria-hidden="true"></div><div class="edge edge--bottom" aria-hidden="true"></div>
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
   <canvas id="c" role="img" aria-label="An orchestra and its conductor playing in a white plaster pit, in a bowl of red earth with a grain field in front"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -58,35 +57,35 @@
       <p class="panel__kicker">Plan &middot; the piece</p>
       <p class="panel__title">What we choose to play and leave out.</p>
       <p class="panel__body">Your strategy, turned into this year&rsquo;s budget and a change portfolio for the years ahead.</p>
-      <p class="panel__rel" data-rel="b m"><span class="panel__relk">How it connects</span>Every design choice in the Blueprint and every hour of the Means is weighed against the Plan. Without it, the loudest request plays first.</p>
+      <p class="panel__rel"><span class="panel__relk">How it connects</span>Every design choice in the Blueprint and every hour of the Means is weighed against the Plan. Without it, the loudest request plays first.</p>
       <button class="panel__back" type="button" data-backstage="p">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="blueprint" aria-label="Blueprint">
       <p class="panel__kicker" data-build="0">Blueprint &middot; the score</p>
       <p class="panel__title">Turning the piece into parts every section can play.</p>
       <p class="panel__body" data-build="2">How value flows through your business, data and technology, and what it must grow into.</p>
-      <p class="panel__rel" data-rel="p" data-build="3"><span class="panel__relk">How it connects</span>Blueprint and Plan sharpen each other: each round of design makes the goals clearer, and the goals decide what to design next.</p>
+      <p class="panel__rel" data-build="3"><span class="panel__relk">How it connects</span>Blueprint and Plan sharpen each other: each round of design makes the goals clearer, and the goals decide what to design next.</p>
       <button class="panel__back" type="button" data-backstage="b">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="means" aria-label="Means">
       <p class="panel__kicker" data-build="0">Means &middot; the orchestra</p>
       <p class="panel__title">The musicians, their instruments, and the budget that keeps them playing.</p>
       <p class="panel__body" data-build="2">People, skills, tools and funding: who and what you have to run today and change for tomorrow.</p>
-      <p class="panel__rel" data-rel="r c" data-build="2"><span class="panel__relk">How it connects</span>Run and Change play with the same people. Fixed teams per value stream keep what they learn; a new band for every project doesn&rsquo;t.</p>
+      <p class="panel__rel" data-build="2"><span class="panel__relk">How it connects</span>Run and Change play with the same people. Fixed teams per value stream keep what they learn; a new band for every project doesn&rsquo;t.</p>
       <button class="panel__back" type="button" data-backstage="m">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="orchestration" aria-label="Orchestration">
       <p class="panel__kicker">Orchestration &middot; the conductor</p>
       <p class="panel__title">Keeping every part in time, and the whole in tune.</p>
       <p class="panel__body">Leadership that decides what starts, what stops, and who gets the people when run and change collide.</p>
-      <p class="panel__rel" data-rel="p b m"><span class="panel__relk">How it connects</span>Orchestration keeps Plan, Blueprint and Means turning as one circle, in a steady rhythm. Teams decide what can be undone; the top decides what can&rsquo;t.</p>
+      <p class="panel__rel"><span class="panel__relk">How it connects</span>Orchestration keeps Plan, Blueprint and Means turning as one circle, in a steady rhythm. Teams decide what can be undone; the top decides what can&rsquo;t.</p>
       <button class="panel__back" type="button" data-backstage="o">Backstage</button>
     </aside>
     <aside class="panel glass" data-panel="dims" aria-label="Run and Change">
       <p class="panel__kicker">Run and Change &middot; tonight and next season</p>
       <p class="panel__title">Tonight’s concert has to be perfect. But if that is all we play, next season the hall stays silent.</p>
       <p class="panel__org"><b class="org-run">Run: keep today&rsquo;s value flowing, with stable value streams steered by function.</b><b class="org-chg" id="dimsOrgC">Change: build what comes next, with multidisciplinary teams around a value stream and the means to deliver it end to end.</b></p>
-      <p class="panel__rel" data-rel="m p" data-build="1"><span class="panel__relk">How it connects</span>Run is owned by function, Change by value stream, and both draw on the same Means. The Plan decides who goes first when they collide.</p>
+      <p class="panel__rel" data-build="1"><span class="panel__relk">How it connects</span>Run is owned by function, Change by value stream, and both draw on the same Means. The Plan decides who goes first when they collide.</p>
       <button class="panel__back" type="button" data-backstage="r">Backstage</button>
     </aside>
   </div>
