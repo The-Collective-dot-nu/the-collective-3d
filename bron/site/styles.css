@@ -27,7 +27,7 @@
   --text-h3: 1.45rem; --text-h3-sm: 1.25rem;   /* card and drawer titles (phones the smaller) */
   --text-title: clamp(1.7rem, 3vw, 2.4rem);      /* page titles: Backstage, About */
   --text-beat: clamp(1.3rem, 1.9vw, 1.8rem); --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; the title in the cards' weight (500), the sub light (Maarten) */
-  --fw-text: 16px; --fw-note: 12px; --fw-fly: 56px; --fw-fly-sub: 24px;   /* fly: the big name while the figure builds up */
+  --fw-text: 16px; --fw-note: 12px; --fw-fly: 56px; --fw-fly-sub: 24px; --fw-fly-line: 29px;   /* fly: the big name while the figure builds up */
   --pic-text: 10px; --pic-text-sm: 8.5px;   /* the Backstage pictures, in their own units */   /* the framework figure, in its own units: every name and its sub one size; only the notes under Run and Change are smaller (no room) */
   /* space: a 4px scale; small steps for what belongs together, large for what is separate */
   --space-1: 4px;    /* icon and its text, a tight list */
@@ -42,7 +42,7 @@
   --space-section: clamp(48px, 8vh, 80px);   /* between sections on a full page */
   --pad-btn: var(--space-2) var(--space-3);  /* every button */
   --pad-chip: 6px 10px;                      /* every chip: a little flatter than a button */
-  --gutter: clamp(20px, 7vw, 120px); --nav-top: calc(20px + env(safe-area-inset-top, 0px)); --brand-nudge: 9.5px; --beat-width: 46rem; --panel-width: 25rem; --panel-offset: 72px; --timeline-offset: 30px; --space-segment: 4px; --problems-hint: 1.6rem; --problems-top: max(84px, calc((100vh - 2.3rem - var(--problems-hint) - var(--problems-fw-size) * .875) / 2)); --problems-fw-size: min(64vh, 82vw);   /* as large as in the build-up (.fw, Maarten) */
+  --gutter: clamp(20px, 7vw, 120px); --nav-top: calc(20px + env(safe-area-inset-top, 0px)); --brand-nudge: 9.5px; --beat-width: 46rem; --panel-width: 25rem; --panel-offset: 72px; --timeline-offset: 30px; --space-segment: 4px; --problems-hint: 1.6rem; --problems-top: max(84px, calc((100vh - 2.3rem - var(--problems-hint) - var(--problems-fw-size) * .875) / 2)); --problems-fw-size: min(64vh, 82vw);   /* as large as in the build-up (.fw, Maarten) */ --fw-lift: calc(var(--problems-fw-size) * .0875); --fw-foot: calc(var(--problems-fw-size) * .775); --part-panel: 26rem;   /* lift: the empty room above the frame inside the figure, taken off under the heading; foot: the bottom of the words under the frame; part-panel: the width of a part's panel */
   --radius-glass: var(--radius-btn);   /* panels, cards and the player bar: one radius, the bar's 8px (Maarten) */
   --radius-btn: 8px; --blur-glass: blur(18px) saturate(1.15);
   --shadow-glass: 0 20px 50px -30px rgb(0 0 0 / .6); --shadow-text: 0 1px 30px rgb(var(--rgb-shadow) / .45);
@@ -190,7 +190,7 @@ p, ul, h1, h2 { margin: 0; }
   left: 50%; top: 56%; width: min(64vh, 82vw); height: auto; transform: translate(-50%, -50%);
   transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s linear .7s; }
 .fw.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s; }
-.fw.is-side { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .4375); width: var(--problems-fw-size); }   /* centred: the problems moved to Backstage (Maarten) */
+.fw.is-side { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .4375 - var(--fw-lift)); width: var(--problems-fw-size); }   /* centred: the problems moved to Backstage (Maarten) */
 .fw-glass { position: absolute; z-index: 3; left: 0; top: 0; border-radius: var(--radius-glass); pointer-events: none; opacity: 0;   /* the diagram's frame as glass, like the panels; story.js keeps it on the frame */
   background: var(--color-glass); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass); }
 .fw .ring { fill: none; stroke: none; }   /* the frame: the glass behind it is the fill */
@@ -207,7 +207,7 @@ p, ul, h1, h2 { margin: 0; }
 .problems { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding-top: var(--problems-top); }
 .problems__head { margin: 0; font: 500 var(--problems-head)/1.15 var(--font-sans); letter-spacing: -.02em; color: var(--color-text); text-shadow: var(--shadow-text); }
 /* side panels: a problem from the left, a framework part from the right (content.js) */
-.drawer { --drawer-width: min(30rem, calc(100vw - 2 * var(--gutter) - var(--problems-fw-size) - var(--space-6)));   /* room for the figure beside it */
+.drawer { --drawer-width: min(var(--part-panel), calc(100vw - 2 * var(--gutter)));
   position: absolute; z-index: 5; top: 50%; translate: 0 -50%; max-height: calc(100% - 2 * (var(--nav-top) + 52px));   /* desktop: centred on the screen, top to bottom (Maarten); translate leaves the slide-in transform alone */ width: var(--drawer-width); box-sizing: border-box;   /* as tall as its content; scrolls beyond the room above the timeline */
   overflow: auto; overscroll-behavior: contain; padding: var(--space-6); opacity: 0; visibility: hidden; outline: none;
   transition: transform .5s var(--ease-out), opacity .35s ease, visibility 0s linear .5s; }
@@ -222,7 +222,7 @@ p, ul, h1, h2 { margin: 0; }
 .drawer__title + .drawer__text { margin-top: var(--space-4); }
 .fw.has-focus .k:not(.is-lit):not(:hover) { opacity: .2 !important; }   /* the parts the open panel is about stay lit */
 @media (max-width: 720px) {
-  .drawer { translate: none; --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
+  .drawer { translate: none; --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-3) + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
 }
 .problems__head--fw { position: absolute; left: 50%; top: var(--problems-top); transform: translateX(-50%); white-space: nowrap; }
 @media (max-width: 720px) {
@@ -327,6 +327,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw .fly.is-out { opacity: 0; transition: opacity .5s ease .1s, transform .55s var(--ease-in-out); }
 .fw .fly__name { font: 500 var(--fw-fly)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text); }
 .fw .fly__sub { font: 400 var(--fw-fly-sub)/1 var(--font-sans); fill: var(--color-highlight); }
+.fw .fly__line { font: 500 var(--fw-fly-line)/1 var(--font-sans); letter-spacing: -.01em; fill: var(--color-text-muted); }   /* the build-up sentence: grey, its key words white (Maarten) */
+.fw .fly__hl { fill: var(--color-text); }
 
 /* ---- Backstage pass: a quiet link at the end of a side panel; teaser, password, then the full text ---- */
 .backstage__open { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); background: var(--btn-fill);
@@ -560,10 +562,7 @@ p, ul, h1, h2 { margin: 0; }
 .problems__hint { margin: calc(var(--space-1) - var(--space-2)) 0 calc(var(--problems-hint) - 1.15rem); font: 400 var(--text-lede)/1.2 var(--font-sans);   /* right under its heading: space-1 (the list's own gap taken off) */ color: var(--color-text-muted); text-shadow: var(--shadow-text); }
 .problems__hint--fw { position: absolute; left: 50%; top: calc(var(--problems-top) + var(--problems-head) * 1.15 + var(--space-1));   /* right under its heading */ transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: opacity .8s ease .6s; }
 .problems.is-on .problems__hint--fw { opacity: 1; }
-.fw .k.is-hint .part { animation: hint-part 2.2s ease; }
-@keyframes hint-part { 30%, 60% { fill: rgb(241 64 11 / .3); } }
 @media (max-width: 720px) { .problems__hint--fw { left: 50%; } }
-@media (prefers-reduced-motion: reduce) { .fw .k.is-hint .part { animation: none; } }
 /* About us: the two of us (Kai), small round portraits in black and white with a name and one line, as on the slide */
 .coll__team { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); padding-top: var(--space-4); margin-bottom: 24px; }
 .coll__person { margin: 0; display: flex; align-items: center; gap: var(--space-4); }
@@ -572,10 +571,10 @@ p, ul, h1, h2 { margin: 0; }
 .coll__person span { display: block; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
 @media (max-width: 720px) { .coll__team { grid-template-columns: 1fr; gap: var(--space-3); padding-top: var(--space-4); margin-bottom: var(--space-4); } .coll__person img { width: 48px; height: 48px; } .coll__person span { font-size: var(--text-body); line-height: 1.35; } }
 /* Backstage under the framework on the problems stop (Maarten): centred under the figure, below "Orchestration" */
-.problems .problems__door { position: absolute; left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + var(--space-5)); transform: translateX(-50%); white-space: nowrap; }
+.problems .problems__door { position: absolute; left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-4));   /* close under the figure (Maarten) */ transform: translateX(-50%); white-space: nowrap; }
 .problems.is-on .problems__door { pointer-events: auto; }
 @media (max-width: 720px) {
-  .problems .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px); }   /* inside the scrolling list, so it scrolls along by itself */
+  .problems .problems__door { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--fw-foot) - var(--fw-lift) + var(--space-3)); }   /* inside the scrolling list, so it scrolls along by itself */
 }
 @media (min-width: 721px) {   /* About on desktop: the page a little taller, every part with more room around it (Maarten) */
   .coll__page { padding: var(--space-7); max-height: calc(100% - 120px); }
@@ -609,8 +608,8 @@ p, ul, h1, h2 { margin: 0; }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
 @media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet:not(.meet--fw) { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-hidden + .meet { top: var(--nav-top); } }   /* phones: the menu right-aligned, Our framework above About us with a small gap; About us moves up when Our framework is hidden (Maarten) */
-@media (min-width: 721px) {   /* the framework stop: with a part's panel open, the figure, its heading and the Backstage link move left, so the panel (right) never lies over it */
-  .fw.is-side.has-focus, .problems.has-focus .problems__head--fw, .problems.has-focus .problems__hint--fw, .problems.has-focus .problems__door { left: calc(var(--gutter) + var(--problems-fw-size) / 2); }
+@media (min-width: 721px) {   /* the framework stop: with a part's panel open, the figure, its heading and the Backstage link move left only as far as needed, so the panel (right) never lies over it */
+  .fw.is-side.has-focus, .problems.has-focus .problems__head--fw, .problems.has-focus .problems__hint--fw, .problems.has-focus .problems__door { left: min(50%, calc(100% - var(--gutter) - var(--part-panel) - var(--space-6) - var(--problems-fw-size) * .28)); }   /* only as far left as the panel needs (the frame is .56 of the figure's width): on a wide screen it stays put (Maarten) */
   .problems__head--fw, .problems__hint--fw, .problems .problems__door { transition: left 1s var(--ease-in-out), opacity .8s ease; }
 }
 /* the phone's status bar and the bar under the page: newer Safari takes their colour from fixed elements at the edges, not from theme-color */

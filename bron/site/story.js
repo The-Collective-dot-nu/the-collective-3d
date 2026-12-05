@@ -76,7 +76,8 @@
   const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
     // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
   const LINE_HOLD = 2.4, TW_DUR = 0.3;   // "It isn't": one line per step and one thing happening with it, each held LINE_HOLD seconds (Kai: calmer, one thing per sentence)
-  const SECTION_STEP = 0.8;   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
+  const SECTION_STEP = 0.8;
+  const FW_SENT = 2.9;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
@@ -88,10 +89,10 @@
     { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
     { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
-    { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
-    { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
-    { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
-    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 3.4, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
+    { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
+    { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
+    { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
+    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.3, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
     { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
     { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
     // Frame 4: Plan
@@ -170,7 +171,7 @@
   const stage = $("#stage"), fx = $("#fx"), fctx = fx.getContext("2d");
   const beats = {}; document.querySelectorAll("[data-beat]").forEach(el => (beats[el.dataset.beat] = el));
   const panels = {}; document.querySelectorAll("[data-panel]").forEach(el => (panels[el.dataset.panel] = el));
-  const shade = $("#shade"), fore = $("#fore"), veil = $("#veil"), problems = $("#problems"); let backstageTo = null, hinted = false;
+  const shade = $("#shade"), fore = $("#fore"), veil = $("#veil"), problems = $("#problems"); let backstageTo = null;
   let scrollRest = 0; const setProblemsScroll = () => { document.documentElement.style.setProperty("--problems-scroll", problems.scrollTop + "px");   // phones: the framework above the list scrolls along
     fwEl.classList.add("is-scrolling"); clearTimeout(scrollRest); scrollRest = setTimeout(() => fwEl.classList.remove("is-scrolling"), 150); };
   problems.addEventListener("scroll", setProblemsScroll, { passive: true });
@@ -293,8 +294,6 @@
       if (on && fresh.length === 1 && fresh[0] === k) { g.style.opacity = 0; if (k === "o") drawArc(false); flyIn(g, () => { g.style.opacity = 1; if (k === "o") drawArc(true, true); }); return; }   // one new part: its name first, big
       g.style.opacity = on ? 1 : 0; if (k === "o") drawArc(!!S.fw && on, S.fw === "big"); });
     shade.style.opacity = S.shade || 0; fore.classList.toggle("is-on", !!S.fore); veil.classList.toggle("is-on", !!S.panel);   // the scene dims a little on the card's side as the card comes in (Kai: eyes to the card)
-    if (S.problems && !hinted && !backstageTo) { hinted = true; setTimeout(() => { if (!STOPS[at].problems || openPart) return; const g = fwEl.querySelector('.k[data-k="p"]');   // the first time: one part lights up briefly
-      g.classList.add("is-hint"); setTimeout(() => g.classList.remove("is-hint"), 2500); }, reduceMQ.matches ? 0 : 2200); }
     if (S.problems && backstageTo) { const k = backstageTo; backstageTo = null; setTimeout(() => { if (STOPS[at].problems) openPartFn(k); }, reduceMQ.matches ? 0 : 1400); }   // Backstage on a story card: the part opens once the problems are there
     const n = segOf(at), lastSeg = n === SEGS.length - 1;
     segBtns.forEach((b, k) => { b.setAttribute("aria-current", k === n ? "step" : "false"); b.tabIndex = k === n ? 0 : -1; segFills[k].style.transform = `scaleX(${k < n ? 1 : 0})`; });
@@ -348,17 +347,25 @@
   }
   /* ---------- framework build-up: a new part's name appears big in the middle of the figure, then shrinks into its place and the part appears ---------- */
   let fwShown = new Set(), flyTimers = [];
+  const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
+    p: ["A *plan*, which *piece*", "we choose to play", "and leave out."],
+    b: ["A *blueprint* that turns", "the *piece* into a *score*", "every section can play."],
+    m: ["*Means*, the people,", "their instruments and", "the budget that keeps", "them playing as", "an *orchestra*."],
+    o: ["The *orchestration*,", "keeping every part", "in time and the whole", "in tune, like", "a *conductor*."] };
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
   function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
   function flyIn(g, done) {
-    const [name, sub] = FLY_NAME[g.dataset.k], f = document.createElementNS("http://www.w3.org/2000/svg", "g"); f.setAttribute("class", "fly");
-    f.innerHTML = `<text class="fly__name" x="320" y="262" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="300" text-anchor="middle">${sub}</text>`;
+    const k0 = g.dataset.k, sent = FLY_SENT[k0], [name, sub] = FLY_NAME[k0], f = document.createElementNS("http://www.w3.org/2000/svg", "g"); f.setAttribute("class", "fly");
+    if (sent) { const LH = 37, y0 = 270 - (sent.length - 1) * LH / 2 + 10;   // the lines centred on the figure
+      f.innerHTML = sent.map((l, j) => `<text class="fly__line" x="320" y="${y0 + j * LH}" text-anchor="middle">${l.split(/(\*[^*]+\*)/).filter(Boolean).map(w => w[0] === "*" ? `<tspan class="fly__hl">${w.slice(1, -1)}</tspan>` : w).join("")}</text>`).join(""); }
+    else f.innerHTML = `<text class="fly__name" x="320" y="262" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="300" text-anchor="middle">${sub}</text>`;
     fwEl.appendChild(f); fwEl.classList.add("is-flying");   // the rest dims and blurs while the name stands big (Kai: option C)
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
-    flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, 1250),
-      setTimeout(done, 1490), setTimeout(() => f.remove(), 2050));   // the name stays big about 1.2 s (Kai: it went too fast)
+    const hold = sent ? 2200 : 1250;   // a sentence stays long enough to read
+    flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, hold),
+      setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
   /* ---------- music: asked once the site is ready; The Show Goes On under the story, a scratch into The Next Episode when the view goes to Change ---------- */
   // Files: bron/assets/audio/*.mp3 (royalty-free versions, Kai), copied by build.py to site/audio/ and fetched only after "Yes".
@@ -671,10 +678,9 @@
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
-        <div class="door__side"><div class="inst__detail" aria-live="polite"><p class="inst__hint">${esc(INSTRUMENTS_TEXT.hint)}</p></div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
+        <div class="door__side"><div class="inst__detail" aria-live="polite">${partDetailHTML(t)}</div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
       </div>`;
     fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); fitCols();
-    const first = body.querySelector(".inst__chip"); first && first.click();
     doorText();
   }
   function fitHalos(svg) {   // the light field behind each stage of the picture hugs what it holds, with the same margin all round (Maarten); measured once per tab
@@ -699,6 +705,7 @@
     if (bottom > innerHeight - 16) g.classList.add("is-rows");
   }
   addEventListener("resize", () => { if (door.classList.contains("is-on")) { inkTo(false); fitCols(); } });
+  const partDetailHTML = t => (t === "r" ? [PARTS.r, PARTS.c] : [PARTS[t]]).map(P => `<h3 class="inst__name">${esc(P.name)}</h3><p class="drawer__text door__about">${esc(P.text)}</p>`).join("");   // the right column before a pill is pressed: what the part is (Maarten)
   function methodHTML(T, x) {   // the right column: the chosen method, one paragraph that runs from what it is into the start of its pass text, fading out (until the pass is in)
     const item = bs.file && bs.file.items["i-" + x.id], peek = item && item.teaser;
     return `<h3 class="inst__name">${esc(x.n)}</h3>`
