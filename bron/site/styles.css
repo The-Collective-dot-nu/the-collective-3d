@@ -220,7 +220,7 @@ p, ul, h1, h2 { margin: 0; }
 .problems__head { margin: 0; font: 500 var(--problems-head)/1.15 var(--font-sans); letter-spacing: -.02em; color: var(--color-text); text-shadow: var(--shadow-text); }
 /* side panels: a problem from the left, a framework part from the right (content.js) */
 .drawer { --drawer-width: min(30rem, calc(100vw - 2 * var(--gutter)));
-  position: absolute; z-index: 5; top: calc(var(--nav-top) + 52px); max-height: calc(100% - var(--nav-top) - 52px - var(--timeline-offset) - 40px); width: var(--drawer-width); box-sizing: border-box;   /* as tall as its content; scrolls beyond the room above the timeline */
+  position: absolute; z-index: 5; top: 50%; translate: 0 -50%; max-height: calc(100% - 2 * (var(--nav-top) + 52px));   /* desktop: centred on the screen, top to bottom (Maarten); translate leaves the slide-in transform alone */ width: var(--drawer-width); box-sizing: border-box;   /* as tall as its content; scrolls beyond the room above the timeline */
   overflow: auto; overscroll-behavior: contain; padding: var(--space-6); opacity: 0; visibility: hidden; outline: none;
   transition: transform .5s var(--ease-out), opacity .35s ease, visibility 0s linear .5s; }
 .drawer.glass { background: var(--color-glass-strong); }
@@ -234,7 +234,7 @@ p, ul, h1, h2 { margin: 0; }
 .drawer__title + .drawer__text { margin-top: var(--space-4); }
 .fw.has-focus .k:not(.is-lit):not(:hover) { opacity: .2 !important; }   /* the parts the open panel is about stay lit */
 @media (max-width: 720px) {
-  .drawer { --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
+  .drawer { translate: none; --drawer-width: auto; --drawer-top: min(calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .875 + 12px + 2.4rem), calc(100% - var(--timeline-offset) - 40px - 260px)); left: var(--gutter); right: var(--gutter); top: var(--drawer-top); max-height: calc(100% - var(--drawer-top) - var(--timeline-offset) - 40px); padding: var(--space-5); }   /* phones: in the empty part under the framework and its Backstage link, so the framework stays in view (Maarten); at least 260px tall (small phones: it may cover the bottom of the figure); scrolls inside when the text is longer */
 }
 .problems__head--fw { position: absolute; left: 50%; top: var(--problems-top); transform: translateX(-50%); white-space: nowrap; }
 .panel__extra { opacity: 0; transition: opacity .8s ease; }
