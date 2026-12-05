@@ -6,6 +6,36 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.10 – 5 december 2026 – Maarten
+
+**Wat is veranderd**
+- Telefoon, framework-pagina: de kop, het diagram en de Backstage-link staan als één blok midden op het scherm. Tik je een onderdeel aan, dan schuift het blok omhoog en komt het paneel er vlak onder, zodat het diagram zichtbaar blijft. De camera kijkt iets lager, zodat het podium boven de kop staat.
+- Framework-pagina, desktop: het paneel van een onderdeel staat nu direct naast het diagram (32px ertussen), ook op een breed scherm. Het stond tegen de rechterrand van het scherm.
+- Telefoon, story: bij Blueprint, Means, Orchestration en het eerste deel van Run & Change staat de scène nu helemaal boven het paneel, zoals al bij Plan.
+- Het kleine diagram in de uitlegpanelen licht alleen het eigen onderdeel op; de rest is grijs (het oplichten van eerdere en verwante onderdelen is weg).
+- Framework-opbouw: kortere zinnen, bijv. "Plan, the piece we choose to play." en "Orchestration, keeping everything in time, as a conductor." De stappen zijn daardoor 0,4 s korter. De subtekst van Run en Change is nu grijs, net als de rest van de zinnen (hij was rood).
+- Uitlegpanelen en het paneel op de framework-pagina: 4px tussen de titel en "1/4 · …", en tussen het grijze label en de titel.
+- About: de koppen van de drie kolommen zijn even groot als onze namen.
+- iPhone, balk bovenin: de truc die de kleur uit het beeld las (één pixel) en het randje van 1px zijn weg. De balk is nu altijd donker: nieuwere Safari kan de kleur van het 3D-beeld niet volgen.
+
+**Waarom**
+- Op de telefoon blijft het beeld zichtbaar naast de tekst; op desktop horen paneel en diagram bij elkaar.
+- Kortere zinnen lezen sneller, en één opgelicht onderdeel per paneel is duidelijker.
+
+**Hoe bekijk je het**
+- Branch `maarten/mobiel`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/mobiel/index.html (ververs hard).
+- Op de telefoon: loop de story door van Plan tot Run & Change, en open de framework-pagina met een onderdeel. Op desktop: de framework-opbouw, de framework-pagina op een breed scherm, en About.
+
+**Wat is nog open**
+- Kai: akkoord met de kortere zinnen in de framework-opbouw?
+- Op een echte iPhone controleren: de foto van Kai op About.
+- Na de merge: tag v1.10.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.9 – 5 december 2026 – Maarten
 
 **Wat is veranderd**
