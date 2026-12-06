@@ -1954,7 +1954,7 @@
     // Frame 2: It isn't. Roles, skills, views, one performance
     { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
     { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
-    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: "hl" },   // Different capabilities: the instruments light up in the highlight colour (Maarten)
+    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: "hl" },   // Different capabilities: the instruments light up in the accent colour (Maarten)
     { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: "hl", chaos: 1 },   // Different perspectives: the loose coloured lines
     { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
     { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
@@ -2723,7 +2723,7 @@
   }
   /* ---------- frame 2 and Means: the instruments glow while the musicians go grey ---------- */
   const GLOW = new THREE.Color(0xff7420), GLOW_SELF = 1.6, GLOW_AMOUNT = 0.06, glowTmp = new THREE.Color(); let glowK = 0, hlK = 0;
-  const GLOW_HL = new THREE.Color(0xFCE8D8).multiplyScalar(0.34);   // glow: "hl": the instruments light up in the highlight colour (--color-highlight, cream; Maarten)
+  const GLOW_HL = new THREE.Color(0xF1400B).convertSRGBToLinear().multiplyScalar(0.9);   // glow: "hl": the instruments light up in the accent colour (--color-accent, vermilion; Maarten)
   const glowMats = new Set();   // the instruments glow; the musicians keep their own colours (no grey step: Kai)
   function glowTick(dt) {
     const want = STOPS[at].glow && (!anim || anim.k > 0.4) ? 1 : 0; glowK += (want - glowK) * (1 - Math.exp(-dt * 4)); hlK += ((STOPS[at].glow === "hl" ? 1 : 0) - hlK) * (1 - Math.exp(-dt * 4));
