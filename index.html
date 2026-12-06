@@ -1948,7 +1948,7 @@
     // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
   const LINE_HOLD = 2.4, TW_DUR = 0.3;   // "It isn't": one line per step and one thing happening with it, each held LINE_HOLD seconds (Kai: calmer, one thing per sentence)
   const SECTION_STEP = 0.8;
-  const FW_SENT = 3.0;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
+  const FW_SENT = 2.7;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
@@ -1963,7 +1963,7 @@
     { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
     { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
     { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
-    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.6, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
+    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.4, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
     { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
     { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
     // Frame 4: Plan
@@ -2234,7 +2234,7 @@
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
-    const hold = sent ? 2300 : 1250;   // a sentence stays long enough to read
+    const hold = sent ? 2000 : 1250;   // a sentence stays long enough to read
     flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, hold),
       setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
