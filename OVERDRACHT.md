@@ -6,6 +6,29 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.11 – 6 december 2026 – Maarten
+
+**Wat is veranderd**
+- Piano: de vleugel stak door de tweede violen heen. De pianist zit nu verder naar achteren, links achter de harp, zodat de vleugel vrij staat. De muzikanten zijn daarvoor opnieuw gebakken (alleen `orchestra.glb` is veranderd).
+- It isn't: bij "Different capabilities" lichten de instrumenten op in de highlight-kleur (crème); bij "Different perspectives" blijft dat zo, zodat de kleur niet verspringt. Bij Means gloeien de instrumenten nog in hun eigen kleur.
+- Framework-opbouw: de korte zinnen staan iets langer in beeld (2,0 s; stap 2,7 s, Orchestration 4,4 s).
+- Telefoon: bij Means, Run en Change staat de camera dichter op het model (de muzikanten, de kassa en de repetitie).
+
+**Waarom**
+- Het beeld klopt weer (geen instrument door de musici heen), en de stappen zijn beter te volgen op de telefoon.
+
+**Hoe bekijk je het**
+- Branch `maarten/visueel`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/visueel/index.html (ververs hard).
+- Bekijk de opening en It isn't (piano links, de instrumenten bij Different capabilities), de framework-opbouw, en op de telefoon Means en Run & Change.
+
+**Wat is nog open**
+- Na de merge: tag v1.11.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.10 – 5 december 2026 – Maarten
 
 **Wat is veranderd**
