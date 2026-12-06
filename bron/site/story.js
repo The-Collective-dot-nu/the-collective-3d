@@ -72,21 +72,21 @@
   const SECT = ["Strijkers", "Houtblazers", "Koper", "Slagwerk"];
   const CAM2 = NARROW ? frame(orchBox, V(0, 0.62, 1), 40, 0.84) : K([0, 3.2, 25], [0, 2.4, -4], 38);   // the closer view of frame 2, reused by Blueprint, Means and the dimensions; phones look down a little more, so the orchestra fills the width instead of a thin strip
   const AP = (c, h, fit = 0.5) => NARROW ? abovePanel({ pos: c.pos.clone(), target: c.target.clone(), fov: c.fov }, h, fit) : c;   // phones: the scene of a part above its card (h: the card's height once built, Maarten)
-  const CAM2_BP = AP(CAM2, 260, 0.6), CAM2_M = AP(CAM2, 300, 0.6), CAM2_D = AP(CAM2, 270, 0.6);   // one object per part, so its steps share the camera
+  const CAM2_BP = AP(CAM2, 260, 0.6), CAM2_M = AP(CAM2, 300, 0.42), CAM2_D = AP(CAM2, 270, 0.42);   // Means and Run closer on the orchestra (Maarten)   // one object per part, so its steps share the camera
   const oneByOne = (t, s, t0 = 0.6, step = 0.8) => { const i = Math.floor((s - t0) / step); return t.env || t.conductor || i < 0 || i > 3 || t.section === SECT[i] || (i === 0 && (t.section === "Harp" || t.section === "Piano")); };   // the whole orchestra first, then section by section (harp and piano with the strings), then all again: never the conductor alone
   const condStandBox = box(lessen.getObjectByName("Dirigent (partituur)"));
   const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
     // the framework builds up one part every FW_STEP s (frame 3): each part first big with its name in the middle, then it flies to its place (Kai, option C)
   const LINE_HOLD = 2.4, TW_DUR = 0.3;   // "It isn't": one line per step and one thing happening with it, each held LINE_HOLD seconds (Kai: calmer, one thing per sentence)
   const SECTION_STEP = 0.8;
-  const FW_SENT = 2.5;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
+  const FW_SENT = 3.0;   // the build-up: Plan, Blueprint and Means each come with a short sentence (Maarten), so their steps last long enough to read it   // "Different roles": a section every SECTION_STEP seconds (oneByOne)
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
     { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
     { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
-    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: 1 },   // Different capabilities: the instruments glow
-    { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: 1, chaos: 1 },   // Different perspectives: the loose coloured lines
+    { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: "hl" },   // Different capabilities: the instruments light up in the highlight colour (Maarten)
+    { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: "hl", chaos: 1 },   // Different perspectives: the loose coloured lines
     { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
     { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
@@ -94,7 +94,7 @@
     { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
     { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
     { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
-    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.3, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
+    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.6, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
     { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
     { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
     // Frame 4: Plan
@@ -107,12 +107,12 @@
     // Frame 6: Means
     { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2_M, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
     { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2_M, panel: "means", glow: 1, caption: "Their instruments" },
-    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: AP(frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), 300, 0.45), panel: "means", booth: 1, caption: "The box office funds the season" },
+    { id: "m3", ch: 4, seq: "means", bar: 2, hold: 3.0, dur: 2.2, cam: AP(frame(kassaBox, V(-0.55, 0.32, 1), 38, 1.7), 300, 0.34), panel: "means", booth: 1, caption: "The box office funds the season" },
     // Frame 7: Orchestration
     { id: "orch", name: "Orchestration", ch: 5, cam: AP(frame(condBox, V(0.1, 0.22, 1), 34, 1.7, 0.1), 210, 0.426), panel: "orchestration", focus: t => t.env || t.conductor || (t.stand && t.condStand) },
     // Frame 8: the two dimensions
     { id: "d1", name: "Run and Change", ch: 6, seq: "dims", bar: 0, hold: 3.4, dur: 2.2, cam: CAM2_D, panel: "dims" },
-    { id: "d2", ch: 6, seq: "dims", bar: 1, hold: 3.0, dur: 2.6, cam: NARROW ? abovePanel(frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.15), 310) : frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.35), panel: "dims", late: 1 },
+    { id: "d2", ch: 6, seq: "dims", bar: 1, hold: 3.0, dur: 2.6, cam: NARROW ? abovePanel(frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.15), 310, 0.33) : frame(nextBox, nextFront.clone().add(V(0.6, 0.55, 0.5)), 40, 1.35), panel: "dims", late: 1 },
     // Frame 9 and 10: your organisation
     { id: "question", name: "Your organisation", ch: 7, cam: NARROW ? K([0, 2.2, 46], [0, 2.2, -3], 28) : K([0, 1.7, 45.5], [0, 3.0, -3], 46), beats: ["question"], shade: 0.25, fore: 1 },
     { id: "problems", name: "Our framework", ch: 7, cam: NARROW ? K([0, 13, 33], [0, -27, -3]) : K([0, 24, 46], [0, 12.5, -3]), problems: true, shade: 0.72, fw: "side", show: "pbmorc" },   // the list on dark ground: the stage below it (desktop) or up behind the framework (phones)
@@ -365,7 +365,7 @@
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
-    const hold = sent ? 1800 : 1250;   // a sentence stays long enough to read
+    const hold = sent ? 2300 : 1250;   // a sentence stays long enough to read
     flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, hold),
       setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
@@ -853,11 +853,13 @@
     });
   }
   /* ---------- frame 2 and Means: the instruments glow while the musicians go grey ---------- */
-  const GLOW = new THREE.Color(0xff7420), GLOW_SELF = 1.6, GLOW_AMOUNT = 0.06, glowTmp = new THREE.Color(); let glowK = 0; const glowMats = new Set();   // the instruments glow; the musicians keep their own colours (no grey step: Kai)
+  const GLOW = new THREE.Color(0xff7420), GLOW_SELF = 1.6, GLOW_AMOUNT = 0.06, glowTmp = new THREE.Color(); let glowK = 0, hlK = 0;
+  const GLOW_HL = new THREE.Color(0xFCE8D8).multiplyScalar(0.34);   // glow: "hl": the instruments light up in the highlight colour (--color-highlight, cream; Maarten)
+  const glowMats = new Set();   // the instruments glow; the musicians keep their own colours (no grey step: Kai)
   function glowTick(dt) {
-    const want = STOPS[at].glow && (!anim || anim.k > 0.4) ? 1 : 0; glowK += (want - glowK) * (1 - Math.exp(-dt * 4));
+    const want = STOPS[at].glow && (!anim || anim.k > 0.4) ? 1 : 0; glowK += (want - glowK) * (1 - Math.exp(-dt * 4)); hlK += ((STOPS[at].glow === "hl" ? 1 : 0) - hlK) * (1 - Math.exp(-dt * 4));
     if (!glowMats.size || (window.__people && !glowMats.people && (glowMats.people = true))) for (const m of meshes) { const t = m.userData.tags || (m.userData.tags = tagsOf(m)); if (t.instrument && m.material && m.material.emissive) { if (!m.userData.ownMat) { m.material = m.material.clone(); m.userData.ownMat = true; m.material.userData.e0 = m.material.emissive.clone(); m.material.userData.i0 = m.material.emissiveIntensity; } glowMats.add(m.material); } }
-    for (const mt of glowMats) { glowTmp.copy(mt.color).multiplyScalar(GLOW_SELF).lerp(GLOW, GLOW_AMOUNT); mt.emissive.copy(mt.userData.e0).lerp(glowTmp, glowK); }   // they light up in their own colour (dark wood stays wood, brass stays brass), with a touch of warmth
+    for (const mt of glowMats) { glowTmp.copy(mt.color).multiplyScalar(GLOW_SELF).lerp(GLOW, GLOW_AMOUNT).lerp(GLOW_HL, hlK); mt.emissive.copy(mt.userData.e0).lerp(glowTmp, glowK); }   // they light up in their own colour (dark wood stays wood, brass stays brass), with a touch of warmth
   }
   /* ---------- frame 2: different views, as loose lines in many colours crossing over the orchestra ---------- */
   const CHAOS_RGB = ["250, 248, 246", "252, 232, 216", "241, 64, 11", "250, 248, 246", "232, 186, 160", "252, 232, 216", "214, 196, 214"];   // paper, cream, one vermilion, warm and lavender greys: the palette of the panels
