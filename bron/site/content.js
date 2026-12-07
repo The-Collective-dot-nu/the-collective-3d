@@ -263,5 +263,5 @@
   const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",
     org: "In your organisation", problems: "Problems it helps solve",
-    playsIn: "Plays in", when: "When you use it", connects: "How it connects", lens: "Seen through a problem", solvedIn: "Solved in", clearLens: "Show all",
+    playsIn: "Plays in", when: "When you use it", connects: "How it connects", solvedIn: "Solved in",
   };

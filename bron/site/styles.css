@@ -26,7 +26,7 @@
   --text-h4: 1.25rem;       /* 20px: a column heading (About), a method's name (Backstage) */
   --text-h3: 1.45rem; --text-h3-sm: 1.25rem;   /* card and drawer titles (phones the smaller) */
   --text-title: clamp(1.7rem, 3vw, 2.4rem);      /* page titles: Backstage, About */
-  --text-beat: clamp(1.3rem, 1.9vw, 1.8rem); --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; the title in the cards' weight (500), the sub light (Maarten) */
+  --text-beat: clamp(1.2rem, 1.65vw, 1.55rem); --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; the title in the cards' weight (500), the sub light (Maarten) */
   --fw-text: 16px; --fw-note: 12px; --fw-fly: 56px; --fw-fly-sub: 24px; --fw-fly-line: 29px;   /* fly: the big name while the figure builds up */
   --pic-text: 10px; --pic-text-sm: 8.5px;   /* the Backstage pictures, in their own units */   /* the framework figure, in its own units: every name and its sub one size; only the notes under Run and Change are smaller (no room) */
   /* space: a 4px scale; small steps for what belongs together, large for what is separate */
@@ -81,9 +81,9 @@ p, ul, h1, h2 { margin: 0; }
 .beat--centred { top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .beat[data-beat="question"] { bottom: 20vh; }   /* desktop: centred in the top 80%, so its middle sits at 2/5 of the screen (Maarten) */
 @media (max-width: 720px) { .beat[data-beat="question"] { bottom: 0; justify-content: flex-start; padding-top: 30vh; } }   /* phones: in the sky above the audience */   /* the question sits in the sky, above the stage and the audience (phones too) */
-.beat__title { font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
-.beat__lead, .beat__lines li { font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-text-muted); text-wrap: balance; }
-.beat__lead { margin-top: var(--space-2); }
+.beat__title { font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
+.beat__lead, .beat__lines li { font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; color: var(--color-text-muted); text-wrap: balance; }   /* the line under a title: the title's size and weight, in the grey (Maarten) */
+.beat__lead { margin-top: var(--space-1); }   /* white over grey: line height 1.3 and space-1 between, as in the cards, drawers and Backstage (Maarten) */
 .beat__lines { list-style: none; padding: 0; display: grid; gap: var(--space-1); margin-top: var(--space-1); }
 .beat__lines li, .beat [data-late] { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .beat.is-on [data-late], .beat.is-on .beat__lines li.is-shown { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s var(--ease-out); }
@@ -164,8 +164,8 @@ p, ul, h1, h2 { margin: 0; }
 .loader.is-in .loader__open > * { opacity: 1; transform: none; filter: none; }
 .loader.is-in .loader__open i { transition-delay: .2s; }
 .loader.is-in .loader__pct { transition-delay: .45s; }
-.loader__open b { display: block; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text); }   /* the opening, centred both ways in the loader and after it: the same size and place as the beat */
-.loader__open i { display: block; margin-top: var(--space-2); font: 400 var(--text-lede)/1.35 var(--font-sans); text-wrap: balance; color: var(--color-text-muted); }
+.loader__open b { display: block; font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text); }   /* the opening, centred both ways in the loader and after it: the same size and place as the beat */
+.loader__open i { display: block; margin-top: var(--space-1); font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text-muted); }
 .loader__pct { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); display: block; font: 400 var(--text-lede)/1.25 var(--font-sans); font-variant-numeric: lining-nums tabular-nums; color: var(--color-body); }   /* serif numbers, size of the line above it, colour of the panel body text */
 .is-loading .beat { visibility: hidden; }
 
@@ -214,7 +214,7 @@ p, ul, h1, h2 { margin: 0; }
 .drawer.glass { background: var(--color-glass-strong); }
 .drawer--right { right: var(--gutter); transform: translateX(calc(100% + var(--gutter))); }
 .drawer.is-on { opacity: 1; visibility: visible; transform: none; transition: transform .5s var(--ease-out), opacity .35s ease, visibility 0s; }
-.drawer__kicker { margin: 0 0 var(--space-1); font: 400 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label, title and question: one voice, stacked, in white and grey */
+.drawer__kicker { margin: 0 0 var(--space-1); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label, title and question: one voice, stacked, in white and grey */
 .drawer__title { margin: 0; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text); text-wrap: balance; }
 .drawer__h { margin: var(--space-6) 0 var(--space-2); font: 500 var(--text-body)/1.4 var(--font-sans); color: var(--color-text); }
 .drawer__text { font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }
@@ -303,7 +303,7 @@ p, ul, h1, h2 { margin: 0; }
 /* ---- the compass in the story panels (Kai): the framework small on top of the card, no words; fine lines, only the current part lit, the rest grey (Maarten) ---- */
 .compass { float: right; width: 64px; margin: -6px -6px 8px 16px; pointer-events: none; }   /* top right in each story panel; the kicker and title run beside it (Kai) */
 .panel:has(.compass)::after { content: ""; display: block; clear: both; }
-.panel__cap { margin: 0 0 var(--space-4); font: 400 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); transition: opacity .12s ease; }   /* "2/4 · One melody, many hands": right under the title, the same size, grey (Maarten); what the scene shows (it was a caption over the scene) */
+.panel__cap { margin: 0 0 var(--space-4); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); transition: opacity .12s ease; }   /* "2/4 · One melody, many hands": right under the title, the same size, grey (Maarten); what the scene shows (it was a caption over the scene) */
 .panel__cap.is-swap { opacity: 0; }
 .panel__cap[hidden] { display: none; }
 .panel__steps { display: flex; gap: var(--space-segment); clear: both; }   /* a bar per step (the cut scenes), above the Backstage button */
@@ -355,7 +355,7 @@ p, ul, h1, h2 { margin: 0; }
 .sound-ask button { all: unset; cursor: pointer; padding: var(--pad-btn); border-radius: var(--radius-btn); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text); background: var(--btn-fill); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .sound-ask button[data-sound-yes] { background: var(--color-text); color: var(--palette-shadow); }
 .sound-ask button:hover { background: var(--btn-fill-hover); } .sound-ask button[data-sound-yes]:hover { background: var(--color-highlight); } .sound-ask button:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: var(--timeline-offset); } .sound-ask.is-on { transform: translate(-50%, 0); } }
+@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: calc(var(--timeline-offset) - 14px); } .sound-ask.is-on { transform: translate(-50%, 0); } }   /* phones: on the line of the player bar (Maarten) */
 
 /* ---- the instruments per part (Kai): in a part's panel on the problems stop; a small picture and the methods light each other; the deeper text sits behind the Backstage pass ---- */
 .inst__lead { margin: 0; font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-highlight); }
@@ -445,7 +445,6 @@ p, ul, h1, h2 { margin: 0; }
 .door__ink { position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; border-radius: 2px; background: var(--color-highlight); pointer-events: none; transition: transform .5s var(--ease-out), width .5s var(--ease-out); }   /* one line, slides to the chosen tab */
 .door__ink.is-still { transition: none; }
 .door__tab:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
-.door__tab.is-lens::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--color-highlight); }   /* a part that solves the lens problem */
 .door__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
 .door__pass { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); white-space: nowrap;
   background: var(--color-highlight); color: var(--palette-shadow); font: 500 var(--text-ui)/1 var(--font-sans); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
@@ -467,7 +466,7 @@ p, ul, h1, h2 { margin: 0; }
 @keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-block) clamp(24px, 4vw, 64px); align-items: start; }
 .door__head { margin-bottom: var(--space-section); min-height: calc(2 * 1.3 * var(--text-voice) + var(--space-4) + 2 * var(--leading-body) * var(--text-body)); }   /* room for a one-line title and a two-line sub on every tab, so every picture starts on the same line */
-.door__kicker { margin: 0; font: 400 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label and title: one voice, grey and white (the drawer design) */
+.door__kicker { margin: 0 0 var(--space-1); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label and title: one voice, grey and white (the drawer design) */
 .door__title { margin: 0; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; text-wrap: balance; }
 .door__sub { margin-top: var(--space-4); max-width: 40rem; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }   /* under the title: running text, as in the drawers */
 .door__groups { display: grid; }   /* the methods, grouped by the stage they play in */
@@ -507,27 +506,23 @@ p, ul, h1, h2 { margin: 0; }
 /* the right column under the pass: how the part connects, and the problems it helps solve; a hairline and an eyebrow each */
 .door__more { margin: 0; }
 .door__more .drawer__h { margin: 0 0 var(--space-2); }
-.door__problist { display: grid; justify-items: start; gap: var(--space-1); }
-.door__prob { all: unset; cursor: pointer; position: relative; padding: 2px 0 2px var(--space-4); font: 400 var(--text-body)/1.45 var(--font-sans); color: var(--color-text); transition: color var(--dur-fast) ease; }   /* a quiet list: one line each */
+.door__problist { display: grid; gap: var(--space-1); }
+.door__prob { all: unset; cursor: pointer; position: relative; display: block; padding: 2px 0 2px var(--space-4); font: 400 var(--text-body)/1.45 var(--font-sans); color: var(--color-body); transition: color var(--dur-fast) ease; }   /* a quiet list in the body colour: one line each */
 .door__prob::before { content: "→"; position: absolute; left: 0; color: var(--color-text-muted); transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out); }
 .door__prob:hover, .door__prob:hover::before { color: var(--color-highlight); } .door__prob:hover::before { transform: translateX(2px); }
-.door__prob.is-on, .door__prob.is-on::before { color: var(--color-highlight); }
+.door__pitem.is-open .door__prob { color: var(--color-text); } .door__pitem.is-open .door__prob::before { color: var(--color-highlight); transform: rotate(90deg); }   /* open: white, the arrow turns down */
+.door__pans { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s var(--ease-out), opacity .3s ease; }   /* the answer opens in place, under the line that was tapped (Maarten) */
+.door__pitem.is-open .door__pans { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .45s var(--ease-out), opacity .4s ease .1s; }
+.door__pin { min-height: 0; overflow: hidden; padding-left: var(--space-4); }
+.door__pin > .drawer__text { margin-top: var(--space-1); }
+.door__solved { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.door__slabel { margin-right: var(--space-1); font: 400 var(--text-ui)/1 var(--font-sans); color: var(--color-text-muted); }
+.door__spart { all: unset; cursor: pointer; padding: var(--pad-chip); background: var(--chip-fill); border-radius: var(--radius-btn); font: 400 var(--text-chip)/1.2 var(--font-sans); color: var(--color-text); transition: background-color var(--dur-fast) ease; }
+.door__spart:hover { background: var(--chip-fill-hover); } .door__spart.is-here { cursor: default; background: var(--color-highlight); color: var(--palette-shadow); }   /* this page's own part */
+.door__spart:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+.door__pin .lockline { margin-top: var(--space-3); } .door__pin .door__deep:not(:empty) { margin-top: var(--space-4); }
+.door__pitem.is-open .door__pin { padding-bottom: var(--space-3); }
 .door__prob:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-/* the lens: one problem on top of the page; its parts marked in the tabs */
-.lens { margin-bottom: var(--space-block); padding: var(--space-5); border-radius: var(--radius-glass); background: rgb(252 232 216 / .07); }   /* a soft field, no border */
-.lens__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
-.lens__kicker { margin: 0; font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-highlight); }
-.lens__clear { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5em; font: 400 var(--text-ui)/1 var(--font-sans); color: var(--color-text-muted); }
-.lens__clear svg { width: var(--close-icon); height: var(--close-icon); fill: none; stroke: currentColor; stroke-width: var(--close-stroke); stroke-linecap: round; }
-.lens__clear:hover { color: var(--color-highlight); } .lens__clear:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
-.lens__title { margin: 0 0 var(--space-2); max-width: 44rem; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; text-wrap: balance; }
-.lens .drawer__text { max-width: 44rem; }
-.lens__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
-.lens__label { margin-right: var(--space-2); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text-muted); }
-.lens__part { all: unset; cursor: pointer; padding: var(--pad-chip); background: var(--chip-fill); border-radius: var(--radius-btn); font: 400 var(--text-chip)/1.2 var(--font-sans); color: var(--color-text); }
-.lens__part:hover { background: var(--chip-fill-hover); } .lens__part.is-here { background: var(--color-highlight); color: var(--palette-shadow); }
-.lens__part:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-.lens .door__deep:not(:empty) { margin-top: var(--space-5); }
 @media (max-width: 720px) {
   .door { --door-bar: calc(var(--nav-top) + 92px); }
   .door__barin { flex-wrap: wrap; row-gap: 0; padding-top: calc(var(--nav-top) + 4px); }
@@ -540,7 +535,10 @@ p, ul, h1, h2 { margin: 0; }
   .door__groups--cols .door__gchips { flex-flow: row wrap; }
   .door__groups--rows .door__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .door__side { position: static; }
-  .lens { padding: var(--space-5) var(--space-3); }
+  .door__grid { display: flex; flex-direction: column; }   /* phones: the picture, then the text, then the methods, then how it connects (Maarten) */
+  .door__main, .door__side { display: contents; }
+  .door .score { order: 1; } .door .inst__detail { order: 2; scroll-margin-top: var(--space-6); } .door__side > .door__deep { order: 3; } .door__groups { order: 4; } .door__more { order: 5; }
+  .door .inst__score { margin: 0; } .door__side > .door__deep:empty { display: none; } .door__side > .door__more:first-of-type { margin-top: 0; }
 }
 /* ---- the cards build up with their steps (Kai): header and compass, then the title, then the text; how the part relates to the rest; Backstage ---- */
 .panel [data-build].is-later { display: none; }
@@ -590,7 +588,7 @@ p, ul, h1, h2 { margin: 0; }
 @keyframes cue-drift { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 .scroll-cue:hover { color: var(--color-highlight); } .scroll-cue:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .scroll-cue.is-on svg { animation: none; } }
-@media (max-width: 720px) { .scroll-cue { bottom: var(--timeline-offset); } }   /* phones: the arrow takes the place of Sound on? once it is answered */
+@media (max-width: 720px) { .scroll-cue { bottom: calc(var(--timeline-offset) - 14px); } }   /* phones: the arrow takes the place of Sound on? once it is answered */
 /* links (Maarten): text in the body size (as How it connects) with a small square arrow, no button; grey, white on hover */
 .panel__back, .backstage__open, .coll__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2);
   font: 500 var(--text-body)/1.4 var(--font-sans); color: var(--color-text-muted); text-decoration: none; transition: color var(--dur-fast) ease; }
