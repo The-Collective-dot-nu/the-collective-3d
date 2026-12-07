@@ -102,8 +102,9 @@
     // Frame 5: Blueprint
     { id: "b1", name: "Blueprint", ch: 3, seq: "bp", bar: 0, hold: 2.2, cam: CAM2_BP, panel: "blueprint", focus: t => t.stand || t.env, caption: "The score on every stand" },
     { id: "b2", ch: 3, seq: "bp", bar: 1, fadeLate: 1, hold: 2.8, dur: 1.8, cam: AP(frame(condStandBox, V(0, 0.9, 0.55), 34, 1.15), 260, 0.426), panel: "blueprint", focus: t => t.env || t.condStand, caption: "The conductor’s score" },
-    { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: AP(frame(orchBox, V(0, 0.75, 1), 42, 0.74), 260), panel: "blueprint", line: 1, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
-    { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: AP(frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), 260), panel: "blueprint", line: 2, fallen: 0.16, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
+    // b3, b4: only the melody players; the rest hidden (their old 16 % never showed: the stage was drawn over them)
+    { id: "b3", ch: 3, seq: "bp", bar: 2, hold: 2.6, dur: 1.8, cam: AP(frame(orchBox, V(0, 0.75, 1), 42, 0.74), 260), panel: "blueprint", line: 1, focus: t => t.env || t.stand || LINE1.has(t.player), caption: "One melody, many hands" },
+    { id: "b4", ch: 3, seq: "bp", bar: 3, hold: 3.0, cam: AP(frame(orchBox, V(0.06, 0.72, 1), 42, 0.72), 260), panel: "blueprint", line: 2, focus: t => t.env || t.stand || LINE1.has(t.player) || LINE2.has(t.player), caption: "Two melodies, eight specialists, four sections" },
     // Frame 6: Means
     { id: "m1", name: "Means", ch: 4, seq: "means", bar: 0, hold: 3.6, cam: CAM2_M, panel: "means", focus: (t, s) => oneByOne(t, s, 0.4, 0.8), caption: "Four sections, many specialists" },
     { id: "m2", ch: 4, seq: "means", bar: 1, hold: 2.6, dur: 0.5, cam: CAM2_M, panel: "means", glow: 1, caption: "Their instruments" },
@@ -151,7 +152,7 @@
     }
     return t;
   }
-  scene.traverse(o => { if (o.isMesh && o !== skyMesh) { meshes.push(o); o.material.transparent = true; } });
+  scene.traverse(o => { if (o.isMesh && o !== skyMesh) { meshes.push(o); o.material.transparent = true; if (!o.renderOrder && tagsOf(o).env) o.renderOrder = -1; } });   // the land and the stage are drawn before the people: a fading figure (depth on above .5) drawn first hid what lay behind it, so the sky showed through as a pale flash (Maarten)
 
   /* ---------- shadows: the sun's shadow map is redrawn only when something that casts a shadow changes ---------- */
   // What changes it: a caster appearing or disappearing (fades), the people arriving, the brass turning in t5, and the live conductor, who moves all
@@ -623,7 +624,8 @@
     document.addEventListener("pointerout", e => { const f = e.target.closest && find(e.target); if (f && !(e.relatedTarget && f.box.contains(e.relatedTarget))) rest(f); });
     document.addEventListener("click", e => { const c = e.target.closest && e.target.closest(".inst__chip"); if (!c) return; const f = find(c), x = f.T.instruments.find(i => i.id === c.dataset.i);
       f.box.dataset.sel = x.id; f.box.querySelectorAll(".inst__chip").forEach(b => b.setAttribute("aria-pressed", b === c));
-      f.box.querySelector(".inst__detail").innerHTML = methodHTML(f.T, x); if (!bs.file) teaserFill(); rest(f); instDeep(); }); }
+      const det = f.box.querySelector(".inst__detail"); det.innerHTML = methodHTML(f.T, x); if (!bs.file) teaserFill(); rest(f); instDeep();
+      if (innerWidth <= 720 && f.box.closest(".door") && det.getBoundingClientRect().top < 120) det.scrollIntoView({ block: "start", behavior: reduceMQ.matches ? "auto" : "smooth" }); }); }   // phones: the text stands above the methods; bring it into view
   async function instDeep() {   // once the Backstage pass is in, the chosen instrument shows how it plays in the framework
     if (!bs.key || !bs.file) return;
     for (const box of document.querySelectorAll(".inst[data-sel]")) { const deep = box.querySelector(".inst__deep"), item = bs.file.items["i-" + box.dataset.sel]; if (!deep || !item || deep.dataset.i === box.dataset.sel) continue;
@@ -660,30 +662,33 @@
   }
   let doorFrom = null, doorRect = null, doorTab = "p", doorLens = -1;
   const lockLine = text => bs.key ? "" : `<button class="lockline" type="button" data-pass-open>${LOCK_SVG}<span>${esc(text)}</span></button>`;
-  function lensHTML() { if (doorLens < 0) return ""; const P = PROBLEMS[doorLens];
-    return `<section class="lens"><div class="lens__top"><p class="lens__kicker">${esc(LABELS.lens)}</p><button class="lens__clear" type="button" data-lens-clear>${esc(LABELS.clearLens)}${CROSS_SVG}</button></div>
-      <h2 class="lens__title">${esc(P.line)}</h2><p class="drawer__text">${esc(P.solve)}</p>
-      <div class="lens__in"><span class="lens__label">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(t => `<button type="button" class="lens__part${t === doorTab ? " is-here" : ""}" data-door-tab="${t}">${esc(PART_TAB_NAME[t])}</button>`).join("")}</div>
-      ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></section>`; }
-  function connectHTML(t) {   // the right column, under the pass: how this part connects to the others, and the problems it helps solve (a click makes one the lens)
+  function connectHTML(t) {   // the right column, under the pass: how this part connects to the others, and the problems it helps solve; a problem opens in place, where it was tapped (Maarten)
     const list = PROBLEMS.map((P, n) => [P, n]).filter(([P]) => partsOf(P).includes(t));
     return `<section class="door__more"><h3 class="drawer__h">${esc(LABELS.connects)}</h3><p class="drawer__text">${esc(CONNECTS[t])}</p></section>
-      <section class="door__more"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) =>
-      `<button type="button" class="door__prob${n === doorLens ? " is-on" : ""}" aria-pressed="${n === doorLens}" data-lens="${n}">${esc(P.short)}</button>`).join("")}</div></section>`; }
+      <section class="door__more"><h3 class="drawer__h">${esc(LABELS.problems)}</h3><div class="door__problist">${list.map(([P, n]) => { const on = n === doorLens;
+      return `<div class="door__pitem${on ? " is-open" : ""}" data-pitem="${n}"><button type="button" class="door__prob" aria-expanded="${on}" data-lens="${n}">${esc(P.short)}</button>
+        <div class="door__pans"${on ? "" : " inert"}><div class="door__pin"><p class="drawer__text">${esc(P.solve)}</p>
+          <div class="door__solved"><span class="door__slabel">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(k => `<button type="button" class="door__spart${k === t ? " is-here" : ""}" data-door-tab="${k}"${k === t ? ' aria-current="true"' : ""}>${esc(PART_TAB_NAME[k])}</button>`).join("")}</div>
+          ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></div></div></div>`; }).join("")}</div></section>`; }
+  function lensMark() {   // the open problem: open in its list, its parts marked in the tabs
+    const parts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
+    door.querySelectorAll(".door__tab").forEach(b => b.classList.toggle("is-lens", parts.includes(b.dataset.doorTab)));
+    door.querySelectorAll("[data-pitem]").forEach(it => { const on = +it.dataset.pitem === doorLens; it.classList.toggle("is-open", on); it.querySelector(".door__prob").setAttribute("aria-expanded", on); it.querySelector(".door__pans").inert = !on; });
+  }
   function doorFill(t) {
-    capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]"), lensParts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
-    door.querySelectorAll(".door__tab").forEach(b => { b.setAttribute("aria-selected", b.dataset.doorTab === t); b.classList.toggle("is-lens", lensParts.includes(b.dataset.doorTab)); });
+    capHide(); doorTab = t; const key = INST_KEY[t], T = INSTRUMENTS[key], body = door.querySelector("[data-door-body]");
+    door.querySelectorAll(".door__tab").forEach(b => b.setAttribute("aria-selected", b.dataset.doorTab === t));
     inkTo(door.classList.contains("is-on"));
     const H = t === "r" ? RUN_AND_CHANGE : PARTS[t], cols = key === "p";   // Plan's stages stand side by side: its methods in columns under them; elsewhere the stages are bands, the methods in a row per band
     const groups = T.stages.map(st => ({ st, xs: T.instruments.filter(x => x.st[0] === st.k) })).filter(g => g.xs.length);   // a method sits under the first stage it plays in; pointing at it lights all of them
-    body.innerHTML = lensHTML() + `<header class="door__head"><p class="door__kicker">${esc(H.name)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
+    body.innerHTML = `<header class="door__head"><p class="door__kicker">${esc(H.name)}</p><h2 class="door__title">${esc(H.question)}</h2><p class="inst__lead door__sub">${esc(H.intro || INSTRUMENTS_TEXT.lead)}</p></header>
       <div class="inst door__grid" data-inst="${key}">
         <div class="door__main">
           <div class="score">${key === "b" ? `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Blueprint: capabilities across functional domains and value streams">${instSVG(key)}</svg>` : `<svg class="inst__score" viewBox="0 0 400 236" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${instSVG(key)}</svg>`}</div>
           <div class="inst__chips door__groups door__groups--${cols ? "cols" : "rows"}">${groups.map(g => `<div class="door__group" data-st="${g.st.k}"><p class="door__glabel">${esc(g.st.name)}</p><div class="door__gchips">${g.xs.map(x => `<button class="inst__chip" type="button" aria-pressed="false" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div></div>
         <div class="door__side"><div class="inst__detail" aria-live="polite">${partDetailHTML(t)}</div>${keysOf(t).map(k => `<div class="door__deep" data-deep="${k}"></div>`).join("")}${connectHTML(t)}</div>
       </div>`;
-    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); fitCols();
+    fitHalos(body.querySelector(".inst__score")); fitView(body.querySelector(".inst__score")); fitCols(); lensMark();
     doorText();
   }
   function fitHalos(svg) {   // the light field behind each stage of the picture hugs what it holds, with the same margin all round (Maarten); measured once per tab
@@ -700,7 +705,7 @@
   function inkTo(slide) {   // the one line under the tabs slides to the chosen tab (Maarten); on opening it is simply there
     const tabs = door.querySelector(".door__tabs"), b = tabs.querySelector('[aria-selected="true"]'), ink = tabs.querySelector(".door__ink"); if (!b) return;
     ink.classList.toggle("is-still", !slide || reduceMQ.matches); ink.style.width = b.offsetWidth + "px"; ink.style.transform = `translateX(${b.offsetLeft}px)`;
-    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - 24, behavior: slide ? "smooth" : "auto" });   // phones: the chosen tab scrolls into the row
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - parseFloat(getComputedStyle(tabs).paddingLeft), behavior: slide ? "smooth" : "auto" });   // phones: the chosen tab scrolls to the left edge, in line with Backstage and the page
   }
   function fitCols() {   // Plan: methods in columns under a full-width picture where the screen is high enough, else in rows under a smaller picture (Maarten: it must all fit)
     const g = door.querySelector(".door__groups--cols"); if (!g) return; g.classList.remove("is-rows"); if (innerWidth <= 720) return;
@@ -727,10 +732,10 @@
       try { const T = await bsOpen(bs.key, item); el.innerHTML = `<h3 class="drawer__h">${esc(T.title)}</h3>` + T.paras.map(t => `<p class="drawer__text">${esc(t)}</p>`).join(""); } catch (err) {} }
   }
   const inset = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 8px)`;
-  function openDoor(kind, k, btn) {
+  function openDoor(k, btn) {
     const card = btn.closest("[data-drawer]"); doorFrom = btn; doorRect = (card || btn).getBoundingClientRect();   // unfolds from the card, or from the button under the framework
-    doorLens = kind === "problem" ? k : -1; passOpen(false);
-    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(kind === "problem" ? partsOf(PROBLEMS[k])[0] : tabOf(k)); door.inert = false; doorScroll.scrollTop = 0;
+    doorLens = -1; passOpen(false);
+    clearTimeout(doorShut); door.classList.remove("is-closing"); doorFill(tabOf(k)); door.inert = false; doorScroll.scrollTop = 0;
     if (doorRect && !reduceMQ.matches) { door.style.transition = "none"; door.style.clipPath = inset(doorRect); door.classList.add("is-on"); door.offsetWidth; door.style.transition = ""; door.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; }
     else { door.style.clipPath = "none"; door.classList.add("is-on"); }
     door.focus({ preventScroll: true });
@@ -744,15 +749,15 @@
     door.inert = true; if (doorFrom && doorFrom.isConnected) doorFrom.focus({ preventScroll: true }); doorFrom = null;
   }
   document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
-    const fb = t.closest("[data-door-fw]"); if (fb) { openDoor("part", openPart || lastPart || "p", fb); return; }   // the button under the framework: the open part, else the last one opened (phones: the panel lies over the link), else Plan
+    const fb = t.closest("[data-door-fw]"); if (fb) { openDoor(openPart || lastPart || "p", fb); return; }   // the button under the framework: the open part, else the last one opened (phones: the panel lies over the link), else Plan
     if (!t.closest(".door")) return;
     if (t.closest("[data-door-close]")) { closeDoor(); return; }
     if (t.closest("[data-pass-toggle]")) { passOpen(passEl.hidden); return; }
     if (t.closest("[data-pass-open]")) { passOpen(true); return; }
     if (!passEl.hidden && !t.closest(".pass")) passOpen(false);   // a click elsewhere on the page closes the pass window
-    const tab = t.closest("[data-door-tab]"); if (tab) { doorFill(tab.dataset.doorTab); doorScroll.scrollTop = 0; return; }
-    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; doorFill(doorTab); doorScroll.scrollTop = 0; return; }
-    if (t.closest("[data-lens-clear]")) { doorLens = -1; doorFill(doorTab); } });
+    const tab = t.closest("[data-door-tab]"); if (tab) { if (tab.dataset.doorTab === doorTab) return; const fromProb = !!tab.closest("[data-pitem]"); doorFill(tab.dataset.doorTab); doorScroll.scrollTop = 0;
+      const it = fromProb && door.querySelector(".door__pitem.is-open"); if (it) it.scrollIntoView({ block: "center" }); return; }   // Solved in: the other part's page, with the same problem open where it stands there
+    const lens = t.closest("[data-lens]"); if (lens) { const n = +lens.dataset.lens; doorLens = n === doorLens ? -1 : n; lensMark(); return; } });
   /* the Blueprint picture (Maarten): pointing at a capability opens it in place: a larger box with process, data and tech nested inside, appearing one by one */
   let capOn = null;
   function capShow(g) {
