@@ -670,9 +670,7 @@
         <div class="door__pans"${on ? "" : " inert"}><div class="door__pin"><p class="drawer__text">${esc(P.solve)}</p>
           <div class="door__solved"><span class="door__slabel">${esc(LABELS.solvedIn)}</span>${partsOf(P).map(k => `<button type="button" class="door__spart${k === t ? " is-here" : ""}" data-door-tab="${k}"${k === t ? ' aria-current="true"' : ""}>${esc(PART_TAB_NAME[k])}</button>`).join("")}</div>
           ${lockLine(BACKSTAGE.lockProblem)}<div class="door__deep" data-deep="${esc(P.id)}"></div></div></div></div>`; }).join("")}</div></section>`; }
-  function lensMark() {   // the open problem: open in its list, its parts marked in the tabs
-    const parts = doorLens >= 0 ? partsOf(PROBLEMS[doorLens]) : [];
-    door.querySelectorAll(".door__tab").forEach(b => b.classList.toggle("is-lens", parts.includes(b.dataset.doorTab)));
+  function lensMark() {   // the open problem: open in its list (no marks in the tabs, Maarten)
     door.querySelectorAll("[data-pitem]").forEach(it => { const on = +it.dataset.pitem === doorLens; it.classList.toggle("is-open", on); it.querySelector(".door__prob").setAttribute("aria-expanded", on); it.querySelector(".door__pans").inert = !on; });
   }
   function doorFill(t) {

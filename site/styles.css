@@ -445,7 +445,6 @@ p, ul, h1, h2 { margin: 0; }
 .door__ink { position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; border-radius: 2px; background: var(--color-highlight); pointer-events: none; transition: transform .5s var(--ease-out), width .5s var(--ease-out); }   /* one line, slides to the chosen tab */
 .door__ink.is-still { transition: none; }
 .door__tab:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
-.door__tab.is-lens::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--color-highlight); }   /* a part that solves the open problem */
 .door__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
 .door__pass { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); white-space: nowrap;
   background: var(--color-highlight); color: var(--palette-shadow); font: 500 var(--text-ui)/1 var(--font-sans); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
