@@ -626,6 +626,9 @@ html:root { --gutter: var(--g-margin); }
 /* the menu: one line, small and grey */
 :root .meet { font: 400 13px/1 var(--font-sans); color: var(--g-text); padding: 15px 10px; margin: 0; min-height: 44px; }
 :root .meet:hover { color: #fff; }
+:root .meet { max-width: 8em; overflow: hidden; white-space: nowrap; transition: color .3s ease, opacity .4s ease .2s, max-width .5s var(--ease-in-out), padding .5s var(--ease-in-out); }   /* Framework and About make room for each other smoothly (Maarten): the one that goes fades, then its room closes; the one that comes opens its room, then fades in */
+:root .meet.is-hidden { transition: color .3s ease, opacity .25s ease, max-width .5s var(--ease-in-out) .1s, padding .5s var(--ease-in-out) .1s; }
+:root .meet:not(.meet--fw).is-hidden { display: inline-flex; max-width: 0; padding-left: 0; padding-right: 0; }
 :root .menu { gap: 0; margin-right: -10px; }
 
 /* lines over the film: two tones */
@@ -637,8 +640,8 @@ html:root { --gutter: var(--g-margin); }
 :root .panel.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
 :root .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .72), rgb(10 6 5 / .42) 55%, transparent 80%); }
 :root .panel { padding: 0; left: var(--g-margin); }
-:root .compass { margin: 0 0 var(--space-2) var(--space-4); }   /* no glass edge to hang over: inside the text column */
-@media (max-width: 720px) { :root .compass { margin: 0 0 var(--space-2) var(--space-3); } }
+:root .compass { width: 52px; margin: 0 0 var(--space-2) var(--space-4); }   /* a little smaller (Maarten; was 64px) */   /* no glass edge to hang over: inside the text column */
+@media (max-width: 720px) { :root .compass { width: 36px; margin: 0 0 var(--space-2) var(--space-3); } }
 :root .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
 :root .panel__title { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans);   /* the size of the story lines over the film (Maarten) */ letter-spacing: -.02em; color: var(--g-text); }
 :root .panel__cap { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
