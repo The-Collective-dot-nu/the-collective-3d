@@ -323,7 +323,7 @@ p, ul, h1, h2 { margin: 0; }
 /* framework build-up (Kai, option C): the new part's name big in the middle, then it shrinks into its place */
 .fw .fly { transform-origin: 320px 270px; opacity: 0; transform: scale(.94); transition: opacity .35s ease, transform .35s var(--ease-out); pointer-events: none; }
 .fw .fly.is-in { opacity: 1; transform: none; }
-.fw .fly.is-out { opacity: 0; transition: opacity .35s ease; }
+.fw .fly.is-out { opacity: 0; transition: opacity .5s ease .1s, transform .55s var(--ease-in-out); }
 .fw .fly__name, .fw .fly__sub, .fw .fly__line { font: 500 var(--fly-size)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text-muted); }   /* the build-up words: the size of "What holds it together" (--text-beat, set by story.js in the figure's units as --fly-size), grey with the key words white (Maarten) */
 .fw .fly__name, .fw .fly__hl { fill: var(--color-text); }
 
@@ -633,11 +633,12 @@ html:root { --gutter: var(--g-margin); }
 :root .beat__lead, :root .beat__lines li, :root .loader__open i { color: var(--g-dim); }
 :root .beat__lines li:nth-child(4) { color: var(--g-text); }
 
-/* the card: no glass, no fill; the words stand on the scene, a soft shapeless dark behind them only for reading */
+/* the card: no glass, no fill; the words stand on the scene, a soft shapeless dark behind them only for reading; the compass stays */
 :root .panel.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
 :root .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .72), rgb(10 6 5 / .42) 55%, transparent 80%); }
 :root .panel { padding: 0; left: var(--g-margin); }
-:root .compass { display: none; }
+:root .compass { margin: 0 0 var(--space-2) var(--space-4); }   /* no glass edge to hang over: inside the text column */
+@media (max-width: 720px) { :root .compass { margin: 0 0 var(--space-2) var(--space-3); } }
 :root .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
 :root .panel__title { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-text); }
 :root .panel__cap { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
@@ -670,14 +671,7 @@ html:root { --gutter: var(--g-margin); }
 :root .sound-ask button[data-sound-yes] { background: var(--g-text); color: #14100E; }
 :root .sound-ask button:hover { background: rgb(255 255 255 / .18); } :root .sound-ask button[data-sound-yes]:hover { background: #fff; }
 
-/* the framework: neutral fields on its blurred square, the frame and its arrow white */
-:root .fw .ring { fill: none; stroke: none; }   /* the frame is the arrow line (arc) */
-:root .fw .part { fill: rgb(255 255 255 / .07); }
-:root .fw .k[data-k="r"] .part, :root .fw .k[data-k="c"] .part { fill: rgb(255 255 255 / .06); }
-:root .fw .arc { stroke: var(--g-text); stroke-width: 1.5; }
-:root .fw .tip { fill: var(--g-text); }
-:root .fw .lab { font-size: 15px; font-weight: 500; fill: var(--g-text); }
-:root .fw .sub { font-size: 12.5px; fill: var(--g-muted); opacity: 1; }
+/* the framework keeps its own look (Maarten: as it was); only its heading changes */
 :root .problems__head, :root .problems__hint { text-shadow: none; }
 :root .problems__hint { color: var(--g-dim); }
 @media (max-width: 720px) { :root .veil { background: linear-gradient(to top, rgb(10 6 5 / .8), rgb(10 6 5 / .55) 45%, transparent 72%); } }   /* phones: the card lies over the busy grass */

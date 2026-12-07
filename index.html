@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=bfacee79">
+<link rel="stylesheet" href="site/styles.css?v=c7a7845e">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -2261,9 +2261,11 @@
       f.innerHTML = sent.map((l, j) => `<text class="fly__line" x="320" y="${y0 + j * LH}" text-anchor="middle">${l.split(/(\*[^*]+\*)/).filter(Boolean).map(w => w[0] === "*" ? `<tspan class="fly__hl">${w.slice(1, -1)}</tspan>` : w).join("")}</text>`).join(""); }
     else { const y = 270 - (LH + gap) / 2 + fs * 0.35; f.innerHTML = `<text class="fly__name" x="320" y="${y.toFixed(1)}" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="${(y + LH + gap).toFixed(1)}" text-anchor="middle">${sub}</text>`; }   // Run and Change: name white over its sub grey, as the beat
     fwEl.appendChild(f); flyCalm(true);   // the rest dims and blurs while the sentence stands (Kai: option C)
+    const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
+    const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
     const hold = sent ? 2000 : 1250;   // a sentence stays long enough to read
-    flyTimers.push(setTimeout(() => { f.classList.add("is-out"); flyCalm(false); }, hold),   // the sentence fades where it stands while the part appears in its place (it used to shrink onto the label and ran over the other parts)
+    flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); flyCalm(false); }, hold),   // the sentence shrinks and fades into the part's label (Maarten: as it was), while the blur glides away
       setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
   /* ---------- music: asked once the site is ready; The Show Goes On under the story, a scratch into The Next Episode when the view goes to Change ---------- */
