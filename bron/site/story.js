@@ -8,6 +8,7 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
   const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  const MENU_GLIDE = 700;   // ms: Framework gliding aside when About comes or goes; the same as About's fade (the opacity transition of .meet in styles.css)
   const box = o => new THREE.Box3().setFromObject(o);
   function frame(b, from, fov, k = 1, lift = 0) {   // look at a box from a direction, close enough to fill the view
     const c = b.getCenter(V(0, 0, 0)), r = b.getSize(V(0, 0, 0)).length() / 2; c.y += lift;
@@ -304,7 +305,10 @@
     fwEl.classList.toggle("is-on", !!S.fw); fwEl.classList.toggle("is-side", S.fw === "side"); fwEl.classList.toggle("is-coll", S.fw === "coll");
     if (!S.coll) meetFrom = null;   // leaving the About page in any way forgets where the button was pressed
     collEl.classList.toggle("is-on", !!S.coll); collEl.classList.toggle("is-overlay", !!S.coll && meetFrom !== null);   // opened with the button: a page over the story, with a cross
-    meetBtn.classList.toggle("is-hidden", !!S.coll); fwBtn.classList.toggle("is-hidden", !!S.problems);   // The Framework hides where it leads
+    if (meetBtn.classList.contains("is-hidden") !== !!S.coll) {   // About comes or goes: Framework glides to its new place in one move while About fades (Maarten: one smooth motion)
+      const x0 = fwBtn.getBoundingClientRect().left; meetBtn.classList.toggle("is-hidden", !!S.coll); const dx = x0 - fwBtn.getBoundingClientRect().left;
+      if (dx && !reduceMQ.matches) fwBtn.animate([{ transform: `translateX(${dx.toFixed(1)}px)` }, { transform: "none" }], { duration: MENU_GLIDE, easing: "cubic-bezier(.45, 0, .25, 1)" }); }
+    fwBtn.classList.toggle("is-hidden", !!S.problems);   // The Framework hides where it leads
     const fresh = S.fw === "big" && !reduceMQ.matches ? [...(S.show || "")].filter(k => !fwShown.has(k)) : [];
     flyClear(); fwShown = new Set(S.fw ? S.show || "" : "");
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);

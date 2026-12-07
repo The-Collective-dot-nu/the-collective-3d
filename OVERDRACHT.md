@@ -13,7 +13,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
   - letter Instrument Sans (400 en 500, was Inter);
   - koppen in twee tinten (wit en licht grijs, het grijs van vóór de nieuwe stijl), lopende tekst 12–13 px in hetzelfde grijs;
   - logo 10 px met ruime letterafstand, op één lijn met het menu;
-  - menu Framework en About licht, ook op mobiel op één regel; bij het wisselen (About-pagina, Our framework) vervaagt het ene woord rustig en schuift het andere kalm op (ruim een seconde);
+  - menu Framework en About licht, ook op mobiel op één regel; bij het wisselen (About-pagina, Our framework) vervaagt het ene woord en glijdt het andere in één vloeiende beweging opzij (0,7 s);
   - rechte hoeken op knoppen en panelen.
 - Kaarten: geen glas meer (het kompas blijft, iets kleiner: 52 px, telefoon 36 px). Titel en ondertitel (wit en grijs) in dezelfde maat als de verhaalregels over de film. De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
 - Spelerbalk: geen glas, dunne lijnen van 1 px met 4 px tussenruimte, geen bolletje, dunne iconen. Het eerste en laatste icoon staan op de randen van de kaart erboven.
