@@ -6,6 +6,30 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.15 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Overgangen: figuren faden niet meer. Musici, publiek, standaards, gras en het bord staan er of niet. Wat weg moet, verdwijnt in één keer zodra de camera begint te bewegen; wat erbij komt, verschijnt als de camera aankomt. Nooit meer half doorzichtig en geen ruitpatroon.
+- Means, de kassa (m3): het orkest blijft gewoon zichtbaar in plaats van half doorzichtig.
+- De fade met ruitpatroon uit v1.14 (alpha to coverage) is weer weg; de materialen zijn weer zoals vóór v1.14.
+
+**Waarom**
+- Elke halve stap gaf een glitch: je zag de binnenkant van figuren, het podium er doorheen, of een ruitpatroon (Maarten, keuze A: harde wissel).
+
+**Hoe bekijk je het**
+- Branch `maarten/bugfix`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/bugfix/index.html (ververs hard).
+- Klik door alle stappen, vooral Plan → Blueprint, de melodielijnen (b3, b4), It isn't (secties één voor één) en Means; ook op de telefoon.
+
+**Wat is nog open**
+- `compare.py` en `perf.py` zijn niet gedraaid.
+- Op mobiel raakt "Our framework" de onderrand van het podium.
+- Tags `v1.13` en `v1.14` op `main` ontbreken nog.
+
+**Volgende stap voor de ander**
+- Kai: bekijk de voorbeeldlink en review de pull request. Bij akkoord samenvoegen en `main` taggen als `v1.15`.
+
+---
+
 ## v1.14 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
