@@ -70,9 +70,10 @@
   const sideOrUp = c => NARROW ? shiftCam(c, 0.04, -0.3) : shiftCam(c, 0, -0.27);
   const CAMC = sideOrUp(frame(BOWL, V(0.1, 0.75, 1), 40, NARROW ? 0.9 : 0.75, -1));            // high over the bowl: both stages
   const SECT = ["Strijkers", "Houtblazers", "Koper", "Slagwerk"];
+  const FW_CAM = NARROW ? K([0, 27, 25], [0, 0, -1.5], 40) : K([0, 27, 25], [0, 1.8, -3.4], 40);   // the framework build-up (f0-f6); desktop aims a little higher, so the stage sits lower and the title over the figure stands on dark ground (Maarten)
   const CAM2 = NARROW ? frame(orchBox, V(0, 0.62, 1), 40, 0.84) : K([0, 3.2, 25], [0, 2.4, -4], 38);   // the closer view of frame 2, reused by Blueprint, Means and the dimensions; phones look down a little more, so the orchestra fills the width instead of a thin strip
   const AP = (c, h, fit = 0.5, near) => NARROW ? abovePanel({ pos: c.pos.clone(), target: c.target.clone(), fov: c.fov }, h, fit, near) : c;   // phones: the scene of a part above its card (h: the card's height once built, Maarten)
-  const CAM2_BP = AP(CAM2, 260, 0.6), CAM2_M = AP(CAM2, 300, 0.35, 0.6), CAM2_D = AP(CAM2, 270, 0.38, 0.6);   // Means and Run closer on the orchestra (Maarten, twice)   // one object per part, so its steps share the camera
+  const CAM2_BP = AP(CAM2, 260, 0.45), CAM2_M = AP(CAM2, 300, 0.35, 0.6), CAM2_D = AP(CAM2, 270, 0.38, 0.6);   // Means and Run closer on the orchestra (Maarten, twice)   // one object per part, so its steps share the camera
   const oneByOne = (t, s, t0 = 0.6, step = 0.8) => { const i = Math.floor((s - t0) / step); return t.env || t.conductor || i < 0 || i > 3 || t.section === SECT[i] || (i === 0 && (t.section === "Harp" || t.section === "Piano")); };   // the whole orchestra first, then section by section (harp and piano with the strings), then all again: never the conductor alone
   const condStandBox = box(lessen.getObjectByName("Dirigent (partituur)"));
   const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
@@ -90,13 +91,13 @@
     { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
     { id: "t5", ch: 0, seq: "twist", bar: 5, hold: 5.4, dur: 1.6, cam: frame(box(sec("Koper")).union(condBox), V(0.05, 0.42, 1), 30, innerWidth <= 720 ? 0.6 : 0.62, 0.3), beats: ["off"], off: 1 },
     // Frame 3: the framework, built up over the concert
-    { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
-    { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
-    { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
-    { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
-    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.4, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
-    { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
-    { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: K([0, 27, 25], [0, 0, -1.5], 40), beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
+    { id: "f0", name: "The framework", ch: 1, seq: "fw", bar: 0, hold: 0.8, cam: FW_CAM, beats: ["fw"], fw: "big", show: "", shade: 0.3 },   // Plan comes sooner (0.8 s, Kai), then one part every FW_STEP seconds
+    { id: "f1", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "p", shade: 0.3 },
+    { id: "f2", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "pb", shade: 0.3 },
+    { id: "f3", ch: 1, seq: "fw", bar: 1, hold: FW_SENT, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "pbm", shade: 0.3 },
+    { id: "f4", ch: 1, seq: "fw", bar: 2, hold: 4.4, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "pbmo", shade: 0.3 },
+    { id: "f5", ch: 1, seq: "fw", bar: 2, hold: FW_STEP, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "pbmor", shade: 0.3 },
+    { id: "f6", ch: 1, seq: "fw", bar: 3, hold: 2.8, dur: 0.15, cam: FW_CAM, beats: ["fw"], fw: "big", show: "pbmorc", shade: 0.3 },
     // Frame 4: Plan
     { id: "plan", name: "Plan", ch: 2, cam: NARROW ? abovePanel(frame(boardBox, V(0.62, 0.2, 1), 40, 1.25, 0.2), 155, 0.6) : frame(boardBox, V(0.62, 0.2, 1), 40, 1.9, 0.2), panel: "plan" },   // phones: close on the board, above the panel
     // Frame 5: Blueprint
@@ -131,7 +132,17 @@
 
   /* ---------- focus: tag every mesh by what it belongs to, then fade what is not in the scene's focus ---------- */
   const meshes = []; let selected = null;   // the people loader adds its meshes here
-  const FALLEN = 0.05, FADE_OUT = 0.18;   // seconds for a full fade out
+  const FALLEN = 0.05, FADE_OUT = 0.45;   // seconds for a full fade out (0.18 made a whole orchestra blink away in two frames: a flash, Maarten)
+  // Fading without see-through: a fading figure is drawn solid and writes depth; its opacity becomes the share of the film target's samples it covers
+  // (alpha to coverage: the multisampled scene resolves it into a soft fade per pixel, a touch of noise hides the few steps), and its shadow thins out
+  // in a fine scatter. Half-transparent people showed their insides and the stage through themselves, and their shadows vanished in one frame:
+  // the glitch and flash in every transition (Maarten). DITHER_FADE is set per material by the focus loop.
+  THREE.ShaderChunk.dithering_pars_fragment += "\n float fadeNoise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }";
+  THREE.ShaderChunk.dithering_fragment += "\n #ifdef DITHER_FADE\n if (opacity < 0.999) gl_FragColor.a = clamp(gl_FragColor.a + (fadeNoise(gl_FragCoord.xy) - 0.5) * 0.25, 0.0, 1.0);\n #endif";
+  const fadeDepth = () => { const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });   // the shadow of a dithered figure: the same share of it left out
+    d.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("void main() {", "float fadeNoise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }\nvoid main() {\n if (opacity < 0.999 && opacity <= fadeNoise(gl_FragCoord.xy)) discard;"); };
+    d.customProgramCacheKey = () => "fadeDepth"; return d; };
+  const isBlob = m => m.material.isMeshBasicMaterial && !!m.material.alphaMap;   // contact shadows: really translucent, they keep blending
   function tagsOf(o) {
     const t = {};
     for (let n = o; n; n = n.parent) {
@@ -350,18 +361,21 @@
   }
   /* ---------- framework build-up: a new part's name appears big in the middle of the figure, then shrinks into its place and the part appears ---------- */
   let fwShown = new Set(), flyTimers = [];
+  const rootCSS = getComputedStyle(document.documentElement), LEADING_HEAD = parseFloat(rootCSS.getPropertyValue("--leading-head")) || 1.2, SPACE_1 = parseFloat(rootCSS.getPropertyValue("--space-1")) || 4;   // read once
   const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
     p: ["*Plan*, the *piece*", "we choose to play."],
     b: ["*Blueprint*, the *score*", "every section can play."],
-    m: ["*Means*, the people,", "instruments and budget", "to play as an", "*orchestra*."],
+    m: ["*Means*, the people,", "instruments and budget", "to play as an *orchestra*."],
     o: ["*Orchestration*,", "keeping everything", "in time, as a", "*conductor*."] };   // short (Maarten, 5 Dec 2026)
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
   function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
   function flyIn(g, done) {
     const k0 = g.dataset.k, sent = FLY_SENT[k0], [name, sub] = FLY_NAME[k0], f = document.createElementNS("http://www.w3.org/2000/svg", "g"); f.setAttribute("class", "fly");
-    if (sent) { const LH = 37, y0 = 270 - (sent.length - 1) * LH / 2 + 10;   // the lines centred on the figure
+    const u = 640 / fwEl.getBoundingClientRect().width, beatPx = parseFloat(getComputedStyle(beats.fw.querySelector(".beat__title")).fontSize), fs = beatPx * u, LH = fs * LEADING_HEAD, gap = SPACE_1 * u;   // the size of "What holds it together" in the figure's own units (once per part, not per frame)
+    f.style.setProperty("--fly-size", fs.toFixed(2) + "px");
+    if (sent) { const y0 = 270 - (sent.length - 1) * LH / 2 + fs * 0.35;   // the lines centred on the figure
       f.innerHTML = sent.map((l, j) => `<text class="fly__line" x="320" y="${y0 + j * LH}" text-anchor="middle">${l.split(/(\*[^*]+\*)/).filter(Boolean).map(w => w[0] === "*" ? `<tspan class="fly__hl">${w.slice(1, -1)}</tspan>` : w).join("")}</text>`).join(""); }
-    else f.innerHTML = `<text class="fly__name" x="320" y="262" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="300" text-anchor="middle">${sub}</text>`;
+    else { const y = 270 - (LH + gap) / 2 + fs * 0.35; f.innerHTML = `<text class="fly__name" x="320" y="${y.toFixed(1)}" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="${(y + LH + gap).toFixed(1)}" text-anchor="middle">${sub}</text>`; }   // Run and Change: name white over its sub grey, as the beat
     fwEl.appendChild(f); fwEl.classList.add("is-flying");   // the rest dims and blurs while the name stands big (Kai: option C)
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
@@ -474,7 +488,7 @@
     $("[data-sound-yes]").addEventListener("click", () => answer(true));
     $("[data-sound-no]").addEventListener("click", () => answer(false));
     document.addEventListener("visibilitychange", () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });   // quiet in a background tab
-    return { tick: (S, since, moving) => { if (!fx || !on || S.id !== "t2") return; let n = moving ? -1 : Math.floor((since - 0.3) / SECTION_STEP); if (n > 3) n = 4; if (n === lastSec) return; lastSec = n; shape(n >= 0 && n < 4 ? SECTION_SOUND[SECT[n]] : {}, 0.08); }, probe: () => fx && { lp: Math.round(fx.lp.frequency.value), pg: +fx.peak.gain.value.toFixed(1), l: +fx.gl.gain.value.toFixed(2), r: +fx.gr.gain.value.toFixed(2), out: +fx.out.gain.value.toFixed(2), state: ctx.state }, sync: i => { want = want0(i); play(want); setSour(!!STOPS[i].off); lastI = i; if (on) fxFor(i); }, ask: () => { if (!on && document.body.classList.contains("is-intro")) ask.classList.add("is-on"); } };
+    return { tick: (S, since, moving) => { if (!fx || !on || S.id !== "t2") return; let n = moving ? -1 : Math.floor((since - 0.3) / SECTION_STEP); if (n > 3) n = 4; if (n === lastSec) return; lastSec = n; shape(n >= 0 && n < 4 ? SECTION_SOUND[SECT[n]] : {}, 0.08); }, probe: () => fx && { lp: Math.round(fx.lp.frequency.value), pg: +fx.peak.gain.value.toFixed(1), l: +fx.gl.gain.value.toFixed(2), r: +fx.gr.gain.value.toFixed(2), out: +fx.out.gain.value.toFixed(2), state: ctx.state }, sync: i => { want = want0(i); play(want); setSour(!!STOPS[i].off); lastI = i; if (on) fxFor(i); }, ask: () => { if (!on && document.body.classList.contains("is-intro")) { ask.classList.add("is-on"); if (innerWidth > 720) cue.classList.add("is-on"); } } };   // desktop: the arrow down comes with Sound on? (phones: it takes its place after the answer)
   })();
   function setPaused(v) {   // only the screenshot scripts pause a sequence (__story.pause)
     paused = v;
@@ -1017,8 +1031,11 @@
         else if (anim && gS > gF) op = m.material.opacity;                                                      // appearing in view: wait until out of view or arrived
         else if (anim && gS < gF) op = lerp(gF, gS, smoother(clamp(anim.k * 2, 0, 1))); }                       // leaving in view: gone in the first half of the flight, while the camera moves fastest
       if (Math.abs(goal - op) < 0.002) { op = goal; m.userData.fadeIn = false; }   // land exactly on the goal; the old "skip steps under 0.0005" could stall a fade at 0.054, just above the cut-off, leaving people "visible" at 5 % and casting full shadows
-      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = op > 0.5; m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
-        if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && op > 0.5;   // a faded figure leaves no shadow behind
+      const dz = !t.env && !isBlob(m);   // everything that comes and goes fades dithered (see DITHER_FADE)
+      if (dz && !m.userData.dz) { m.userData.dz = true; if (!m.material.defines || !("DITHER_FADE" in m.material.defines)) { m.material.defines = Object.assign({}, m.material.defines, { DITHER_FADE: "" }); m.material.alphaToCoverage = true; m.material.blending = THREE.NoBlending; m.material.needsUpdate = true; } }
+      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = dz ? true : isBlob(m) ? false : op > 0.5; m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
+        if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && (dz ? m.visible : op > 0.5);   // a dithered figure's shadow thins with it; a faded one leaves none
+        if (dz && m.castShadow) { if (!m.customDepthMaterial) m.customDepthMaterial = fadeDepth(); m.customDepthMaterial.opacity = op; shadows.dirty = true; }
         if ((m.visible !== was && cast) || m.castShadow !== cast) shadows.dirty = true; }   // late arrivals (fresh) always get their visibility set once: at opacity 0 with a goal of 0 nothing else would
     }
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, vw, vh);
