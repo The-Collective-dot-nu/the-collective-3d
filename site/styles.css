@@ -199,7 +199,7 @@ p, ul, h1, h2 { margin: 0; }
 .fw .sub { font-size: var(--fw-text); opacity: .78; }
 .fw .sub.sub--foot { font-size: var(--fw-note); }   /* Run and Change: the notes under the columns (no room for more) */
 .fw .k, .fw .ring { transition: opacity .45s ease; } .fw .k > * { transition: opacity .45s ease; }
-.fw.is-flying > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
+.fw.is-blur > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
 .fw text { font-family: var(--font-sans); fill: var(--color-text); }
 .fw .lab { font-family: var(--font-sans); font-size: var(--fw-text); font-weight: 500; }   /* Plan, Blueprint, Means, Run, Change and Orchestration: one size */
 .fw, .beat--top { --fw-big: min(64vh, 82vw); }   /* the framework's width while it builds (its height is .875 of it) */
@@ -267,9 +267,9 @@ p, ul, h1, h2 { margin: 0; }
 .coll__mail:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; border-radius: 4px; }
 .coll__copy { font-size: var(--text-micro); color: var(--color-highlight); opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }   /* "Copy" on hover, "Copied" after a click */
 .coll__mail:hover .coll__copy, .coll__mail:focus-visible .coll__copy, .coll__mail.is-copied .coll__copy { opacity: 1; transform: none; }
-.meet { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); }
-.meet--fw { right: calc(var(--gutter) + 5.2rem); transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
-.meet--fw.is-alone { right: var(--gutter); }   /* on the About page it takes the place of About us */   /* The Framework: straight to the problems and the framework (Kai), left of About us */
+.menu { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); display: flex; gap: var(--space-2); }   /* Framework and About on one line, also on phones (Maarten) */
+.meet { transition: color .3s ease, background-color .3s ease, opacity .5s ease; }
+.meet:not(.meet--fw).is-hidden { display: none; }   /* on the About page Framework takes the place of About */
 .meet:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .meet.is-hidden { opacity: 0; pointer-events: none; }
 .is-loading .meet { opacity: 0; pointer-events: none; }
@@ -323,7 +323,7 @@ p, ul, h1, h2 { margin: 0; }
 /* framework build-up (Kai, option C): the new part's name big in the middle, then it shrinks into its place */
 .fw .fly { transform-origin: 320px 270px; opacity: 0; transform: scale(.94); transition: opacity .35s ease, transform .35s var(--ease-out); pointer-events: none; }
 .fw .fly.is-in { opacity: 1; transform: none; }
-.fw .fly.is-out { opacity: 0; transition: opacity .5s ease .1s, transform .55s var(--ease-in-out); }
+.fw .fly.is-out { opacity: 0; transition: opacity .35s ease; }
 .fw .fly__name, .fw .fly__sub, .fw .fly__line { font: 500 var(--fly-size)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text-muted); }   /* the build-up words: the size of "What holds it together" (--text-beat, set by story.js in the figure's units as --fly-size), grey with the key words white (Maarten) */
 .fw .fly__name, .fw .fly__hl { fill: var(--color-text); }
 
@@ -599,7 +599,6 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-3); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
-@media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet:not(.meet--fw) { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-hidden + .meet { top: var(--nav-top); } }   /* phones: the menu right-aligned, Our framework above About us with a small gap; About us moves up when Our framework is hidden (Maarten) */
 @media (min-width: 721px) {   /* the framework stop: with a part's panel open, the figure, its heading and the Backstage link move left only as far as needed, so the panel (right) never lies over it */
   :root { --fw-x: min(50%, calc(100% - var(--gutter) - var(--part-panel) - var(--space-6) - var(--problems-fw-size) * .28)); }
   .fw.is-side.has-focus, .problems.has-focus .problems__head--fw, .problems.has-focus .problems__hint--fw, .problems.has-focus .problems__door { left: var(--fw-x); }   /* only as far left as the panel needs (the frame is .56 of the figure's width): on a wide screen it stays put (Maarten) */
