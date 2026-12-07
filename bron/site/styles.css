@@ -82,9 +82,9 @@ p, ul, h1, h2 { margin: 0; }
 .beat[data-beat="question"] { bottom: 20vh; }   /* desktop: centred in the top 80%, so its middle sits at 2/5 of the screen (Maarten) */
 @media (max-width: 720px) { .beat[data-beat="question"] { bottom: 0; justify-content: flex-start; padding-top: 30vh; } }   /* phones: in the sky above the audience */   /* the question sits in the sky, above the stage and the audience (phones too) */
 .beat__title { font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
-.beat__lead, .beat__lines li { font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-text-muted); text-wrap: balance; }
-.beat__lead { margin-top: var(--space-2); }
-.beat__lines { list-style: none; padding: 0; display: grid; gap: var(--space-1); margin-top: var(--space-1); }
+.beat__lead, .beat__lines li { font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; color: var(--color-text-muted); text-wrap: balance; }   /* the line under a title: the title's size and weight, in the grey (Maarten) */
+.beat__lead { margin-top: 0; }
+.beat__lines { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 0; }
 .beat__lines li, .beat [data-late] { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .beat.is-on [data-late], .beat.is-on .beat__lines li.is-shown { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s var(--ease-out); }
 .beat__lines li:nth-child(4) { color: var(--color-text); font-style: normal; }
@@ -165,7 +165,7 @@ p, ul, h1, h2 { margin: 0; }
 .loader.is-in .loader__open i { transition-delay: .2s; }
 .loader.is-in .loader__pct { transition-delay: .45s; }
 .loader__open b { display: block; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text); }   /* the opening, centred both ways in the loader and after it: the same size and place as the beat */
-.loader__open i { display: block; margin-top: var(--space-2); font: 400 var(--text-lede)/1.35 var(--font-sans); text-wrap: balance; color: var(--color-text-muted); }
+.loader__open i { display: block; margin-top: 0; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text-muted); }
 .loader__pct { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); display: block; font: 400 var(--text-lede)/1.25 var(--font-sans); font-variant-numeric: lining-nums tabular-nums; color: var(--color-body); }   /* serif numbers, size of the line above it, colour of the panel body text */
 .is-loading .beat { visibility: hidden; }
 
