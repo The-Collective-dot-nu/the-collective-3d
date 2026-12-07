@@ -640,8 +640,8 @@ html:root { --gutter: var(--g-margin); }
 :root .compass { margin: 0 0 var(--space-2) var(--space-4); }   /* no glass edge to hang over: inside the text column */
 @media (max-width: 720px) { :root .compass { margin: 0 0 var(--space-2) var(--space-3); } }
 :root .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
-:root .panel__title { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-text); }
-:root .panel__cap { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
+:root .panel__title { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans);   /* the size of the story lines over the film (Maarten) */ letter-spacing: -.02em; color: var(--g-text); }
+:root .panel__cap { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
 :root .panel__title:has(+ .panel__cap:not([hidden])) { margin-bottom: 0; }
 :root .panel__body, :root .panel__rel { font: 400 13px/1.5 var(--font-sans); color: var(--g-muted); }
 :root .panel__relk { font: 500 13px/1.5 var(--font-sans); color: var(--g-text); }

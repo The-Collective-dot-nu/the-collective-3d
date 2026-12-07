@@ -15,7 +15,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
   - logo 10 px met ruime letterafstand, op één lijn met het menu;
   - menu Framework en About licht, ook op mobiel op één regel;
   - rechte hoeken op knoppen en panelen.
-- Kaarten: geen glas meer (het kompas blijft). De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
+- Kaarten: geen glas meer (het kompas blijft). Titel en ondertitel (wit en grijs) in dezelfde maat als de verhaalregels over de film. De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
 - Spelerbalk: geen glas, dunne lijnen van 1 px met 4 px tussenruimte, geen bolletje, dunne iconen. Het eerste en laatste icoon staan op de randen van de kaart erboven.
 - Sound on?: Yes en No elk in een klein recht vlak (Yes licht).
 - Diagram: precies zoals het was (vakken, wit kader en pijl, maten). Het wazige glas erachter heeft nu dezelfde ronde hoeken als de pijl.
