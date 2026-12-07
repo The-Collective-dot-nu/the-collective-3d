@@ -56,11 +56,11 @@ html.galerie { --gutter: var(--g-margin); }
 .galerie .sound__spk { fill: none; stroke: currentColor; }
 .galerie .timeline__label { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; color: var(--g-muted); font: 400 12px/1.5 var(--font-sans); }
 
-/* Sound on? Yes / No as words */
+/* Sound on? Yes and No in a block each, as before, in the new style: square, soft fill, Yes light */
 .galerie .sound-ask p { font: 400 13px/1 var(--font-sans); color: var(--g-muted); }
-.galerie .sound-ask button { background: none; padding: 15px 8px; border-radius: 0; font: 400 13px/1 var(--font-sans); color: var(--g-dim); }
-.galerie .sound-ask button[data-sound-yes] { background: none; color: var(--g-text); }
-.galerie .sound-ask button:hover, .galerie .sound-ask button[data-sound-yes]:hover { background: none; color: var(--g-text); }
+.galerie .sound-ask button { padding: 10px 16px; border-radius: 0; font: 500 13px/1 var(--font-sans); color: var(--g-text); background: rgb(255 255 255 / .1); }
+.galerie .sound-ask button[data-sound-yes] { background: var(--g-text); color: #14100E; }
+.galerie .sound-ask button:hover { background: rgb(255 255 255 / .18); } .galerie .sound-ask button[data-sound-yes]:hover { background: #fff; }
 
 /* the framework: neutral fields on its blurred square, the frame and its arrow white */
 .galerie .fw .ring { fill: none; stroke: none; }   /* the frame is the arrow line (arc) */
