@@ -26,7 +26,7 @@
   --text-h3: 1.45rem; --text-h3-sm: 1.25rem;   /* card and drawer titles (phones the smaller) */
   --text-title: clamp(1.7rem, 3vw, 2.4rem);      /* page titles: Backstage, About */
   --text-beat: clamp(1.1rem, 1.45vw, 1.35rem); --leading-head: 1.2; --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; --leading-head: every heading line, white over grey, on the whole site (beats, cards, drawers, Backstage, About); the title in the cards' weight (500), the sub light (Maarten) */
-  --fw-text: 16px; --fw-note: 12px; --fw-fly: 56px; --fw-fly-sub: 24px; --fw-fly-line: 29px;   /* fly: the big name while the figure builds up */
+  --fw-text: 16px; --fw-note: 12px;
   --pic-text: 10px; --pic-text-sm: 8.5px;   /* the Backstage pictures, in their own units */   /* the framework figure, in its own units: every name and its sub one size; only the notes under Run and Change are smaller (no room) */
   /* space: a 4px scale; small steps for what belongs together, large for what is separate */
   --space-1: 4px;    /* icon and its text, a tight list */
@@ -324,10 +324,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw .fly { transform-origin: 320px 270px; opacity: 0; transform: scale(.94); transition: opacity .35s ease, transform .35s var(--ease-out); pointer-events: none; }
 .fw .fly.is-in { opacity: 1; transform: none; }
 .fw .fly.is-out { opacity: 0; transition: opacity .5s ease .1s, transform .55s var(--ease-in-out); }
-.fw .fly__name { font: 500 var(--fw-fly)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text); }
-.fw .fly__sub { font: 400 var(--fw-fly-sub)/1 var(--font-sans); fill: var(--color-text-muted); }   /* the same grey as the rest of the build-up sentences (Maarten) */
-.fw .fly__line { font: 500 var(--fw-fly-line)/1 var(--font-sans); letter-spacing: -.01em; fill: var(--color-text-muted); }   /* the build-up sentence: grey, its key words white (Maarten) */
-.fw .fly__hl { fill: var(--color-text); }
+.fw .fly__name, .fw .fly__sub, .fw .fly__line { font: 500 var(--fly-size)/1 var(--font-sans); letter-spacing: -.02em; fill: var(--color-text-muted); }   /* the build-up words: the size of "What holds it together" (--text-beat, set by story.js in the figure's units as --fly-size), grey with the key words white (Maarten) */
+.fw .fly__name, .fw .fly__hl { fill: var(--color-text); }
 
 /* ---- Backstage pass: a quiet link at the end of a side panel; teaser, password, then the full text ---- */
 .backstage__open { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--pad-btn); border-radius: var(--radius-btn); background: var(--btn-fill);

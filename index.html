@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="site/styles.css?v=8c8023d9">
+<link rel="stylesheet" href="site/styles.css?v=e2a073cd">
 </head>
 <body class="is-loading is-intro">
 <main class="stage" id="stage" aria-label="The Collective: when an organisation plays as one">
@@ -2220,6 +2220,7 @@
   }
   /* ---------- framework build-up: a new part's name appears big in the middle of the figure, then shrinks into its place and the part appears ---------- */
   let fwShown = new Set(), flyTimers = [];
+  const rootCSS = getComputedStyle(document.documentElement), LEADING_HEAD = parseFloat(rootCSS.getPropertyValue("--leading-head")) || 1.2, SPACE_1 = parseFloat(rootCSS.getPropertyValue("--space-1")) || 4;   // read once
   const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
     p: ["*Plan*, the *piece*", "we choose to play."],
     b: ["*Blueprint*, the *score*", "every section can play."],
@@ -2229,9 +2230,11 @@
   function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
   function flyIn(g, done) {
     const k0 = g.dataset.k, sent = FLY_SENT[k0], [name, sub] = FLY_NAME[k0], f = document.createElementNS("http://www.w3.org/2000/svg", "g"); f.setAttribute("class", "fly");
-    if (sent) { const LH = 37, y0 = 270 - (sent.length - 1) * LH / 2 + 10;   // the lines centred on the figure
+    const u = 640 / fwEl.getBoundingClientRect().width, beatPx = parseFloat(getComputedStyle(beats.fw.querySelector(".beat__title")).fontSize), fs = beatPx * u, LH = fs * LEADING_HEAD, gap = SPACE_1 * u;   // the size of "What holds it together" in the figure's own units (once per part, not per frame)
+    f.style.setProperty("--fly-size", fs.toFixed(2) + "px");
+    if (sent) { const y0 = 270 - (sent.length - 1) * LH / 2 + fs * 0.35;   // the lines centred on the figure
       f.innerHTML = sent.map((l, j) => `<text class="fly__line" x="320" y="${y0 + j * LH}" text-anchor="middle">${l.split(/(\*[^*]+\*)/).filter(Boolean).map(w => w[0] === "*" ? `<tspan class="fly__hl">${w.slice(1, -1)}</tspan>` : w).join("")}</text>`).join(""); }
-    else f.innerHTML = `<text class="fly__name" x="320" y="262" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="300" text-anchor="middle">${sub}</text>`;
+    else { const y = 270 - (LH + gap) / 2 + fs * 0.35; f.innerHTML = `<text class="fly__name" x="320" y="${y.toFixed(1)}" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="${(y + LH + gap).toFixed(1)}" text-anchor="middle">${sub}</text>`; }   // Run and Change: name white over its sub grey, as the beat
     fwEl.appendChild(f); fwEl.classList.add("is-flying");   // the rest dims and blurs while the name stands big (Kai: option C)
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
