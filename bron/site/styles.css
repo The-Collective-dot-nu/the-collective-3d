@@ -393,7 +393,7 @@ p, ul, h1, h2 { margin: 0; }
 .inst__detail { margin-top: var(--space-4); min-height: 2.6rem; }
 .inst__hint { margin: 0; font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-text-muted); }
 .inst__name { margin: 0 0 var(--space-1); font: 500 var(--text-h4)/1.2 var(--font-sans); letter-spacing: -.02em; }
-.inst__deep .drawer__text { margin-top: var(--space-2); color: var(--color-text); }
+.inst__deep .drawer__text { margin-top: var(--space-2); }
 @media (prefers-reduced-motion: reduce) { .inst__score .lnk.go, .inst__score .flow__line { animation: none; } }
 /* the Blueprint picture (Maarten): domains across, value streams down, capabilities over them; a card unfolds what a capability runs on */
 .score { position: relative; }
@@ -494,8 +494,8 @@ p, ul, h1, h2 { margin: 0; }
 .door .inst__detail { min-height: 0; }
 .door__teaser { position: relative; margin-top: 0; max-height: calc(var(--leading-body) * 1em * 4); overflow: hidden; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }   /* one paragraph: what the method is, running on into the pass text, always fading out (Maarten) */
 .door__teaser.is-open { max-height: none; -webkit-mask-image: none; mask-image: none; }
-.door__teaser .drawer__text, .door__about { color: var(--color-text); }
-.door__peek { color: var(--color-body); user-select: none; }
+.door__peek { user-select: none; }   /* running text in the body colour, like everywhere else (Maarten) */
+.door__key { font-weight: 600; color: var(--color-text); }   /* the parts' names in the text */
 .door__teaser + .lockline { margin-top: var(--space-2); }
 .lockline { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .55em; margin-top: var(--space-5); font: 400 var(--text-ui)/1.3 var(--font-sans); color: var(--color-text-muted); }
 .lockline span { text-decoration: underline; text-decoration-color: var(--color-line-soft); text-underline-offset: 4px; }
