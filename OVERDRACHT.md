@@ -6,19 +6,48 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.17 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Kaarten: titel en ondertitel in dezelfde maat als de verhaalregels over de film. Het kompas is iets kleiner (52 px, telefoon 36 px).
+- Grijs: de eyebrow, de ondertitels en de lopende tekst zijn weer net zo licht als vóór de nieuwe stijl (wit op 72 %).
+- Diagram zonder ronde hoeken: de vakken, het kader, het wazige glas erachter en het kompas zijn recht.
+- Menu: bij het wisselen tussen Framework en About vervaagt About en glijdt Framework in één vloeiende beweging (0,7 s) naar zijn nieuwe plek.
+
+**Waarom**
+- Fijnslijpen van de galerie-stijl na v1.16 (Maarten): rustiger, beter leesbaar, één lijn in de hoeken.
+
+**Hoe bekijk je het**
+- Live op https://thecollective.nu/ (ververs hard). Kijk naar een kaart (Blueprint), Our framework en het wisselen naar About en terug; op desktop en telefoon.
+
+**Wat is nog open**
+- Op verzoek van Maarten direct op `main` gezet, zonder review vooraf. Kai: kijk het alsnog na.
+- De oude regels boven de galerie-laag in `bron/site/styles.css` moeten nog worden opgeruimd.
+- Nog niet gedaan uit de stijlopdracht:
+  - lijst van drie regels;
+  - "Let's talk →" als onderstreepte link;
+  - portretten in grijstinten en een footer;
+  - het lettertype op het programmabord.
+- Tags `v1.13`, `v1.14` en `v1.15` op `main` ontbreken nog.
+
+**Volgende stap voor de ander**
+- Kai: bekijk de live site; opmerkingen in een nieuwe branch of een bericht aan Maarten.
+
+---
+
 ## v1.16 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
 - Nieuwe stijl voor de laag boven de film ("galerie"):
   - letter Instrument Sans (400 en 500, was Inter);
-  - koppen in twee tinten (wit en licht grijs, het grijs van vóór de nieuwe stijl), lopende tekst 12–13 px in hetzelfde grijs;
+  - koppen in twee tinten (wit en grijs), lopende tekst 12–13 px grijs;
   - logo 10 px met ruime letterafstand, op één lijn met het menu;
-  - menu Framework en About licht, ook op mobiel op één regel; bij het wisselen (About-pagina, Our framework) vervaagt het ene woord en glijdt het andere in één vloeiende beweging opzij (0,7 s);
+  - menu Framework en About licht, ook op mobiel op één regel;
   - rechte hoeken op knoppen en panelen.
-- Kaarten: geen glas meer (het kompas blijft, iets kleiner: 52 px, telefoon 36 px). Titel en ondertitel (wit en grijs) in dezelfde maat als de verhaalregels over de film. De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
+- Kaarten: geen glas meer (het kompas blijft). De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
 - Spelerbalk: geen glas, dunne lijnen van 1 px met 4 px tussenruimte, geen bolletje, dunne iconen. Het eerste en laatste icoon staan op de randen van de kaart erboven.
 - Sound on?: Yes en No elk in een klein recht vlak (Yes licht).
-- Diagram: zoals het was (vakken, wit kader en pijl, maten), maar zonder ronde hoeken: de vakken, het kader, het wazige glas erachter en het kompas in de kaarten zijn recht.
+- Diagram: precies zoals het was (vakken, wit kader en pijl, maten). Het wazige glas erachter heeft nu dezelfde ronde hoeken als de pijl.
 - About en Backstage houden hun wazige glas, zodat alles leesbaar blijft. De balk van Backstage staat op dezelfde hoogte als het menu.
 - Bord bij Plan: de rechterpoot stond in de helling en was niet te zien. Het bord staat nu op de hoogte van zijn hoogste voet.
 - Opbouw van het diagram: de zin krimpt en vervaagt weer naar het label van zijn vak, zoals het was. Het vervagen erachter glijdt nu (0,3 s) in plaats van te springen.
