@@ -2072,7 +2072,7 @@
   let FW_R = 0;   // the frame's corner as a share of its width: the glass behind it gets the same round corners as the arrow
   { // the framework figure (Maarten, Dec 2026; was the round B2): a square frame for Orchestration with its arrow, three bands, two columns that rise above them with their names inside
     const CX = 320, CY = 262;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
-    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 8, FR = 12;   // P: one margin all round inside the frame; the bands end where Change ends
+    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 0, FR = 0;   // P: one margin all round inside the frame; the bands end where Change ends; square corners on the parts and the frame (Maarten, Dec 2026; were 8 and 12), so the compass and the glass behind are square too
     const H = 2 * P + HH + 3 * BH + 2 * BG, T = CY - H / 2, B = T + H, Lf = CX - H / 2, Rf = CX + H / 2;   // a square
     const bandL = Lf + P, bandR = Rf - P, colTop = T + P, bandTop = colTop + HH;
     const box = (x, y, w, h) => `<rect class="part" x="${x}" y="${y}" width="${w}" height="${h}" rx="${RX}"/>`;
