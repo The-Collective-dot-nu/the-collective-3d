@@ -610,7 +610,7 @@ p, ul, h1, h2 { margin: 0; }
    One layer over the rules above (:root raises it above them); the 3D scene, the story and the words are untouched. ===== */
 html:root {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --g-text: #EDEDEB; --g-muted: #A3A3A0; --g-dim: #8C8C8A; --g-line: rgb(255 255 255 / .12); --g-red: #C8322B;
+  --g-text: #EDEDEB; --g-muted: rgb(var(--rgb-paper) / .72); --g-dim: rgb(var(--rgb-paper) / .72);   /* the greys as before the gallery look (Maarten): lighter than #A3A3A0 / #8C8C8A */ --g-line: rgb(255 255 255 / .12); --g-red: #C8322B;
   --color-text: var(--g-text); --color-text-muted: var(--g-dim); --color-body: var(--g-muted); --color-highlight: var(--g-text);
   --text-body: .8125rem; --leading-body: 1.5; --text-ui: .75rem;
   --radius-btn: 0; --radius-glass: 0;

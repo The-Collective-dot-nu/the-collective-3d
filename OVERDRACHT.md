@@ -11,7 +11,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 **Wat is veranderd**
 - Nieuwe stijl voor de laag boven de film ("galerie"):
   - letter Instrument Sans (400 en 500, was Inter);
-  - koppen in twee tinten (wit en grijs), lopende tekst 12–13 px grijs;
+  - koppen in twee tinten (wit en licht grijs, het grijs van vóór de nieuwe stijl), lopende tekst 12–13 px in hetzelfde grijs;
   - logo 10 px met ruime letterafstand, op één lijn met het menu;
   - menu Framework en About licht, ook op mobiel op één regel;
   - rechte hoeken op knoppen en panelen.
