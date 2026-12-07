@@ -6,6 +6,31 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.12 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Framework-pagina (telefoon): de subtitel "Open a part to see what it does." schuift nu mee met de kop en het diagram als je een onderdeel opent of sluit.
+- Opening: "Sound on?" staat op de telefoon lager, onderaan, zodat er meer ruimte is tussen de vraag en het orkest. De pijl naar beneden komt pas na je antwoord (Yes of No), op de plek van de vraag. Scroll je zonder te antwoorden, dan verdwijnt de vraag (hij lag anders over de spelerbalk); de geluidsknop in de balk blijft.
+- Backstage, rechterkolom: geen titel meer boven de uitleg van een onderdeel. De tekst vervaagt na een paar regels, met een slotlink "How we work on it with you" eronder (opent het Backstage pass-venster). De namen van de onderdelen (Plan, Blueprint, Means, ...) staan vet en wit. Run and Change is één alinea.
+- Backstage: alle lopende tekst in de body-kleur (grijs); een deel stond nog wit.
+- Telefoon: bij Means, Run en Change zoomt de camera verder in (muzikanten, kassa, repetitie).
+
+**Waarom**
+- Rustiger opening op de telefoon, één kleurgebruik in Backstage, en de diepere uitleg hoort achter de pass.
+
+**Hoe bekijk je het**
+- Branch `maarten/visueel-2`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/visueel-2/index.html (ververs hard).
+- Op de telefoon: de opening (Sound on?, dan de pijl), Means, Run & Change, en de framework-pagina (open een onderdeel). Op desktop: Backstage, tabs Plan en Run and Change.
+
+**Wat is nog open**
+- Tekst van de slotlink ("How we work on it with you") bevestigen.
+- Na de merge: tag v1.12.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.11 – 6 december 2026 – Maarten
 
 **Wat is veranderd**
