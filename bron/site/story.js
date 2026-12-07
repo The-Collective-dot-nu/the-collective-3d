@@ -133,6 +133,16 @@
   /* ---------- focus: tag every mesh by what it belongs to, then fade what is not in the scene's focus ---------- */
   const meshes = []; let selected = null;   // the people loader adds its meshes here
   const FALLEN = 0.05, FADE_OUT = 0.45;   // seconds for a full fade out (0.18 made a whole orchestra blink away in two frames: a flash, Maarten)
+  // Fading without see-through: a fading figure is drawn solid and writes depth; its opacity becomes the share of the film target's samples it covers
+  // (alpha to coverage: the multisampled scene resolves it into a soft fade per pixel, a touch of noise hides the few steps), and its shadow thins out
+  // in a fine scatter. Half-transparent people showed their insides and the stage through themselves, and their shadows vanished in one frame:
+  // the glitch and flash in every transition (Maarten). DITHER_FADE is set per material by the focus loop.
+  THREE.ShaderChunk.dithering_pars_fragment += "\n float fadeNoise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }";
+  THREE.ShaderChunk.dithering_fragment += "\n #ifdef DITHER_FADE\n if (opacity < 0.999) gl_FragColor.a = clamp(gl_FragColor.a + (fadeNoise(gl_FragCoord.xy) - 0.5) * 0.25, 0.0, 1.0);\n #endif";
+  const fadeDepth = () => { const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });   // the shadow of a dithered figure: the same share of it left out
+    d.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("void main() {", "float fadeNoise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }\nvoid main() {\n if (opacity < 0.999 && opacity <= fadeNoise(gl_FragCoord.xy)) discard;"); };
+    d.customProgramCacheKey = () => "fadeDepth"; return d; };
+  const isBlob = m => m.material.isMeshBasicMaterial && !!m.material.alphaMap;   // contact shadows: really translucent, they keep blending
   function tagsOf(o) {
     const t = {};
     for (let n = o; n; n = n.parent) {
@@ -1021,8 +1031,11 @@
         else if (anim && gS > gF) op = m.material.opacity;                                                      // appearing in view: wait until out of view or arrived
         else if (anim && gS < gF) op = lerp(gF, gS, smoother(clamp(anim.k * 2, 0, 1))); }                       // leaving in view: gone in the first half of the flight, while the camera moves fastest
       if (Math.abs(goal - op) < 0.002) { op = goal; m.userData.fadeIn = false; }   // land exactly on the goal; the old "skip steps under 0.0005" could stall a fade at 0.054, just above the cut-off, leaving people "visible" at 5 % and casting full shadows
-      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = op > (t.env ? 0.5 : FALLEN); m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
-        if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && op > 0.5;   // a faded figure leaves no shadow behind
+      const dz = !t.env && !isBlob(m);   // everything that comes and goes fades dithered (see DITHER_FADE)
+      if (dz && !m.userData.dz) { m.userData.dz = true; if (!m.material.defines || !("DITHER_FADE" in m.material.defines)) { m.material.defines = Object.assign({}, m.material.defines, { DITHER_FADE: "" }); m.material.alphaToCoverage = true; m.material.blending = THREE.NoBlending; m.material.needsUpdate = true; } }
+      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = dz ? true : isBlob(m) ? false : op > 0.5; m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
+        if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && (dz ? m.visible : op > 0.5);   // a dithered figure's shadow thins with it; a faded one leaves none
+        if (dz && m.castShadow) { if (!m.customDepthMaterial) m.customDepthMaterial = fadeDepth(); m.customDepthMaterial.opacity = op; shadows.dirty = true; }
         if ((m.visible !== was && cast) || m.castShadow !== cast) shadows.dirty = true; }   // late arrivals (fresh) always get their visibility set once: at opacity 0 with a goal of 0 nothing else would
     }
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, vw, vh);

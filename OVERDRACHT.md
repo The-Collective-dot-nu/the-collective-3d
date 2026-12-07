@@ -16,7 +16,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 - Our framework: de titel en de subregel hebben dezelfde grootte en afstand tot het diagram als "What holds it together", op desktop en mobiel.
 - Opbouw van het diagram: de zinnen bij Plan, Blueprint, Means en Orchestration, en de naam en subregel bij Run en Change, zijn even groot als de titel erboven. De zin bij Means staat op drie regels.
 - Blueprint op mobiel: "The score on every stand" is iets meer ingezoomd.
-- Overgang naar Blueprint: de musici verdwijnen niet meer in één flits. Ze faden in 0,45 s uit (was 0,18 s), zonder dat je hun binnenkant ziet.
+- Overgangen: musici, publiek en andere figuren glitchen of flitsen niet meer. Een figuur die fadet, wordt nu dicht getekend en bedekt een deel van de beeldpunten (alpha to coverage op de multisample-buffer). Je ziet dus geen binnenkant en het podium schijnt er niet doorheen. Hun schaduw dunt mee uit in plaats van in één keer te verdwijnen. Uitfaden duurt 0,45 s (was 0,18 s).
 
 **Waarom**
 - Rustiger en eleganter: één typografie voor alle tekst bij het diagram, en geen knipperend beeld bij de camerabeweging.
@@ -26,7 +26,8 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 - Bekijk de opening (pijl), It isn't, de opbouw van het framework, Our framework, en de stap van Plan naar Blueprint (ook op de telefoon).
 
 **Wat is nog open**
-- Bij het uitfaden verdwijnen de schaduwen van de musici nog in één keer (halverwege de fade). Zachter kan alleen met een andere schaduwtechniek.
+- Op telefoons (2 samples in plaats van 4) heeft een figuur halverwege de fade een fijn ruitpatroon; op een echt scherm is dat heel klein. Testen op een echte telefoon.
+- `compare.py` en `perf.py` zijn niet gedraaid na de nieuwe fade.
 - Op mobiel raakt "Our framework" de onderrand van het podium.
 - Backstage, plaatje Run and Change: omlijnde vakjes, hoofdletters en een pil; dat gaat tegen de stijlregels in.
 - Tag `v1.13` op `main` ontbreekt nog.
