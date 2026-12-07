@@ -258,7 +258,7 @@
   const BACKSTAGE = { label: "Backstage", pass: "Backstage pass", passOn: "Pass active", passIn: "You’re in. Every text behind the pass is open, for this visit.",
     lock: "How each method works in the framework, and how we would tackle each problem with you, step by step.", prompt: "Password", unlock: "Let me in", wrong: "That is not the pass. Try again.", nocrypto: "The backstage pass only works on the secure (https) address.",
     ask: "No pass yet?", askLink: "Ask for one", askSubject: "Backstage pass",
-    lockMethod: "How it works in the framework", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
+    lockMethod: "How it works in the framework", lockPart: "How we work on it with you", lockProblem: "How we would tackle this", url: "__BACKSTAGE__" };
 
   const LABELS = {   // headings inside the side panels and the Backstage page
     wrong: "Where it goes wrong", solve: "How the framework solves it",

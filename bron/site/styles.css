@@ -232,7 +232,7 @@ p, ul, h1, h2 { margin: 0; }
   .fw.is-side { left: 50%; transform: translate(-50%, calc(-50% - var(--problems-scroll, 0px))); }   /* phones: the framework scrolls with the list below it */
   .fw.is-side.is-scrolling { transition: opacity .7s ease, visibility 0s; }   /* follows the finger directly while scrolling */
   :root { --problems-head: var(--text-h3-sm); }
-  .problems__head--fw, .problems__hint--fw, .problems .problems__door { transition: top 1s var(--ease-in-out), opacity .8s ease; }   /* with the figure when a part opens (has-part) */
+  .problems__head--fw, .problems .problems__door { transition: top 1s var(--ease-in-out), opacity .8s ease; }   /* with the figure when a part opens (has-part) */
   .problems__head--fw { left: 50%; }   /* inside the scrolling list: it scrolls along by itself (the extra shift moved it twice as fast as the figure) */
 }
 
@@ -355,7 +355,7 @@ p, ul, h1, h2 { margin: 0; }
 .sound-ask button { all: unset; cursor: pointer; padding: var(--pad-btn); border-radius: var(--radius-btn); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-text); background: var(--btn-fill); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 .sound-ask button[data-sound-yes] { background: var(--color-text); color: var(--palette-shadow); }
 .sound-ask button:hover { background: var(--btn-fill-hover); } .sound-ask button[data-sound-yes]:hover { background: var(--color-highlight); } .sound-ask button:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
-@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: calc(var(--timeline-offset) + 52px); } .sound-ask.is-on { transform: translate(-50%, 0); } }
+@media (max-width: 720px) { .sound-ask { left: 50%; right: auto; transform: translate(-50%, 8px); bottom: var(--timeline-offset); } .sound-ask.is-on { transform: translate(-50%, 0); } }
 
 /* ---- the instruments per part (Kai): in a part's panel on the problems stop; a small picture and the methods light each other; the deeper text sits behind the Backstage pass ---- */
 .inst__lead { margin: 0; font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-highlight); }
@@ -393,7 +393,7 @@ p, ul, h1, h2 { margin: 0; }
 .inst__detail { margin-top: var(--space-4); min-height: 2.6rem; }
 .inst__hint { margin: 0; font: 400 var(--text-lede)/1.35 var(--font-sans); color: var(--color-text-muted); }
 .inst__name { margin: 0 0 var(--space-1); font: 500 var(--text-h4)/1.2 var(--font-sans); letter-spacing: -.02em; }
-.inst__deep .drawer__text { margin-top: var(--space-2); color: var(--color-text); }
+.inst__deep .drawer__text { margin-top: var(--space-2); }
 @media (prefers-reduced-motion: reduce) { .inst__score .lnk.go, .inst__score .flow__line { animation: none; } }
 /* the Blueprint picture (Maarten): domains across, value streams down, capabilities over them; a card unfolds what a capability runs on */
 .score { position: relative; }
@@ -494,8 +494,8 @@ p, ul, h1, h2 { margin: 0; }
 .door .inst__detail { min-height: 0; }
 .door__teaser { position: relative; margin-top: 0; max-height: calc(var(--leading-body) * 1em * 4); overflow: hidden; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }   /* one paragraph: what the method is, running on into the pass text, always fading out (Maarten) */
 .door__teaser.is-open { max-height: none; -webkit-mask-image: none; mask-image: none; }
-.door__teaser .drawer__text, .door__about { color: var(--color-text); }
-.door__peek { color: var(--color-body); user-select: none; }
+.door__peek { user-select: none; }   /* running text in the body colour, like everywhere else (Maarten) */
+.door__key { font-weight: 600; color: var(--color-text); }   /* the parts' names in the text */
 .door__teaser + .lockline { margin-top: var(--space-2); }
 .lockline { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .55em; margin-top: var(--space-5); font: 400 var(--text-ui)/1.3 var(--font-sans); color: var(--color-text-muted); }
 .lockline span { text-decoration: underline; text-decoration-color: var(--color-line-soft); text-underline-offset: 4px; }
@@ -557,7 +557,7 @@ p, ul, h1, h2 { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .panel .step-in { animation: none; } .veil, .veil.is-on { transition: none; } }
 /* the call to action on the problems stop (Kai): one quiet line under each heading; the first time, one card and one part light up briefly */
 .problems__hint { margin: calc(var(--space-1) - var(--space-2)) 0 calc(var(--problems-hint) - 1.15rem); font: 400 var(--text-lede)/1.2 var(--font-sans);   /* right under its heading: space-1 (the list's own gap taken off) */ color: var(--color-text-muted); text-shadow: var(--shadow-text); }
-.problems__hint--fw { position: absolute; left: 50%; top: calc(var(--problems-top) + var(--problems-head) * 1.15 + var(--space-1));   /* right under its heading */ transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: opacity .8s ease .6s; }
+.problems__hint--fw { position: absolute; left: 50%; top: calc(var(--problems-top) + var(--problems-head) * 1.15 + var(--space-1));   /* right under its heading */ transform: translateX(-50%); white-space: nowrap; margin: 0; opacity: 0; transition: top 1s var(--ease-in-out), opacity .8s ease .6s; }   /* top: with the figure when a part opens (phones, has-part) */
 .problems.is-on .problems__hint--fw { opacity: 1; }
 @media (max-width: 720px) { .problems__hint--fw { left: 50%; } }
 /* About us: the two of us (Kai), small round portraits in black and white with a name and one line, as on the slide */
@@ -590,7 +590,7 @@ p, ul, h1, h2 { margin: 0; }
 @keyframes cue-drift { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 .scroll-cue:hover { color: var(--color-highlight); } .scroll-cue:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .scroll-cue.is-on svg { animation: none; } }
-@media (max-width: 720px) { .scroll-cue { bottom: var(--timeline-offset); } }   /* phones: Sound on? sits centred above, the arrow below it */
+@media (max-width: 720px) { .scroll-cue { bottom: var(--timeline-offset); } }   /* phones: the arrow takes the place of Sound on? once it is answered */
 /* links (Maarten): text in the body size (as How it connects) with a small square arrow, no button; grey, white on hover */
 .panel__back, .backstage__open, .coll__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2);
   font: 500 var(--text-body)/1.4 var(--font-sans); color: var(--color-text-muted); text-decoration: none; transition: color var(--dur-fast) ease; }
