@@ -73,7 +73,7 @@
   const FW_CAM = NARROW ? K([0, 27, 25], [0, 0, -1.5], 40) : K([0, 27, 25], [0, 1.8, -3.4], 40);   // the framework build-up (f0-f6); desktop aims a little higher, so the stage sits lower and the title over the figure stands on dark ground (Maarten)
   const CAM2 = NARROW ? frame(orchBox, V(0, 0.62, 1), 40, 0.84) : K([0, 3.2, 25], [0, 2.4, -4], 38);   // the closer view of frame 2, reused by Blueprint, Means and the dimensions; phones look down a little more, so the orchestra fills the width instead of a thin strip
   const AP = (c, h, fit = 0.5, near) => NARROW ? abovePanel({ pos: c.pos.clone(), target: c.target.clone(), fov: c.fov }, h, fit, near) : c;   // phones: the scene of a part above its card (h: the card's height once built, Maarten)
-  const CAM2_BP = AP(CAM2, 260, 0.6), CAM2_M = AP(CAM2, 300, 0.35, 0.6), CAM2_D = AP(CAM2, 270, 0.38, 0.6);   // Means and Run closer on the orchestra (Maarten, twice)   // one object per part, so its steps share the camera
+  const CAM2_BP = AP(CAM2, 260, 0.45), CAM2_M = AP(CAM2, 300, 0.35, 0.6), CAM2_D = AP(CAM2, 270, 0.38, 0.6);   // Means and Run closer on the orchestra (Maarten, twice)   // one object per part, so its steps share the camera
   const oneByOne = (t, s, t0 = 0.6, step = 0.8) => { const i = Math.floor((s - t0) / step); return t.env || t.conductor || i < 0 || i > 3 || t.section === SECT[i] || (i === 0 && (t.section === "Harp" || t.section === "Piano")); };   // the whole orchestra first, then section by section (harp and piano with the strings), then all again: never the conductor alone
   const condStandBox = box(lessen.getObjectByName("Dirigent (partituur)"));
   const FW_STEP = 2;   // f4 (Orchestration) holds 3.4 s: its name flies in (1.5 s), then the arrow goes round once (1.7 s) before Run appears (Kai)
@@ -132,7 +132,7 @@
 
   /* ---------- focus: tag every mesh by what it belongs to, then fade what is not in the scene's focus ---------- */
   const meshes = []; let selected = null;   // the people loader adds its meshes here
-  const FALLEN = 0.05, FADE_OUT = 0.18;   // seconds for a full fade out
+  const FALLEN = 0.05, FADE_OUT = 0.45;   // seconds for a full fade out (0.18 made a whole orchestra blink away in two frames: a flash, Maarten)
   function tagsOf(o) {
     const t = {};
     for (let n = o; n; n = n.parent) {
@@ -355,7 +355,7 @@
   const FLY_SENT = {   // the build-up (Maarten): a short sentence per part instead of its name; *word* stands in white, the rest grey
     p: ["*Plan*, the *piece*", "we choose to play."],
     b: ["*Blueprint*, the *score*", "every section can play."],
-    m: ["*Means*, the people,", "instruments and budget", "to play as an", "*orchestra*."],
+    m: ["*Means*, the people,", "instruments and budget", "to play as an *orchestra*."],
     o: ["*Orchestration*,", "keeping everything", "in time, as a", "*conductor*."] };   // short (Maarten, 5 Dec 2026)
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
   function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
@@ -1021,7 +1021,7 @@
         else if (anim && gS > gF) op = m.material.opacity;                                                      // appearing in view: wait until out of view or arrived
         else if (anim && gS < gF) op = lerp(gF, gS, smoother(clamp(anim.k * 2, 0, 1))); }                       // leaving in view: gone in the first half of the flight, while the camera moves fastest
       if (Math.abs(goal - op) < 0.002) { op = goal; m.userData.fadeIn = false; }   // land exactly on the goal; the old "skip steps under 0.0005" could stall a fade at 0.054, just above the cut-off, leaving people "visible" at 5 % and casting full shadows
-      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = op > 0.5; m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
+      if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = op > (t.env ? 0.5 : FALLEN); m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
         if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && op > 0.5;   // a faded figure leaves no shadow behind
         if ((m.visible !== was && cast) || m.castShadow !== cast) shadows.dirty = true; }   // late arrivals (fresh) always get their visibility set once: at opacity 0 with a goal of 0 nothing else would
     }

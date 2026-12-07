@@ -6,6 +6,36 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.14 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Titels over de film: iets kleiner en dichter op elkaar. Alle koppen op de site (beats, kaarten, zijpanelen, Backstage, About, "Our framework") hebben nu één regelafstand (`--leading-head`, 1,2).
+- Opening op desktop: de pijl naar beneden verschijnt meteen samen met "Sound on?".
+- It isn't: het blok met regels staat iets lager, onder de duinlijn.
+- What holds it together: de titel staat vlak boven het diagram, op 40 px (`--fw-gap`). De camera kijkt op desktop iets hoger, zodat de tekst op donkere grond staat.
+- Our framework: de titel en de subregel hebben dezelfde grootte en afstand tot het diagram als "What holds it together", op desktop en mobiel.
+- Opbouw van het diagram: de zinnen bij Plan, Blueprint, Means en Orchestration, en de naam en subregel bij Run en Change, zijn even groot als de titel erboven. De zin bij Means staat op drie regels.
+- Blueprint op mobiel: "The score on every stand" is iets meer ingezoomd.
+- Overgang naar Blueprint: de musici verdwijnen niet meer in één flits. Ze faden in 0,45 s uit (was 0,18 s), zonder dat je hun binnenkant ziet.
+
+**Waarom**
+- Rustiger en eleganter: één typografie voor alle tekst bij het diagram, en geen knipperend beeld bij de camerabeweging.
+
+**Hoe bekijk je het**
+- Branch `maarten/visueel-4`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/visueel-4/index.html (ververs hard).
+- Bekijk de opening (pijl), It isn't, de opbouw van het framework, Our framework, en de stap van Plan naar Blueprint (ook op de telefoon).
+
+**Wat is nog open**
+- Bij het uitfaden verdwijnen de schaduwen van de musici nog in één keer (halverwege de fade). Zachter kan alleen met een andere schaduwtechniek.
+- Op mobiel raakt "Our framework" de onderrand van het podium.
+- Backstage, plaatje Run and Change: omlijnde vakjes, hoofdletters en een pil; dat gaat tegen de stijlregels in.
+- Tag `v1.13` op `main` ontbreekt nog.
+
+**Volgende stap voor de ander**
+- Kai: bekijk de voorbeeldlink en review de pull request. Bij akkoord samenvoegen en `main` taggen als `v1.14`.
+
+---
+
 ## v1.13 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
