@@ -8,6 +8,7 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
   const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  const MENU_GLIDE = 700;   // ms: Framework gliding aside when About comes or goes; the same as About's fade (the opacity transition of .meet in styles.css)
   const box = o => new THREE.Box3().setFromObject(o);
   function frame(b, from, fov, k = 1, lift = 0) {   // look at a box from a direction, close enough to fill the view
     const c = b.getCenter(V(0, 0, 0)), r = b.getSize(V(0, 0, 0)).length() / 2; c.y += lift;
@@ -201,7 +202,7 @@
   let FW_R = 0;   // the frame's corner as a share of its width: the glass behind it gets the same round corners as the arrow
   { // the framework figure (Maarten, Dec 2026; was the round B2): a square frame for Orchestration with its arrow, three bands, two columns that rise above them with their names inside
     const CX = 320, CY = 262;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
-    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 8, FR = 12;   // P: one margin all round inside the frame; the bands end where Change ends
+    const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 0, FR = 0;   // P: one margin all round inside the frame; the bands end where Change ends; square corners on the parts and the frame (Maarten, Dec 2026; were 8 and 12), so the compass and the glass behind are square too
     const H = 2 * P + HH + 3 * BH + 2 * BG, T = CY - H / 2, B = T + H, Lf = CX - H / 2, Rf = CX + H / 2;   // a square
     const bandL = Lf + P, bandR = Rf - P, colTop = T + P, bandTop = colTop + HH;
     const box = (x, y, w, h) => `<rect class="part" x="${x}" y="${y}" width="${w}" height="${h}" rx="${RX}"/>`;
@@ -304,7 +305,10 @@
     fwEl.classList.toggle("is-on", !!S.fw); fwEl.classList.toggle("is-side", S.fw === "side"); fwEl.classList.toggle("is-coll", S.fw === "coll");
     if (!S.coll) meetFrom = null;   // leaving the About page in any way forgets where the button was pressed
     collEl.classList.toggle("is-on", !!S.coll); collEl.classList.toggle("is-overlay", !!S.coll && meetFrom !== null);   // opened with the button: a page over the story, with a cross
-    meetBtn.classList.toggle("is-hidden", !!S.coll); fwBtn.classList.toggle("is-hidden", !!S.problems);   // The Framework hides where it leads
+    if (meetBtn.classList.contains("is-hidden") !== !!S.coll) {   // About comes or goes: Framework glides to its new place in one move while About fades (Maarten: one smooth motion)
+      const x0 = fwBtn.getBoundingClientRect().left; meetBtn.classList.toggle("is-hidden", !!S.coll); const dx = x0 - fwBtn.getBoundingClientRect().left;
+      if (dx && !reduceMQ.matches) fwBtn.animate([{ transform: `translateX(${dx.toFixed(1)}px)` }, { transform: "none" }], { duration: MENU_GLIDE, easing: "cubic-bezier(.45, 0, .25, 1)" }); }
+    fwBtn.classList.toggle("is-hidden", !!S.problems);   // The Framework hides where it leads
     const fresh = S.fw === "big" && !reduceMQ.matches ? [...(S.show || "")].filter(k => !fwShown.has(k)) : [];
     flyClear(); fwShown = new Set(S.fw ? S.show || "" : "");
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);

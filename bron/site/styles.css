@@ -610,7 +610,7 @@ p, ul, h1, h2 { margin: 0; }
    One layer over the rules above (:root raises it above them); the 3D scene, the story and the words are untouched. ===== */
 html:root {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --g-text: #EDEDEB; --g-muted: #A3A3A0; --g-dim: #8C8C8A; --g-line: rgb(255 255 255 / .12); --g-red: #C8322B;
+  --g-text: #EDEDEB; --g-muted: rgb(var(--rgb-paper) / .72); --g-dim: rgb(var(--rgb-paper) / .72);   /* the greys as before the gallery look (Maarten): lighter than #A3A3A0 / #8C8C8A */ --g-line: rgb(255 255 255 / .12); --g-red: #C8322B;
   --color-text: var(--g-text); --color-text-muted: var(--g-dim); --color-body: var(--g-muted); --color-highlight: var(--g-text);
   --text-body: .8125rem; --leading-body: 1.5; --text-ui: .75rem;
   --radius-btn: 0; --radius-glass: 0;
@@ -626,6 +626,9 @@ html:root { --gutter: var(--g-margin); }
 /* the menu: one line, small and grey */
 :root .meet { font: 400 13px/1 var(--font-sans); color: var(--g-text); padding: 15px 10px; margin: 0; min-height: 44px; }
 :root .meet:hover { color: #fff; }
+:root .meet { transition: color .3s ease, opacity .7s cubic-bezier(.45, 0, .25, 1); }   /* Framework and About make room for each other in one smooth move (Maarten): About fades in place while Framework glides (story.js, MENU_GLIDE .7 s) */
+:root .meet.is-hidden { transition: color .3s ease, opacity .3s ease; }   /* what goes is gone before Framework glides over its place */
+:root .meet:not(.meet--fw).is-hidden { display: inline-flex; position: absolute; top: 0; right: 0; }   /* out of the flow at once, so Framework can glide, but still painted where it stood while it fades */
 :root .menu { gap: 0; margin-right: -10px; }
 
 /* lines over the film: two tones */
@@ -637,11 +640,11 @@ html:root { --gutter: var(--g-margin); }
 :root .panel.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
 :root .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .72), rgb(10 6 5 / .42) 55%, transparent 80%); }
 :root .panel { padding: 0; left: var(--g-margin); }
-:root .compass { margin: 0 0 var(--space-2) var(--space-4); }   /* no glass edge to hang over: inside the text column */
-@media (max-width: 720px) { :root .compass { margin: 0 0 var(--space-2) var(--space-3); } }
+:root .compass { width: 52px; margin: 0 0 var(--space-2) var(--space-4); }   /* a little smaller (Maarten; was 64px) */   /* no glass edge to hang over: inside the text column */
+@media (max-width: 720px) { :root .compass { width: 36px; margin: 0 0 var(--space-2) var(--space-3); } }
 :root .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
-:root .panel__title { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-text); }
-:root .panel__cap { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
+:root .panel__title { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans);   /* the size of the story lines over the film (Maarten) */ letter-spacing: -.02em; color: var(--g-text); }
+:root .panel__cap { font: 500 var(--text-beat)/var(--leading-head) var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
 :root .panel__title:has(+ .panel__cap:not([hidden])) { margin-bottom: 0; }
 :root .panel__body, :root .panel__rel { font: 400 13px/1.5 var(--font-sans); color: var(--g-muted); }
 :root .panel__relk { font: 500 13px/1.5 var(--font-sans); color: var(--g-text); }

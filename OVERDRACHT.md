@@ -6,6 +6,35 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.17 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Kaarten: titel en ondertitel in dezelfde maat als de verhaalregels over de film. Het kompas is iets kleiner (52 px, telefoon 36 px).
+- Grijs: de eyebrow, de ondertitels en de lopende tekst zijn weer net zo licht als vóór de nieuwe stijl (wit op 72 %).
+- Diagram zonder ronde hoeken: de vakken, het kader, het wazige glas erachter en het kompas zijn recht.
+- Menu: bij het wisselen tussen Framework en About vervaagt About en glijdt Framework in één vloeiende beweging (0,7 s) naar zijn nieuwe plek.
+
+**Waarom**
+- Fijnslijpen van de galerie-stijl na v1.16 (Maarten): rustiger, beter leesbaar, één lijn in de hoeken.
+
+**Hoe bekijk je het**
+- Live op https://thecollective.nu/ (ververs hard). Kijk naar een kaart (Blueprint), Our framework en het wisselen naar About en terug; op desktop en telefoon.
+
+**Wat is nog open**
+- Op verzoek van Maarten direct op `main` gezet, zonder review vooraf. Kai: kijk het alsnog na.
+- De oude regels boven de galerie-laag in `bron/site/styles.css` moeten nog worden opgeruimd.
+- Nog niet gedaan uit de stijlopdracht:
+  - lijst van drie regels;
+  - "Let's talk →" als onderstreepte link;
+  - portretten in grijstinten en een footer;
+  - het lettertype op het programmabord.
+- Tags `v1.13`, `v1.14` en `v1.15` op `main` ontbreken nog.
+
+**Volgende stap voor de ander**
+- Kai: bekijk de live site; opmerkingen in een nieuwe branch of een bericht aan Maarten.
+
+---
+
 ## v1.16 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
