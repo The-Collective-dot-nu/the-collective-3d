@@ -16,8 +16,8 @@ html.galerie { --gutter: var(--g-margin); }
 .galerie .brand { font: 500 12px/1 var(--font-sans); letter-spacing: .22em; color: var(--g-text); }
 
 /* the menu: one line, small and grey */
-.galerie .meet { font: 400 13px/1 var(--font-sans); color: var(--g-dim); padding: 15px 10px; margin: 0; min-height: 44px; }
-.galerie .meet:hover { color: var(--g-text); }
+.galerie .meet { font: 400 13px/1 var(--font-sans); color: var(--g-text); padding: 15px 10px; margin: 0; min-height: 44px; }
+.galerie .meet:hover { color: #fff; }
 .galerie .menu { gap: 0; margin-right: -10px; }
 
 /* lines over the film: two tones */
@@ -26,8 +26,8 @@ html.galerie { --gutter: var(--g-margin); }
 .galerie .beat__lines li:nth-child(4) { color: var(--g-text); }
 
 /* the card: no glass, no fill; the words stand on the scene, a soft shapeless dark behind them only for reading */
-.galerie .glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
-.galerie .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .62), rgb(10 6 5 / .3) 55%, transparent 80%); }
+.galerie .panel.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
+.galerie .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .72), rgb(10 6 5 / .42) 55%, transparent 80%); }
 .galerie .panel { padding: 0; left: var(--g-margin); }
 .galerie .compass { display: none; }
 .galerie .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
@@ -35,16 +35,12 @@ html.galerie { --gutter: var(--g-margin); }
 .galerie .panel__cap { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
 .galerie .panel__title:has(+ .panel__cap:not([hidden])) { margin-bottom: 0; }
 .galerie .panel__body, .galerie .panel__rel { font: 400 13px/1.5 var(--font-sans); color: var(--g-muted); }
-.galerie .panel__rel { padding-top: var(--space-4); border-top: 1px solid var(--g-line); }
 .galerie .panel__relk { font: 500 13px/1.5 var(--font-sans); color: var(--g-text); }
 .galerie .panel__steps { gap: 4px; }
 .galerie .panel__step > span { height: 1px; border-radius: 0; background: rgb(255 255 255 / .15); }
 .galerie .panel__step:hover > span { height: 1px; }
 .galerie .panel__step i { background: var(--g-text); }
 
-/* Backstage: a text link with a thin line under it */
-.galerie .panel__back { padding: 0 0 4px; border-bottom: 1px solid var(--g-text); color: var(--g-text); font: 400 13px/1.5 var(--font-sans); min-height: 0; }
-.galerie .panel__back::after { content: "\2192"; width: auto; height: auto; font-size: 13px; background: none; -webkit-mask: none; mask: none; }
 
 /* the player bar: no glass, thin lines, no dot */
 .galerie .timeline { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; left: var(--g-margin); }
@@ -66,18 +62,20 @@ html.galerie { --gutter: var(--g-margin); }
 .galerie .sound-ask button[data-sound-yes] { background: none; color: var(--g-text); }
 .galerie .sound-ask button:hover, .galerie .sound-ask button[data-sound-yes]:hover { background: none; color: var(--g-text); }
 
-/* the framework: neutral fields, the frame and its arrow in the conductor's red */
-.galerie .fw-glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* the framework: neutral fields on its blurred square, the frame and its arrow white */
 .galerie .fw .ring { fill: none; stroke: none; }   /* the frame is the arrow line (arc) */
 .galerie .fw .part { fill: rgb(255 255 255 / .07); }
 .galerie .fw .k[data-k="r"] .part, .galerie .fw .k[data-k="c"] .part { fill: rgb(255 255 255 / .06); }
-.galerie .fw .arc { stroke: var(--g-red); stroke-width: 1.5; }
-.galerie .fw .tip { fill: var(--g-red); }
+.galerie .fw .arc { stroke: var(--g-text); stroke-width: 1.5; }
+.galerie .fw .tip { fill: var(--g-text); }
 .galerie .fw .lab { font-size: 15px; font-weight: 500; fill: var(--g-text); }
 .galerie .fw .sub { font-size: 12.5px; fill: var(--g-muted); opacity: 1; }
 .galerie .problems__head, .galerie .problems__hint { text-shadow: none; }
 .galerie .problems__hint { color: var(--g-dim); }
-.galerie .problems__door { padding: 0 0 4px; border-bottom: 1px solid var(--g-text); }
 @media (max-width: 720px) { .galerie .veil { background: linear-gradient(to top, rgb(10 6 5 / .8), rgb(10 6 5 / .55) 45%, transparent 72%); } }   /* phones: the card lies over the busy grass */
-.galerie .problems__door::after { content: none; }
-.galerie .backstage__open span { width: auto; height: auto; font-size: 13px; background: none; -webkit-mask: none; mask: none; }
+
+/* the player bar lines up with the card above it: the first and last icon stand on the card's edges (each 14px icon sits in a 44px hit area) */
+.galerie .timeline { padding: 0; left: calc(var(--g-margin) - 15px); width: calc(var(--timeline-width) + 30px); }
+/* Backstage: its bar at the height of the menu on the page (the menu's 44px targets start at --nav-top) */
+.galerie .door { --door-bar: calc(var(--nav-top) + 44px); }
+@media (max-width: 720px) { .galerie .door { --door-bar: calc(var(--nav-top) + 88px); } .galerie .door__barin { padding-top: var(--nav-top); } }
