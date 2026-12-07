@@ -81,10 +81,10 @@ p, ul, h1, h2 { margin: 0; }
 .beat--centred { top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .beat[data-beat="question"] { bottom: 20vh; }   /* desktop: centred in the top 80%, so its middle sits at 2/5 of the screen (Maarten) */
 @media (max-width: 720px) { .beat[data-beat="question"] { bottom: 0; justify-content: flex-start; padding-top: 30vh; } }   /* phones: in the sky above the audience */   /* the question sits in the sky, above the stage and the audience (phones too) */
-.beat__title { font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
-.beat__lead, .beat__lines li { font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; color: var(--color-text-muted); text-wrap: balance; }   /* the line under a title: the title's size and weight, in the grey (Maarten) */
-.beat__lead { margin-top: 0; }
-.beat__lines { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 0; }
+.beat__title { font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
+.beat__lead, .beat__lines li { font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; color: var(--color-text-muted); text-wrap: balance; }   /* the line under a title: the title's size and weight, in the grey (Maarten) */
+.beat__lead { margin-top: var(--space-1); }   /* white over grey: line height 1.3 and space-1 between, as in the cards, drawers and Backstage (Maarten) */
+.beat__lines { list-style: none; padding: 0; display: grid; gap: var(--space-1); margin-top: var(--space-1); }
 .beat__lines li, .beat [data-late] { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .beat.is-on [data-late], .beat.is-on .beat__lines li.is-shown { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s var(--ease-out); }
 .beat__lines li:nth-child(4) { color: var(--color-text); font-style: normal; }
@@ -164,8 +164,8 @@ p, ul, h1, h2 { margin: 0; }
 .loader.is-in .loader__open > * { opacity: 1; transform: none; filter: none; }
 .loader.is-in .loader__open i { transition-delay: .2s; }
 .loader.is-in .loader__pct { transition-delay: .45s; }
-.loader__open b { display: block; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text); }   /* the opening, centred both ways in the loader and after it: the same size and place as the beat */
-.loader__open i { display: block; margin-top: 0; font: 500 var(--text-beat)/1.2 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text-muted); }
+.loader__open b { display: block; font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text); }   /* the opening, centred both ways in the loader and after it: the same size and place as the beat */
+.loader__open i { display: block; margin-top: var(--space-1); font: 500 var(--text-beat)/1.3 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text-muted); }
 .loader__pct { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); display: block; font: 400 var(--text-lede)/1.25 var(--font-sans); font-variant-numeric: lining-nums tabular-nums; color: var(--color-body); }   /* serif numbers, size of the line above it, colour of the panel body text */
 .is-loading .beat { visibility: hidden; }
 
@@ -467,7 +467,7 @@ p, ul, h1, h2 { margin: 0; }
 @keyframes door-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .door__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-block) clamp(24px, 4vw, 64px); align-items: start; }
 .door__head { margin-bottom: var(--space-section); min-height: calc(2 * 1.3 * var(--text-voice) + var(--space-4) + 2 * var(--leading-body) * var(--text-body)); }   /* room for a one-line title and a two-line sub on every tab, so every picture starts on the same line */
-.door__kicker { margin: 0; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label and title: one voice, grey and white (the drawer design) */
+.door__kicker { margin: 0 0 var(--space-1); font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--color-text-muted); }   /* label and title: one voice, grey and white (the drawer design) */
 .door__title { margin: 0; font: 500 var(--text-voice)/1.3 var(--font-sans); letter-spacing: -.01em; text-wrap: balance; }
 .door__sub { margin-top: var(--space-4); max-width: 40rem; font: 400 var(--text-body)/var(--leading-body) var(--font-sans); color: var(--color-body); }   /* under the title: running text, as in the drawers */
 .door__groups { display: grid; }   /* the methods, grouped by the stage they play in */
