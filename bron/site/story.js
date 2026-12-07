@@ -469,8 +469,9 @@
       else if (ctx) { for (const k in TRACKS) { fade(k, 0, 0.4); setTimeout(() => { if (!on) stopTrack(k); }, 450); } cur = null; }
     }
     btn.addEventListener("click", () => setOn(!on));
-    $("[data-sound-yes]").addEventListener("click", () => setOn(true));
-    $("[data-sound-no]").addEventListener("click", () => setOn(false));
+    const answer = v => { setOn(v); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 700); };   // the arrow down only after the answer, in the place the question leaves (Maarten)
+    $("[data-sound-yes]").addEventListener("click", () => answer(true));
+    $("[data-sound-no]").addEventListener("click", () => answer(false));
     document.addEventListener("visibilitychange", () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });   // quiet in a background tab
     return { tick: (S, since, moving) => { if (!fx || !on || S.id !== "t2") return; let n = moving ? -1 : Math.floor((since - 0.3) / SECTION_STEP); if (n > 3) n = 4; if (n === lastSec) return; lastSec = n; shape(n >= 0 && n < 4 ? SECTION_SOUND[SECT[n]] : {}, 0.08); }, probe: () => fx && { lp: Math.round(fx.lp.frequency.value), pg: +fx.peak.gain.value.toFixed(1), l: +fx.gl.gain.value.toFixed(2), r: +fx.gr.gain.value.toFixed(2), out: +fx.out.gain.value.toFixed(2), state: ctx.state }, sync: i => { want = want0(i); play(want); setSour(!!STOPS[i].off); lastI = i; if (on) fxFor(i); }, ask: () => { if (!on) ask.classList.add("is-on"); } };
   })();
@@ -1043,7 +1044,7 @@
       if (ready && shown > 0.995) {
         if (!doneAt) doneAt = performance.now();
         if (performance.now() - doneAt > 250) {
-          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1000); setTimeout(() => { if (document.body.classList.contains("is-intro")) cue.classList.add("is-on"); }, 1900);   /* a little sooner after the line (Maarten) */   // then: sound on?, then the arrow down
+          loader.classList.add("is-done"); document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); setTimeout(music.ask, 1000);   // then: sound on? (the arrow down comes with the answer)
           // no replay of the opening text: it already sits exactly under the loader text, so the hand-over is seamless
           return;
         }
