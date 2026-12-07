@@ -18,7 +18,7 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 - Kaarten: geen glas meer (het kompas blijft). De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
 - Spelerbalk: geen glas, dunne lijnen van 1 px met 4 px tussenruimte, geen bolletje, dunne iconen. Het eerste en laatste icoon staan op de randen van de kaart erboven.
 - Sound on?: Yes en No elk in een klein recht vlak (Yes licht).
-- Diagram: precies zoals het was (vakken, wit kader en pijl, maten). Het wazige glas erachter heeft nu dezelfde ronde hoeken als de pijl. Het kompas staat weer rechtsboven in de kaarten.
+- Diagram: precies zoals het was (vakken, wit kader en pijl, maten). Het wazige glas erachter heeft nu dezelfde ronde hoeken als de pijl.
 - About en Backstage houden hun wazige glas, zodat alles leesbaar blijft. De balk van Backstage staat op dezelfde hoogte als het menu.
 - Bord bij Plan: de rechterpoot stond in de helling en was niet te zien. Het bord staat nu op de hoogte van zijn hoogste voet.
 - Opbouw van het diagram: de zin krimpt en vervaagt weer naar het label van zijn vak, zoals het was. Het vervagen erachter glijdt nu (0,3 s) in plaats van te springen.
