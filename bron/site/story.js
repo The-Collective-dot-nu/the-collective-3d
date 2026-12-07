@@ -131,7 +131,7 @@
 
   /* ---------- focus: tag every mesh by what it belongs to, then fade what is not in the scene's focus ---------- */
   const meshes = []; let selected = null;   // the people loader adds its meshes here
-  const FALLEN = 0.05;
+  const FALLEN = 0.05, FADE_OUT = 0.3;   // seconds for a full fade out
   function tagsOf(o) {
     const t = {};
     for (let n = o; n; n = n.parent) {
@@ -1003,7 +1003,7 @@
       segFills[segOf(at)].style.transform = `scaleX(${f.toFixed(3)})`; tlDot.style.left = (f * 100).toFixed(2) + "%";
       if (Q && stepFills.length) stepFills.forEach((el, b) => { el.style.transform = `scaleX(${b < S.bar ? 1 : b > S.bar ? 0 : clamp((now - barStart) / Q.bars[S.bar], 0, 1).toFixed(3)})`; }); }   // the panel's bar per step
     // focus
-    const ease = 1 - Math.exp(-dt * 7), easeBright = 1 - Math.exp(-dt * 28);   // the harp (gold wood, a white shirt) stays visible longer at the same opacity than the dark-clad rest: it fades out faster (Maarten)
+    const ease = 1 - Math.exp(-dt * 7), fadeOut = dt / FADE_OUT;   // in: eases; out: a straight, short fade that ends cleanly, no lingering after-image (Maarten)
     // the audience and the grass (hidden in the opening) change only where nobody sees it: while the camera still sees their place during a move
     // they keep their opacity; out of view they switch at once; in view after arriving they fade
     seeFrustum.setFromProjectionMatrix(seeM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -1011,7 +1011,7 @@
     for (const m of meshes) {
       const t = m.userData.tags || (m.userData.tags = tagsOf(m));
       const lit = anim && S.fadeLate ? litOf(F, t, fSince) : lerp(litOf(F, t, fSince), litOf(S, t, since), mix);   // fadeLate: the rest stays until the camera has arrived, then fades
-      const fresh = m.userData.fadeIn, goal = FALLEN + (1 - FALLEN) * lit; let op = m.material.opacity + (goal - m.material.opacity) * (anim && !fresh ? 1 : t.section === "Harp" && goal < m.material.opacity ? easeBright : ease);   // the late audience fades in, also during a camera move
+      const fresh = m.userData.fadeIn, goal = FALLEN + (1 - FALLEN) * lit; let op = anim && !fresh ? goal : goal < m.material.opacity ? Math.max(goal, m.material.opacity - fadeOut) : m.material.opacity + (goal - m.material.opacity) * ease;   // the late audience fades in, also during a camera move
       if (t.audience || t.grass || t.board) { const seen = t.audience ? inView.audience : t.grass ? inView.grass : inView.board;   // things that come and go between stops:
         const gF = FALLEN + (1 - FALLEN) * litOf(F, t, fSince), gS = FALLEN + (1 - FALLEN) * litOf(S, t, since);
         if (!seen) op = goal;                                                                                   // out of view: switch at once
