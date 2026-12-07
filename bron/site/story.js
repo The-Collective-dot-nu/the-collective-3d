@@ -83,8 +83,8 @@
   const STOPS = [
     { id: "open", name: "The concert", ch: 0, cam: NARROW ? K([0, 5.5, 90], [0, 7.0, -20], 6.8) : K([0, 3.2, 90], [0, 5.95, -20], 11.2), beats: ["opening"] },   // a long lens from far back: flat stage, high rim, big hills; phones zoom in further, the orchestra a little wider than the screen and low in it
     // Frame 2: It isn't. Roles, skills, views, one performance
-    { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 1.2, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived
-    { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.3, SECTION_STEP) },   // Different roles: the sections one by one
+    { id: "t1", name: "The complexity", ch: 0, seq: "twist", bar: 0, hold: 0.5, dur: 0.5, cam: CAM2, beats: ["twist"], lines: 0, fadeLate: 1 },   // one thing per line: "It isn't." alone, the whole orchestra, once the camera has arrived; Different roles follows soon (Maarten: 0.5 s, was 1.2)
+    { id: "t2", ch: 0, seq: "twist", bar: 1, hold: 4 * SECTION_STEP + 0.6, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 1, focus: (t, s) => oneByOne(t, s, 0.1, SECTION_STEP) },   // Different roles: the sections one by one
     { id: "t3", ch: 0, seq: "twist", bar: 2, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 2, glow: "hl" },   // Different capabilities: the instruments light up in the highlight colour (Maarten)
     { id: "t4", ch: 0, seq: "twist", bar: 3, hold: LINE_HOLD + 0.4, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 3, glow: "hl", chaos: 1 },   // Different perspectives: the loose coloured lines
     { id: "t6", ch: 0, seq: "twist", bar: 4, hold: LINE_HOLD, dur: TW_DUR, cam: CAM2, beats: ["twist"], lines: 4 },   // One performance: all together again, the lines gone
@@ -1003,7 +1003,7 @@
       segFills[segOf(at)].style.transform = `scaleX(${f.toFixed(3)})`; tlDot.style.left = (f * 100).toFixed(2) + "%";
       if (Q && stepFills.length) stepFills.forEach((el, b) => { el.style.transform = `scaleX(${b < S.bar ? 1 : b > S.bar ? 0 : clamp((now - barStart) / Q.bars[S.bar], 0, 1).toFixed(3)})`; }); }   // the panel's bar per step
     // focus
-    const ease = 1 - Math.exp(-dt * 7), fadeOut = dt / FADE_OUT;   // in: eases; out: a straight, short fade that ends cleanly, no lingering after-image (Maarten)
+    const ease = 1 - Math.exp(-dt * 7), fadeOut = dt / FADE_OUT;   // in: eases; out: a straight, short fade that ends cleanly, no lingering after-image, also during a camera move: out at its start, not over the whole flight (Maarten; fadeLate stops keep the rest until arrival)
     // the audience and the grass (hidden in the opening) change only where nobody sees it: while the camera still sees their place during a move
     // they keep their opacity; out of view they switch at once; in view after arriving they fade
     seeFrustum.setFromProjectionMatrix(seeM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -1011,7 +1011,8 @@
     for (const m of meshes) {
       const t = m.userData.tags || (m.userData.tags = tagsOf(m));
       const lit = anim && S.fadeLate ? litOf(F, t, fSince) : lerp(litOf(F, t, fSince), litOf(S, t, since), mix);   // fadeLate: the rest stays until the camera has arrived, then fades
-      const fresh = m.userData.fadeIn, goal = FALLEN + (1 - FALLEN) * lit; let op = anim && !fresh ? goal : goal < m.material.opacity ? Math.max(goal, m.material.opacity - fadeOut) : m.material.opacity + (goal - m.material.opacity) * ease;   // the late audience fades in, also during a camera move
+      const fresh = m.userData.fadeIn, goal = FALLEN + (1 - FALLEN) * lit; const goalTo = FALLEN + (1 - FALLEN) * litOf(S, t, since);   // where it ends up at this stop
+      let op = anim && !fresh ? (goalTo < m.material.opacity && !S.fadeLate ? Math.max(goalTo, m.material.opacity - fadeOut) : goal) : goal < m.material.opacity ? Math.max(goal, m.material.opacity - fadeOut) : m.material.opacity + (goal - m.material.opacity) * ease;   // the late audience fades in, also during a camera move
       if (t.audience || t.grass || t.board) { const seen = t.audience ? inView.audience : t.grass ? inView.grass : inView.board;   // things that come and go between stops:
         const gF = FALLEN + (1 - FALLEN) * litOf(F, t, fSince), gS = FALLEN + (1 - FALLEN) * litOf(S, t, since);
         if (!seen) op = goal;                                                                                   // out of view: switch at once
