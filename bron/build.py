@@ -111,7 +111,5 @@ else:
     css = r(S, "styles.css"); open(os.path.join(out_dir, "styles.css"), "w", encoding="utf-8").write(css)   # index.html linkt naar site/styles.css
     link = '<link rel="stylesheet" href="site/styles.css">'; assert link in s
     s = s.replace(link, '<link rel="stylesheet" href="site/styles.css?v=' + hashlib.md5(css.encode()).hexdigest()[:8] + '">')
-    if os.path.exists(os.path.join(S, "galerie.css")):   # the proof of the gallery look (?stijl=galerie); goes when it is chosen or dropped
-        g = r(S, "galerie.css"); open(os.path.join(out_dir, "galerie.css"), "w", encoding="utf-8").write(g); s = s.replace("__GALERIE__", hashlib.md5(g.encode()).hexdigest()[:8])   # nieuwe versie = nieuwe link, dus de browser haalt nooit een oude stylesheet uit zijn cache
     if not test: open(os.path.join(out_dir, "3d.html"), "w", encoding="utf-8").write(REDIRECT)   # oude links naar site/3d.html sturen door naar de hoofd-URL
 open(out, "w", encoding="utf-8").write(s); print(out, round(len(s) / 1e6, 2), "MB")

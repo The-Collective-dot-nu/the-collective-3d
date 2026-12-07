@@ -6,6 +6,50 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.16 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Nieuwe stijl voor de laag boven de film ("galerie"):
+  - letter Instrument Sans (400 en 500, was Inter);
+  - koppen in twee tinten (wit en grijs), lopende tekst 12–13 px grijs;
+  - logo 10 px met ruime letterafstand, op één lijn met het menu;
+  - menu Framework en About licht, ook op mobiel op één regel;
+  - rechte hoeken op knoppen en panelen.
+- Kaarten: geen glas meer en geen kompas. De woorden staan op de film met een zachte donkere waas erachter (op mobiel van onderaf). Geen scheidingslijn boven "How it connects"; de stapbalken zijn 1 px.
+- Spelerbalk: geen glas, dunne lijnen van 1 px met 4 px tussenruimte, geen bolletje, dunne iconen. Het eerste en laatste icoon staan op de randen van de kaart erboven.
+- Sound on?: Yes en No elk in een klein recht vlak (Yes licht).
+- Diagram:
+  - kader en pijl wit, vakken neutraal;
+  - het wazige glas erachter blijft en heeft nu dezelfde ronde hoeken als de pijl.
+- About en Backstage houden hun wazige glas, zodat alles leesbaar blijft. De balk van Backstage staat op dezelfde hoogte als het menu.
+- Bord bij Plan: de rechterpoot stond in de helling en was niet te zien. Het bord staat nu op de hoogte van zijn hoogste voet.
+- Opbouw van het diagram: het vervagen achter een zin glijdt (0,3 s) en de zin vervaagt waar hij staat, zonder sprong over andere labels.
+- Scherpte: pixelRatio hoogstens 2 (telefoons gingen van 1,5 naar 2: scherper, iets zwaarder). Antialias blijft uit.
+- Horizon: de naad tussen lucht en grond is zachter, door iets meer nevel.
+
+**Waarom**
+- Een rustiger, "museale" uitstraling (Maarten), gekozen na drie proefrondes met screenshots.
+
+**Hoe bekijk je het**
+- Branch `maarten/visueel-5`: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/visueel-5/index.html (ververs hard).
+- Kijk naar de opening, de opbouw van het diagram, een kaart (Blueprint), Our framework, Backstage en About; op desktop en telefoon.
+
+**Wat is nog open**
+- De nieuwe stijl staat als één laag onderaan `bron/site/styles.css` ("The gallery look"). De oude regels erboven die erdoor overschreven worden, moeten nog worden opgeruimd.
+- Nog niet gedaan uit de stijlopdracht:
+  - lijst van drie regels voor de deelonderdelen;
+  - "Let's talk →" als onderstreepte link;
+  - portretten in grijstinten en een footer;
+  - het lettertype op het programmabord.
+- Op mobiel loopt "Run and Change" in de Backstage-tabs van het scherm af (dat was al zo).
+- `perf.py`: geen fouten, fps ruim voldoende (desktop 87–110, telefoon 121–140, één meting). `compare.py` is niet zinvol voor een wijziging van de interface; het beeld is vergeleken met de goedgekeurde proef.
+- Tags `v1.13`, `v1.14` en `v1.15` op `main` ontbreken nog.
+
+**Volgende stap voor de ander**
+- Kai: bekijk de voorbeeldlink en review de pull request. Bij akkoord samenvoegen en `main` taggen als `v1.16`.
+
+---
+
 ## v1.15 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
