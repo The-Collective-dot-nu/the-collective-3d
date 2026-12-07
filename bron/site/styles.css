@@ -187,7 +187,7 @@ p, ul, h1, h2 { margin: 0; }
 }
 /* ---- the framework figure (B2): big over the concert, then small in the corner as a table of contents ---- */
 .fw { position: absolute; z-index: 3; pointer-events: none; overflow: visible; opacity: 0; visibility: hidden;
-  left: 50%; top: 56%; width: min(64vh, 82vw); height: auto; transform: translate(-50%, -50%);
+  left: 50%; top: 56%; width: var(--fw-big); height: auto; transform: translate(-50%, -50%);
   transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s linear .7s; }
 .fw.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease, left 1s var(--ease-in-out), top 1s var(--ease-in-out), width 1s var(--ease-in-out), transform 1s var(--ease-in-out), visibility 0s; }
 .fw.is-side { left: 50%; top: calc(var(--problems-top) + 2.3rem + var(--problems-hint) + var(--problems-fw-size) * .4375 - var(--fw-lift)); width: var(--problems-fw-size); }   /* centred: the problems moved to Backstage (Maarten) */
@@ -203,7 +203,8 @@ p, ul, h1, h2 { margin: 0; }
 .fw.is-flying > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
 .fw text { font-family: var(--font-sans); fill: var(--color-text); }
 .fw .lab { font-family: var(--font-sans); font-size: var(--fw-text); font-weight: 500; }   /* Plan, Blueprint, Means, Run, Change and Orchestration: one size */
-.beat--top { top: max(96px, 12vh); }   /* What holds it together: a little lower (Maarten) */
+.fw, .beat--top { --fw-big: min(64vh, 82vw); }   /* the framework's width while it builds (its height is .875 of it) */
+@media (min-width: 721px) { .beat--top { top: auto; bottom: calc(44% + var(--fw-big) * 197 / 640 + var(--space-5)); } }   /* What holds it together: close above the figure, space-5 over the frame (the frame starts at y 83 of the 560-high viewBox: half the height 280 minus 83 = 197) (Maarten) */
 .problems { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding-top: var(--problems-top); }
 .problems__head { margin: 0; font: 500 var(--problems-head)/var(--leading-head) var(--font-sans); letter-spacing: -.02em; color: var(--color-text); text-shadow: var(--shadow-text); }
 /* side panels: a problem from the left, a framework part from the right (content.js) */
