@@ -9,16 +9,19 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 ## v1.15 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
-- Overgangen: figuren faden niet meer. Musici, publiek, standaards, gras en het bord staan er of niet. Wat weg moet, verdwijnt in één keer zodra de camera begint te bewegen; wat erbij komt, verschijnt als de camera aankomt. Nooit meer half doorzichtig en geen ruitpatroon.
+- Overgangen: figuren (musici, publiek, standaards, gras, bord) wisselen met een heel korte fade van 0,03 s. Tijdens die fade wordt eerst hun diepte getekend, zodat je alleen hun voorkant ziet: nooit hun binnenkant, nooit het podium er doorheen, geen ruitpatroon.
+- Wat weg moet, gaat zodra de camera begint te bewegen. Wat erbij komt, wordt al neergezet zodra zijn plek buiten beeld is, anders als de camera aankomt.
 - Means, de kassa (m3): het orkest blijft gewoon zichtbaar in plaats van half doorzichtig.
-- De fade met ruitpatroon uit v1.14 (alpha to coverage) is weer weg; de materialen zijn weer zoals vóór v1.14.
+- De fade met ruitpatroon uit v1.14 (alpha to coverage) is weg.
+- Titels over de film: op desktop iets kleiner (1440 breed: 18 px, was 21). De woorden in de opbouw van het diagram en "Our framework" gaan mee.
+- It isn't: het blok staat precies tussen de rand van de kom (duinrand) en de spelers, op elk scherm uitgerekend.
 
 **Waarom**
-- Elke halve stap gaf een glitch: je zag de binnenkant van figuren, het podium er doorheen, of een ruitpatroon (Maarten, keuze A: harde wissel).
+- Elke langere halve stap gaf een glitch (binnenkant, podium er doorheen of een ruitpatroon). Rustigere, kleinere titels.
 
 **Hoe bekijk je het**
 - Branch `maarten/bugfix`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/bugfix/index.html (ververs hard).
-- Klik door alle stappen, vooral Plan → Blueprint, de melodielijnen (b3, b4), It isn't (secties één voor één) en Means; ook op de telefoon.
+- Klik door alle stappen, vooral Plan → Blueprint, de melodielijnen (b3, b4), It isn't en Means; ook op de telefoon.
 
 **Wat is nog open**
 - `compare.py` en `perf.py` zijn niet gedraaid.

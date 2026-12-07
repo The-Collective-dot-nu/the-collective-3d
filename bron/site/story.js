@@ -133,8 +133,18 @@
   /* ---------- focus: tag every mesh by what it belongs to, then fade what is not in the scene's focus ---------- */
   const meshes = []; let selected = null;   // the people loader adds its meshes here
   const FALLEN = 0.05, FADE_OUT = 0.45;   // seconds for a full fade out (only the land and the stage still fade)
-  // People, the audience, stands, grass and the board never fade: they are there or not (Maarten, Dec 2026: every half-transparent step showed
-  // insides, the stage through them or a dither grid). What goes leaves at once as the camera starts to move; what comes appears when it arrives.
+  // People, the audience, stands, grass and the board switch in MODEL_FADE (0.03 s, Maarten, Dec 2026): every longer half-transparent step showed
+  // insides, the stage through them or a dither grid. While one fades, a depth-only copy is drawn first (prePass), so only its front shows, never
+  // its insides. What goes leaves as the camera starts to move; what comes is put in place as soon as its spot is out of view, else on arrival.
+  const MODEL_FADE = 0.03, PRE_MAT = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  function prePass(m, on) {   // the depth of a fading figure, drawn after the land and the stage and before every figure (renderOrder -0.5)
+    let p = m.userData.pre;
+    if (!p) { if (!on || m.isSkinnedMesh || m.isInstancedMesh || Array.isArray(m.material) || (m.material.isMeshBasicMaterial && m.material.alphaMap)) return;   // contact shadows and live conductors: none
+      const mat = m.material.alphaTest > 0 ? Object.assign(PRE_MAT.clone(), { map: m.material.map, alphaMap: m.material.alphaMap, alphaTest: m.material.alphaTest, side: m.material.side }) : PRE_MAT;   // hair cards: their cut-out shape
+      p = m.userData.pre = new THREE.Mesh(m.geometry, mat); p.renderOrder = -0.5; p.castShadow = p.receiveShadow = false; p.frustumCulled = m.frustumCulled; p.userData.prePass = true; m.add(p); }
+    p.visible = on;
+  }
+  const seeMesh = m => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return seeFrustum.intersectsObject(m); };
   function tagsOf(o) {
     const t = {};
     for (let n = o; n; n = n.parent) {
@@ -839,7 +849,13 @@
   function placeBeats() {   // beats marked data-anchor sit centred above the conductor, as on the site
     const [, y] = toScreen(V(0, STAGE.floor + STAGE.wall.high + 0.9, -STAGE.zb));   // above the back wall
     for (const k in beats) { const el = beats[k]; if (!el.dataset.anchor || !el.classList.contains("is-on")) continue;
-      const h = el.offsetHeight; el.style.top = clamp(y - h - (+el.dataset.gap || 10), Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }   // a little lower than before (Maarten)
+      const h = el.offsetHeight, top = el.dataset.between ? (duneY() + y - h) / 2 : y - h - (+el.dataset.gap || 10);   // between: centred between the rim of the bowl and the players (It isn't, Maarten)
+      el.style.top = clamp(top, Math.max(vh < 600 ? 64 : 96, vh * 0.12), vh * OPEN_TOP).toFixed(0) + "px"; }
+  }
+  function duneY() {   // the rim of the bowl straight ahead, on screen: the highest point of the ground along the view
+    const d = camera.getWorldDirection(V(0, 0, 0)); d.y = 0; d.normalize(); let best = vh;
+    for (let s = 8; s <= 220; s += 4) { const x = camera.position.x + d.x * s, z = camera.position.z + d.z * s, [, yy] = toScreen(V(x, terrainH(x, z), z)); if (yy < best) best = yy; }
+    return best;
   }
   function drawMelody(now, dt) {
     const S = STOPS[at], live = !anim || anim.k > 0.6;
@@ -1017,12 +1033,14 @@
       const fresh = m.userData.fadeIn, goal = FALLEN + (1 - FALLEN) * lit; const goalTo = FALLEN + (1 - FALLEN) * litOf(S, t, since);   // where it ends up at this stop
       let op = anim && !fresh ? (goalTo < m.material.opacity && !S.fadeLate ? Math.max(goalTo, m.material.opacity - fadeOut) : goal) : goal < m.material.opacity ? Math.max(goal, m.material.opacity - fadeOut) : m.material.opacity + (goal - m.material.opacity) * ease;   // the late audience fades in, also during a camera move
       if (t.env) { if (Math.abs(goal - op) < 0.002) op = goal; }   // the land and the stage: land exactly on the goal
-      else {   // everything else switches, never half (see above)
-        const cur = m.material.opacity; op = goalTo;
-        if (t.audience || t.grass || t.board) { const seen = t.audience ? inView.audience : t.grass ? inView.grass : inView.board;
-          if (seen && anim && goalTo > cur) op = cur; }                       // appearing where the camera looks: on arrival (out of view, or leaving: at once)
-        else if (anim && (goalTo > cur || S.fadeLate)) op = cur;              // appearing: on arrival; fadeLate stops keep the rest until then too
-        if (op === goalTo) m.userData.fadeIn = false; }
+      else {   // everything else switches in MODEL_FADE (see above)
+        const cur = m.material.opacity; let to = goalTo;
+        if (anim && goalTo < cur && S.fadeLate) to = cur;                                                       // fadeLate stops keep the rest until arrival
+        else if (anim && goalTo > cur) { const seen = t.audience ? inView.audience : t.grass ? inView.grass : t.board ? inView.board : seeMesh(m);
+          if (seen) to = cur; }                                                                                  // appearing: put in place out of view, else on arrival
+        const stepK = dt / MODEL_FADE; op = Math.abs(to - cur) <= stepK ? to : cur + Math.sign(to - cur) * stepK;
+        if (op === goalTo) m.userData.fadeIn = false;
+        if (op !== cur || m.userData.pre) prePass(m, op > FALLEN + 0.004 && op < 1); }
       if (op !== m.material.opacity || fresh) { const was = m.visible, cast = m.castShadow; m.material.opacity = op; m.material.depthWrite = op > 0.5; m.visible = t.booth || t.grass ? op > 0.02 : op > FALLEN + 0.004 || !!t.env;
         if (m.userData.cast0 === undefined) m.userData.cast0 = m.castShadow; m.castShadow = m.userData.cast0 && op > 0.5;   // a hidden figure leaves no shadow behind
         if ((m.visible !== was && cast) || m.castShadow !== cast) shadows.dirty = true; }   // late arrivals (fresh) always get their visibility set once: at opacity 0 with a goal of 0 nothing else would

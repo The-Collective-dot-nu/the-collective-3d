@@ -25,7 +25,7 @@
   --text-h4: 1.25rem;       /* 20px: a column heading (About), a method's name (Backstage) */
   --text-h3: 1.45rem; --text-h3-sm: 1.25rem;   /* card and drawer titles (phones the smaller) */
   --text-title: clamp(1.7rem, 3vw, 2.4rem);      /* page titles: Backstage, About */
-  --text-beat: clamp(1.1rem, 1.45vw, 1.35rem); --leading-head: 1.2; --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; --leading-head: every heading line, white over grey, on the whole site (beats, cards, drawers, Backstage, About); the title in the cards' weight (500), the sub light (Maarten) */
+  --text-beat: clamp(1.1rem, 1.25vw, 1.2rem); --leading-head: 1.2; --text-lede: clamp(.95rem, 1.15vw, 1.1rem);   /* every line over the film (the opening, the beats, the captions) and the line under it: one size; --leading-head: every heading line, white over grey, on the whole site (beats, cards, drawers, Backstage, About); the title in the cards' weight (500), the sub light (Maarten) */
   --fw-text: 16px; --fw-note: 12px;
   --pic-text: 10px; --pic-text-sm: 8.5px;   /* the Backstage pictures, in their own units */   /* the framework figure, in its own units: every name and its sub one size; only the notes under Run and Change are smaller (no room) */
   /* space: a 4px scale; small steps for what belongs together, large for what is separate */
