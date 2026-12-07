@@ -6,6 +6,35 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.13 – 7 december 2026 – Maarten
+
+**Wat is veranderd**
+- Modellen: geen lichte flits meer als groepen musici verschijnen of verdwijnen. Een figuur die aan het faden was, verborg soms het podium erachter, waardoor de lucht erdoor scheen. Het land en het podium worden nu eerst getekend. Uitfaden gaat nu kort en in een rechte lijn (0,18 s), ook tijdens een camerabeweging, zonder nabeeld.
+- Blueprint "One melody" (b3/b4): alleen de melodiespelers staan in beeld (de rest was al onzichtbaar door dezelfde fout; dat blijft zo).
+- It isn't: "Different roles" begint sneller (0,5 s na aankomst in plaats van 1,2 s).
+- Titels over de film: de grijze regel eronder heeft nu dezelfde grootte en dikte als de witte titel, en alles is iets kleiner voor meer rust. Wit boven grijs heeft overal dezelfde afstand (ook in de uitlegpanelen, het framework-paneel en Backstage).
+- What holds it together: kortere regel ("Three parts and a conductor.").
+- Backstage: een probleem klapt open op de plek waar je tikt (antwoord, "Solved in" met de onderdelen, slotlink), in plaats van als blok bovenaan. "Solved in" gaat naar dat onderdeel met hetzelfde probleem open. De lijst staat in de body-kleur. Geen puntjes meer in de tabs.
+- Backstage op mobiel: eerst het plaatje, dan de tekst, dan de pills; de tabs staan gelijk met "Backstage".
+- About us: kortere teksten ("That's where we help." in plaats van "We fix the music, not the musicians."), zodat de pagina op een telefoon (vanaf 375×667) zonder scrollen past.
+- Opening op mobiel: "Sound on?" en de pijl staan op de hoogte van de spelerbalk.
+
+**Waarom**
+- Rustiger beeld zonder flitsen, één typografie voor titel en subregel, en een probleemlijst die werkt zonder heen en weer springen.
+
+**Hoe bekijk je het**
+- Branch `maarten/visueel-3`. Voorbeeld: https://raw.githack.com/The-Collective-dot-nu/the-collective-3d/maarten/visueel-3/index.html (ververs hard).
+- Bekijk It isn't (de secties die één voor één oplichten), de titels over de film, Backstage (open een probleem, tik op "Solved in"), en op de telefoon About us, Backstage en de opening.
+
+**Wat is nog open**
+- About: "in Run and in Change" is uit de tekst gevallen; terugzetten als Kai dat wil.
+- Na de merge: tag v1.13.
+
+**Volgende stap voor de ander**
+- Kai: bekijk het voorbeeld, zeg akkoord of geef opmerkingen, en merge. Merge betekent live.
+
+---
+
 ## v1.12 – 7 december 2026 – Maarten
 
 **Wat is veranderd**
