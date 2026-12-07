@@ -626,8 +626,8 @@ html:root { --gutter: var(--g-margin); }
 /* the menu: one line, small and grey */
 :root .meet { font: 400 13px/1 var(--font-sans); color: var(--g-text); padding: 15px 10px; margin: 0; min-height: 44px; }
 :root .meet:hover { color: #fff; }
-:root .meet { max-width: 8em; overflow: hidden; white-space: nowrap; transition: color .3s ease, opacity .4s ease .2s, max-width .5s var(--ease-in-out), padding .5s var(--ease-in-out); }   /* Framework and About make room for each other smoothly (Maarten): the one that goes fades, then its room closes; the one that comes opens its room, then fades in */
-:root .meet.is-hidden { transition: color .3s ease, opacity .25s ease, max-width .5s var(--ease-in-out) .1s, padding .5s var(--ease-in-out) .1s; }
+:root .meet { max-width: 8em; overflow: hidden; white-space: nowrap; transition: color .3s ease, opacity .7s ease .5s, max-width 1s var(--ease-in-out), padding 1s var(--ease-in-out); }   /* calm (Maarten): Framework and About make room for each other smoothly (Maarten): the one that goes fades, then its room closes; the one that comes opens its room, then fades in */
+:root .meet.is-hidden { transition: color .3s ease, opacity .6s ease, max-width 1s var(--ease-in-out) .35s, padding 1s var(--ease-in-out) .35s; }
 :root .meet:not(.meet--fw).is-hidden { display: inline-flex; max-width: 0; padding-left: 0; padding-right: 0; }
 :root .menu { gap: 0; margin-right: -10px; }
 
