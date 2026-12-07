@@ -13,7 +13,7 @@
   --panel-fill: var(--color-glass);   /* the story panels: every panel, hover and diagram part uses it (no borders, Maarten) */
   --chip-fill: rgb(var(--rgb-paper) / .07); --chip-fill-hover: rgb(var(--rgb-paper) / .14); --btn-fill: rgb(var(--rgb-paper) / .12); --btn-fill-hover: rgb(var(--rgb-paper) / .2);   /* chips and buttons: a soft fill, no outline (Maarten) */
   --close-size: 32px; --close-icon: 9px; --close-stroke: 1.5;   /* the cross itself is small; the hit area stays 32px */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;   /* Inter (SIL Open Font License): close to Apple's SF */
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;   /* Instrument Sans (SIL Open Font License), 400 and 500 (Maarten, Dec 2026; was Inter) */
   /* ===== design system (Maarten, Dec 2026): every size on the page comes from these tokens; see CLAUDE.md, "Design system" ===== */
   /* type: one role per size */
   --text-micro: .6875rem;   /* 11px: the logo, the name in the player bar */
@@ -199,7 +199,7 @@ p, ul, h1, h2 { margin: 0; }
 .fw .sub { font-size: var(--fw-text); opacity: .78; }
 .fw .sub.sub--foot { font-size: var(--fw-note); }   /* Run and Change: the notes under the columns (no room for more) */
 .fw .k, .fw .ring { transition: opacity .45s ease; } .fw .k > * { transition: opacity .45s ease; }
-.fw.is-flying > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
+.fw.is-blur > .k { filter: url(#fwBlur); } .fw.is-flying > .k > * { opacity: .35; }   /* the big name reads on a calm ground; sharp again as it flies to its place. An SVG filter and plain opacity: Safari (iPhone) ignores CSS filter functions on SVG parts */
 .fw text { font-family: var(--font-sans); fill: var(--color-text); }
 .fw .lab { font-family: var(--font-sans); font-size: var(--fw-text); font-weight: 500; }   /* Plan, Blueprint, Means, Run, Change and Orchestration: one size */
 .fw, .beat--top { --fw-big: min(64vh, 82vw); }   /* the framework's width while it builds (its height is .875 of it) */
@@ -267,9 +267,9 @@ p, ul, h1, h2 { margin: 0; }
 .coll__mail:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; border-radius: 4px; }
 .coll__copy { font-size: var(--text-micro); color: var(--color-highlight); opacity: 0; transform: translateX(-4px); transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }   /* "Copy" on hover, "Copied" after a click */
 .coll__mail:hover .coll__copy, .coll__mail:focus-visible .coll__copy, .coll__mail.is-copied .coll__copy { opacity: 1; transform: none; }
-.meet { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); }
-.meet--fw { right: calc(var(--gutter) + 5.2rem); transition: right .5s var(--ease-out), color .3s ease, background-color .3s ease, opacity .5s ease; }
-.meet--fw.is-alone { right: var(--gutter); }   /* on the About page it takes the place of About us */   /* The Framework: straight to the problems and the framework (Kai), left of About us */
+.menu { position: fixed; z-index: 4; top: var(--nav-top); right: var(--gutter); display: flex; gap: var(--space-2); }   /* Framework and About on one line, also on phones (Maarten) */
+.meet { transition: color .3s ease, background-color .3s ease, opacity .5s ease; }
+.meet:not(.meet--fw).is-hidden { display: none; }   /* on the About page Framework takes the place of About */
 .meet:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
 .meet.is-hidden { opacity: 0; pointer-events: none; }
 .is-loading .meet { opacity: 0; pointer-events: none; }
@@ -599,10 +599,85 @@ p, ul, h1, h2 { margin: 0; }
 @media (max-width: 720px) { .panel__back { margin-top: var(--space-3); } }
 /* the menu (The Framework, About us): text only, no fill (Maarten) */
 .meet { background: none; margin-right: calc(-1 * var(--space-3)); } .meet:hover { background: none; color: var(--color-text-muted); }   /* the padding stays as the hit area; the text ends on the page edge */
-@media (max-width: 720px) { .meet--fw, .meet--fw.is-alone { right: var(--gutter); } .meet:not(.meet--fw) { top: calc(var(--nav-top) + 1.35rem); transition: top .5s var(--ease-out), color .3s ease, opacity .5s ease; } .meet--fw.is-hidden + .meet { top: var(--nav-top); } }   /* phones: the menu right-aligned, Our framework above About us with a small gap; About us moves up when Our framework is hidden (Maarten) */
 @media (min-width: 721px) {   /* the framework stop: with a part's panel open, the figure, its heading and the Backstage link move left only as far as needed, so the panel (right) never lies over it */
   :root { --fw-x: min(50%, calc(100% - var(--gutter) - var(--part-panel) - var(--space-6) - var(--problems-fw-size) * .28)); }
   .fw.is-side.has-focus, .problems.has-focus .problems__head--fw, .problems.has-focus .problems__hint--fw, .problems.has-focus .problems__door { left: var(--fw-x); }   /* only as far left as the panel needs (the frame is .56 of the figure's width): on a wide screen it stays put (Maarten) */
   .drawer--right { right: auto; left: calc(var(--fw-x) + var(--problems-fw-size) * .28 + var(--space-6)); transform: translateX(var(--space-6)); }   /* the panel right next to the frame, also on a wide screen (Maarten); it slides in a little */
   .problems__head--fw, .problems__hint--fw, .problems .problems__door { transition: left 1s var(--ease-in-out), opacity .8s ease; }
 }
+
+/* ===== The gallery look (Maarten, Dec 2026): Instrument Sans, two tones, no glass on the cards and the player bar, thin lines, square corners.
+   One layer over the rules above (:root raises it above them); the 3D scene, the story and the words are untouched. ===== */
+html:root {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --g-text: #EDEDEB; --g-muted: #A3A3A0; --g-dim: #8C8C8A; --g-line: rgb(255 255 255 / .12); --g-red: #C8322B;
+  --color-text: var(--g-text); --color-text-muted: var(--g-dim); --color-body: var(--g-muted); --color-highlight: var(--g-text);
+  --text-body: .8125rem; --leading-body: 1.5; --text-ui: .75rem;
+  --radius-btn: 0; --radius-glass: 0;
+  --g-margin: 64px;
+  --brand-nudge: 17px;   /* the 10px wordmark centred on the menu line (44px targets from --nav-top) */
+}
+@media (max-width: 720px) { html:root { --g-margin: 24px; --text-body: .75rem; } }
+html:root { --gutter: var(--g-margin); }
+
+/* the wordmark */
+:root .brand { font: 500 10px/1 var(--font-sans); letter-spacing: .22em; color: var(--g-text); }
+
+/* the menu: one line, small and grey */
+:root .meet { font: 400 13px/1 var(--font-sans); color: var(--g-text); padding: 15px 10px; margin: 0; min-height: 44px; }
+:root .meet:hover { color: #fff; }
+:root .menu { gap: 0; margin-right: -10px; }
+
+/* lines over the film: two tones */
+:root .beat__title, :root .loader__open b { color: var(--g-text); }
+:root .beat__lead, :root .beat__lines li, :root .loader__open i { color: var(--g-dim); }
+:root .beat__lines li:nth-child(4) { color: var(--g-text); }
+
+/* the card: no glass, no fill; the words stand on the scene, a soft shapeless dark behind them only for reading; the compass stays */
+:root .panel.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; }
+:root .veil { background: radial-gradient(ellipse 60% 70% at 0% 70%, rgb(10 6 5 / .72), rgb(10 6 5 / .42) 55%, transparent 80%); }
+:root .panel { padding: 0; left: var(--g-margin); }
+:root .compass { margin: 0 0 var(--space-2) var(--space-4); }   /* no glass edge to hang over: inside the text column */
+@media (max-width: 720px) { :root .compass { margin: 0 0 var(--space-2) var(--space-3); } }
+:root .panel__kicker { font: 400 12px/1.5 var(--font-sans); color: var(--g-dim); margin-bottom: var(--space-3); }
+:root .panel__title { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-text); }
+:root .panel__cap { font: 500 clamp(26px, 2.6vw, 38px)/1.1 var(--font-sans); letter-spacing: -.02em; color: var(--g-dim); }
+:root .panel__title:has(+ .panel__cap:not([hidden])) { margin-bottom: 0; }
+:root .panel__body, :root .panel__rel { font: 400 13px/1.5 var(--font-sans); color: var(--g-muted); }
+:root .panel__relk { font: 500 13px/1.5 var(--font-sans); color: var(--g-text); }
+:root .panel__steps { gap: 4px; }
+:root .panel__step > span { height: 1px; border-radius: 0; background: rgb(255 255 255 / .15); }
+:root .panel__step:hover > span { height: 1px; }
+:root .panel__step i { background: var(--g-text); }
+
+
+/* the player bar: no glass, thin lines, no dot */
+:root .timeline { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; left: var(--g-margin); }
+:root .timeline__line { height: 1px; border-radius: 0; background: rgb(255 255 255 / .15); }
+:root .timeline__seg:hover .timeline__line { height: 1px; background: rgb(255 255 255 / .3); }
+:root .timeline__fill { background: var(--g-text); }
+:root .timeline__dot { display: none; }
+:root .timeline__bar { gap: 4px; }
+:root .timeline__btn { width: 44px; height: 44px; border-radius: 0; }
+:root .timeline__btn:hover { background: none; color: var(--g-muted); }
+:root .timeline__btn svg, :root .scroll-cue svg { stroke-width: 1.25; }
+:root .timeline__btn--play .i-play { fill: none; stroke: currentColor; }
+:root .sound__spk { fill: none; stroke: currentColor; }
+:root .timeline__label { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; color: var(--g-muted); font: 400 12px/1.5 var(--font-sans); }
+
+/* Sound on? Yes and No in a small block each: square, soft fill, Yes light */
+:root .sound-ask p { font: 400 13px/1 var(--font-sans); color: var(--g-muted); }
+:root .sound-ask button { padding: 7px 12px; border-radius: 0; font: 500 12px/1 var(--font-sans); color: var(--g-text); background: rgb(255 255 255 / .1); }
+:root .sound-ask button[data-sound-yes] { background: var(--g-text); color: #14100E; }
+:root .sound-ask button:hover { background: rgb(255 255 255 / .18); } :root .sound-ask button[data-sound-yes]:hover { background: #fff; }
+
+/* the framework keeps its own look (Maarten: as it was); only its heading changes */
+:root .problems__head, :root .problems__hint { text-shadow: none; }
+:root .problems__hint { color: var(--g-dim); }
+@media (max-width: 720px) { :root .veil { background: linear-gradient(to top, rgb(10 6 5 / .8), rgb(10 6 5 / .55) 45%, transparent 72%); } }   /* phones: the card lies over the busy grass */
+
+/* the player bar lines up with the card above it: the first and last icon stand on the card's edges (each 14px icon sits in a 44px hit area) */
+:root .timeline { padding: 0; left: calc(var(--g-margin) - 15px); width: calc(var(--timeline-width) + 30px); }
+/* Backstage: its bar at the height of the menu on the page (the menu's 44px targets start at --nav-top) */
+:root .door { --door-bar: calc(var(--nav-top) + 44px); }
+@media (max-width: 720px) { :root .door { --door-bar: calc(var(--nav-top) + 88px); } :root .door__barin { padding-top: var(--nav-top); } }

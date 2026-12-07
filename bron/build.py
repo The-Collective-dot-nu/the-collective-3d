@@ -110,6 +110,6 @@ else:
     out = os.path.join(REPO, "test.html" if test else "index.html")
     css = r(S, "styles.css"); open(os.path.join(out_dir, "styles.css"), "w", encoding="utf-8").write(css)   # index.html linkt naar site/styles.css
     link = '<link rel="stylesheet" href="site/styles.css">'; assert link in s
-    s = s.replace(link, '<link rel="stylesheet" href="site/styles.css?v=' + hashlib.md5(css.encode()).hexdigest()[:8] + '">')   # nieuwe versie = nieuwe link, dus de browser haalt nooit een oude stylesheet uit zijn cache
+    s = s.replace(link, '<link rel="stylesheet" href="site/styles.css?v=' + hashlib.md5(css.encode()).hexdigest()[:8] + '">')
     if not test: open(os.path.join(out_dir, "3d.html"), "w", encoding="utf-8").write(REDIRECT)   # oude links naar site/3d.html sturen door naar de hoofd-URL
 open(out, "w", encoding="utf-8").write(s); print(out, round(len(s) / 1e6, 2), "MB")

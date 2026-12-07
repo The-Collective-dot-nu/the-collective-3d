@@ -198,6 +198,7 @@
   const showLines = S => { const n = S.lines ?? 4; lineEls.forEach(li => li.classList.toggle("is-shown", +li.dataset.line <= n)); };
   const lineEls = [...document.querySelectorAll("[data-line]")], fwEl = $("#fw");
   let FW_BOX = "0 0 640 560";   // the frame's box, for the compass
+  let FW_R = 0;   // the frame's corner as a share of its width: the glass behind it gets the same round corners as the arrow
   { // the framework figure (Maarten, Dec 2026; was the round B2): a square frame for Orchestration with its arrow, three bands, two columns that rise above them with their names inside
     const CX = 320, CY = 262;   // all colours and the text sizes come from styles.css (.fw .part, .fw .ring, .fw .arc, .fw .sub): the parts look like the panels
     const P = 24, BH = 72, BG = 16, HH = 62, CW = 88, CG = 12, RX = 8, FR = 12;   // P: one margin all round inside the frame; the bands end where Change ends
@@ -208,7 +209,7 @@
       return `<g class="k" data-k="${k}">${box(bandL, y, bandR - bandL, BH)}<text class="lab band" x="${bandL + 14}" y="${y + 32}">${l}</text><text class="sub" x="${bandL + 14}" y="${y + 52}">${sub}</text></g>`; };
     const col = (x, k, l, sub) => `<g class="k" data-k="${k}">${box(x, colTop, CW, HH + 3 * BH + 2 * BG)}<text class="lab" x="${x + CW / 2}" y="${colTop + 24}" text-anchor="middle">${l}</text>${sub.map((t, j) => `<text class="sub sub--foot" x="${x + CW / 2}" y="${colTop + 41 + j * 13}" text-anchor="middle">${t}</text>`).join("")}</g>`;   // the name and its note at the top of the column, above the bands
     const frame = `M ${CX} ${T} H ${Rf - FR} A ${FR} ${FR} 0 0 1 ${Rf} ${T + FR} V ${B - FR} A ${FR} ${FR} 0 0 1 ${Rf - FR} ${B} H ${Lf + FR} A ${FR} ${FR} 0 0 1 ${Lf} ${B - FR} V ${T + FR} A ${FR} ${FR} 0 0 1 ${Lf + FR} ${T} H ${CX - 26}`;   // clockwise from the top, ending just before its start
-    FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`;
+    FW_BOX = `${Lf - 4} ${T - 4} ${H + 8} ${H + 8}`; FW_R = FR / H;
     fwEl.innerHTML = `<defs><marker id="fwArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker><filter id="fwBlur" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
       <rect class="ring" x="${Lf}" y="${T}" width="${H}" height="${H}" rx="${FR}"/>`
       + band(0, "p", "Plan", "the piece") + band(1, "b", "Blueprint", "the score") + band(2, "m", "Means", "the orchestra") + col(bandR - 2 * CW - CG, "r", "Run", ["tonight's", "concert"]) + col(bandR - CW, "c", "Change", ["next season's", "symphony"])
@@ -303,7 +304,7 @@
     fwEl.classList.toggle("is-on", !!S.fw); fwEl.classList.toggle("is-side", S.fw === "side"); fwEl.classList.toggle("is-coll", S.fw === "coll");
     if (!S.coll) meetFrom = null;   // leaving the About page in any way forgets where the button was pressed
     collEl.classList.toggle("is-on", !!S.coll); collEl.classList.toggle("is-overlay", !!S.coll && meetFrom !== null);   // opened with the button: a page over the story, with a cross
-    meetBtn.classList.toggle("is-hidden", !!S.coll); fwBtn.classList.toggle("is-hidden", !!S.problems); fwBtn.classList.toggle("is-alone", !!S.coll);   // The Framework hides where it leads
+    meetBtn.classList.toggle("is-hidden", !!S.coll); fwBtn.classList.toggle("is-hidden", !!S.problems);   // The Framework hides where it leads
     const fresh = S.fw === "big" && !reduceMQ.matches ? [...(S.show || "")].filter(k => !fwShown.has(k)) : [];
     flyClear(); fwShown = new Set(S.fw ? S.show || "" : "");
     fwEl.querySelectorAll(".k").forEach(g => { const k = g.dataset.k, on = (S.show || "").includes(k);
@@ -370,7 +371,17 @@
     m: ["*Means*, the people,", "instruments and budget", "to play as an *orchestra*."],
     o: ["*Orchestration*,", "keeping everything", "in time, as a", "*conductor*."] };   // short (Maarten, 5 Dec 2026)
   const FLY_NAME = { p: ["Plan", "the piece"], b: ["Blueprint", "the score"], m: ["Means", "the orchestra"], o: ["Orchestration", "the conductor"], r: ["Run", "tonight's concert"], c: ["Change", "next season's symphony"] };
-  function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); fwEl.classList.remove("is-flying"); }
+  function flyClear() { flyTimers.forEach(clearTimeout); flyTimers = []; fwEl.querySelectorAll(".fly").forEach(f => f.remove()); flyCalm(false); }
+  let blurV = 0, blurGoal = 0, blurRaf = 0;
+  function flyCalm(on) {   // the figure dims and blurs behind a sentence, and clears again: both glide (.3 s), so nothing pops between the sentences (an SVG filter cannot transition by CSS)
+    fwEl.classList.toggle("is-flying", on); blurGoal = on ? 4 : 0;
+    const fe = fwEl.querySelector("#fwBlur feGaussianBlur");
+    if (reduceMQ.matches) { blurV = blurGoal; fe.setAttribute("stdDeviation", blurV); fwEl.classList.toggle("is-blur", blurV > 0); return; }
+    if (blurRaf) return; let last = performance.now();
+    const step = now => { const dt = (now - last) / 1000; last = now; blurV = blurGoal > blurV ? Math.min(blurGoal, blurV + dt * 4 / 0.3) : Math.max(blurGoal, blurV - dt * 4 / 0.3);
+      fe.setAttribute("stdDeviation", blurV.toFixed(2)); fwEl.classList.toggle("is-blur", blurV > 0.01);
+      blurRaf = blurV !== blurGoal ? requestAnimationFrame(step) : 0; };
+    blurRaf = requestAnimationFrame(step); }
   function flyIn(g, done) {
     const k0 = g.dataset.k, sent = FLY_SENT[k0], [name, sub] = FLY_NAME[k0], f = document.createElementNS("http://www.w3.org/2000/svg", "g"); f.setAttribute("class", "fly");
     const u = 640 / fwEl.getBoundingClientRect().width, beatPx = parseFloat(getComputedStyle(beats.fw.querySelector(".beat__title")).fontSize), fs = beatPx * u, LH = fs * LEADING_HEAD, gap = SPACE_1 * u;   // the size of "What holds it together" in the figure's own units (once per part, not per frame)
@@ -378,12 +389,12 @@
     if (sent) { const y0 = 270 - (sent.length - 1) * LH / 2 + fs * 0.35;   // the lines centred on the figure
       f.innerHTML = sent.map((l, j) => `<text class="fly__line" x="320" y="${y0 + j * LH}" text-anchor="middle">${l.split(/(\*[^*]+\*)/).filter(Boolean).map(w => w[0] === "*" ? `<tspan class="fly__hl">${w.slice(1, -1)}</tspan>` : w).join("")}</text>`).join(""); }
     else { const y = 270 - (LH + gap) / 2 + fs * 0.35; f.innerHTML = `<text class="fly__name" x="320" y="${y.toFixed(1)}" text-anchor="middle">${name}</text><text class="fly__sub" x="320" y="${(y + LH + gap).toFixed(1)}" text-anchor="middle">${sub}</text>`; }   // Run and Change: name white over its sub grey, as the beat
-    fwEl.appendChild(f); fwEl.classList.add("is-flying");   // the rest dims and blurs while the name stands big (Kai: option C)
+    fwEl.appendChild(f); flyCalm(true);   // the rest dims and blurs while the sentence stands (Kai: option C)
     const lab = g.querySelector(".lab"), t = lab.getBBox(), c = f.getBBox(), k = t.height / (c.height * 0.55);   // land on the part's own label
     const dx = t.x + t.width / 2 - 320, dy = t.y + t.height / 2 - 270;
     requestAnimationFrame(() => f.classList.add("is-in"));
     const hold = sent ? 2000 : 1250;   // a sentence stays long enough to read
-    flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); fwEl.classList.remove("is-flying"); }, hold),
+    flyTimers.push(setTimeout(() => { f.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(3)})`; f.classList.add("is-out"); flyCalm(false); }, hold),   // the sentence shrinks and fades into the part's label (Maarten: as it was), while the blur glides away
       setTimeout(done, hold + 240), setTimeout(() => f.remove(), hold + 800));   // the name stays big about 1.2 s (Kai: it went too fast)
   }
   /* ---------- music: asked once the site is ready; The Show Goes On under the story, a scratch into The Next Episode when the view goes to Change ---------- */
@@ -1014,7 +1025,7 @@
     { // the glass behind the diagram follows its frame: place, size and fade
       const o = +getComputedStyle(fwEl).opacity;
       if (o > 0.005) { const c = fwEl.querySelector(":scope > .ring").getBoundingClientRect(), p = fwGlass.offsetParent.getBoundingClientRect();
-        fwGlass.style.transform = `translate(${(c.left - p.left).toFixed(1)}px, ${(c.top - p.top).toFixed(1)}px)`; fwGlass.style.width = c.width.toFixed(1) + "px"; fwGlass.style.height = c.height.toFixed(1) + "px"; }
+        fwGlass.style.transform = `translate(${(c.left - p.left).toFixed(1)}px, ${(c.top - p.top).toFixed(1)}px)`; fwGlass.style.width = c.width.toFixed(1) + "px"; fwGlass.style.height = c.height.toFixed(1) + "px"; fwGlass.style.borderRadius = (c.width * FW_R).toFixed(1) + "px"; }
       fwGlass.style.opacity = o.toFixed(3);
     }
     { // the active segment fills with the progress through its steps

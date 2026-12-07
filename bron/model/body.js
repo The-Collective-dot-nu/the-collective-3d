@@ -3,7 +3,7 @@
   const small = Math.min(innerWidth, innerHeight) < 640;
   const canvas = document.getElementById("c");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });   // the canvas only gets the film pass's full-screen quad; the scene itself is multisampled in the film target
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));   // at most 2 (Maarten, Dec 2026; phones had 1.5)
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -942,13 +942,16 @@
     iron.build(g);
     return g;
   }
+  function boardGround(x, z, ry) {   // the height of the higher foot: on a slope the other foot sank into the ground (the right leg seemed to be missing)
+    const d = BW / 2 + 0.015, c = Math.cos(ry), sn = Math.sin(ry);
+    return Math.max(terrainH(x + c * d, z - sn * d), terrainH(x - c * d, z + sn * d), terrainH(x, z)); }
   const bord = makeBoard(group("Bord", RUN), BOARD); bord.userData.count = 1;
-  const [bxx, bzz] = toThree(BOARD.x, BOARD.y); bord.position.set(bxx, terrainH(bxx, bzz), bzz); bord.rotation.y = BOARD.rotY;   // on the ground beside the stage
+  const [bxx, bzz] = toThree(BOARD.x, BOARD.y); bord.position.set(bxx, boardGround(bxx, bzz, BOARD.rotY), bzz); bord.rotation.y = BOARD.rotY;   // on the ground beside the stage
 
   // CHANGE · morgen: next season's board and a small mixed team rehearsing the next piece, on the terrace at the rim
   const CHG = group("CHANGE · morgen", root);
   const bord2 = makeBoard(group("Bord · volgend seizoen", CHG), NEXT.board); bord2.userData.count = 1;
-  bord2.position.set(NEXT.board.at[0], terrainH(...NEXT.board.at), NEXT.board.at[1]); bord2.rotation.y = NEXT.board.rotY;
+  bord2.position.set(NEXT.board.at[0], boardGround(...NEXT.board.at, NEXT.board.rotY), NEXT.board.at[1]); bord2.rotation.y = NEXT.board.rotY;
   const dir2 = group("Dirigent · volgend seizoen", CHG); dir2.userData.count = 1;   // the conductor stands beside the board (placed by the loader)
   { const ry = NEXT.board.rotY, [bx, bz] = NEXT.board.at, sx = Math.cos(ry), sz = -Math.sin(ry), fx = Math.sin(ry), fz = Math.cos(ry);
     const x = bx + sx * 1.15 + fx * 0.35, z = bz + sz * 1.15 + fz * 0.35; dir2.position.set(x, terrainH(x, z), z); dir2.rotation.y = ry - 0.4; }

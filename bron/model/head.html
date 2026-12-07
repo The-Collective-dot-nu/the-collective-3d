@@ -138,6 +138,6 @@ details[open] > summary .tw { transform: rotate(90deg); }
     base: 6, slope: 0.123, rise: 650, ampNear: 3.5, ampFar: 9.5, crest: 1700, crestSoft: 150, fall: 0.5,   // the ground rises slowly away from the bowl, so row after row shows above the rim; beyond the crest it falls away, rounded over crestSoft metres (a calm horizon line)
     color: 0x090a10, shade: 0x34548a, shadeAmount: 0.52, rose: "0.30, 0.16, 0.16", roseAmount: 0.5, sunFrom: 0.1, sunTo: 0.9,   // soft contrast: slate blue, a gentle rose toward the low sun
     relief: 0.1, reliefScale: 0.05,                                              // fine folds on every slope (smoother, Maarten: no glitchy sharp corners; octaves 4, gain .36, relief .1)
-    haze: 0x3a4468, hazeFrom: 700, hazeTo: 2400, hazeMax: 0.28 };   // linear colour: after the film look it meets the sky
+    haze: 0x3a4468, hazeFrom: 600, hazeTo: 2200, hazeMax: 0.5 };   // linear colour: after the film look it meets the sky; a light fog that softens the seam between the far land and the sky (Maarten, Dec 2026; was 700, 2400, 0.28)
   const SUN = { color: 0xff9650, intensity: 3.4, pos: [70, 21, 26], target: [0, 0, -6] };   // golden hour: very low, warm, raking from the right
   const GHOST = 0.07;
