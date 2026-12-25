@@ -1535,10 +1535,12 @@
       const waist = around(top), pos = [], idx = [];
       for (let i = 0; i <= ROWS; i++) { const k = i / ROWS, y = top - len * k, own = y > -0.12 ? around(y) : null, e = k * (0.55 + 0.45 * k);
         for (let j = 0; j <= SEG; j++) { const a = j / SEG * 2 * Math.PI, hem = 1 / Math.hypot(Math.cos(a) / 0.29, Math.sin(a) / 0.235), fold = 0.007 * k * k * Math.sin(a * 7 + 1);
-          const r = Math.max(waist[j % SEG] + 0.003 + (hem - waist[j % SEG]) * e, own ? own[j % SEG] + 0.004 : 0) + fold; pos.push(pp.x + Math.cos(a) * r, pp.y + y, pp.z + Math.sin(a) * r); } }
+          const out = -0.006 + 0.011 * Math.min(1, i / 3);   // the top edge starts inside the jacket and comes out through the cloth: no rim
+          const r = Math.max(waist[j % SEG] + out + (hem - waist[j % SEG]) * e, own ? own[j % SEG] + out : 0) + fold; pos.push(pp.x + Math.cos(a) * r, pp.y + y, pp.z + Math.sin(a) * r); } }
       for (let i = 0; i < ROWS; i++) for (let j = 0; j < SEG; j++) { const a = i * (SEG + 1) + j, b = a + SEG + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
       { const n = g.attributes.normal, u = V(0, 0, 0), w = V(0, 0, 0); for (let i = 0; i <= ROWS; i++) { const a = i * (SEG + 1), b = a + SEG; u.fromBufferAttribute(n, a).add(w.fromBufferAttribute(n, b)).normalize(); n.setXYZ(a, u.x, u.y, u.z); n.setXYZ(b, u.x, u.y, u.z); } }   // closed all round
+      { const n = g.attributes.normal, u = V(0, 0, 0), w = V(0, 0, 0); for (let i = 0; i < 6; i++) for (let j = 0; j <= SEG; j++) { const q = i * (SEG + 1) + j, a = j / SEG * 2 * Math.PI, k = 1 - i / 6; u.fromBufferAttribute(n, q).lerp(w.set(Math.cos(a) / 1.25, 0, Math.sin(a) * 1.25).normalize(), k * 0.8).normalize(); n.setXYZ(q, u.x, u.y, u.z); } }   // near the waist it catches the light like the jacket
       const coat = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(0xCC272E).convertSRGBToLinear(), roughness: 0.82, side: THREE.DoubleSide, envMapIntensity: 0.25 })); coat.name = "Jas";   // the jacket's own red, from its texture
       coat.castShadow = true; scene.add(coat); coat.updateMatrixWorld(); pel.attach(coat); }
     const rest = []; body.traverse(o => { if (o.isBone) rest.push([o, o.quaternion.clone()]); });
