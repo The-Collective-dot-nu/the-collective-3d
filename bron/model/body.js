@@ -106,19 +106,44 @@
     board:   { color: 0x303030, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.8 },   // printed board: readable in sun and shade
     podium:  { color: 0x2b1d18, roughness: 0.8 },
     shoe:    { color: 0x060505, roughness: 0.3, metalness: 0.05, envMapIntensity: 0.5 },
-    varnish: { color: 0x1f0803, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.15 },   // dark polished varnish
+    varnish: { color: 0x1c0b04, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.3 },   // dark brown varnish with a soft shine: the red stays for the conductor
     maple:   { color: 0xd8b07a, roughness: 0.6 },
     gut:     { color: 0xd8d2c4, roughness: 0.4, metalness: 0.6 },
   };
   const SKIN = [0xe0b896, 0xc99470, 0xa8714f, 0x7a4a30, 0x5a3524];
   const HAIR = [0x1A0E0A, 0x3a2418, 0x6b4a2e, 0x8f877f, 0x241510];
   const CLOTHES = [0x2a1d18, 0x3b2a22, 0x4a3a30, 0x5C2414, 0x6b5a4a, 0x2f2a2a, 0x7a6a55];
-  const SHEET = (() => {   // staff paper for the music stands
-    const cv = document.createElement("canvas"); cv.width = 128; cv.height = 96; const x = cv.getContext("2d");
-    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, 128, 96); x.strokeStyle = "#2a1d18"; x.fillStyle = "#2a1d18";
-    for (let s = 0; s < 4; s++) { for (let l = 0; l < 5; l++) { const y = 12 + s * 22 + l * 3; x.beginPath(); x.moveTo(8, y); x.lineTo(120, y); x.stroke(); }
-      for (let n = 0; n < 10; n++) { x.beginPath(); x.ellipse(14 + n * 10.5, 12 + s * 22 + ((n * 5 + s * 3) % 5) * 3, 2.2, 1.6, -0.4, 0, 7); x.fill(); } }
-    const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
+  const SHEET = (() => {   // a printed score for the music stands: clefs, bar lines, stems, beams and slurs (the conductor's stand fills the screen in Blueprint)
+    const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 698; const x = cv.getContext("2d"), ink = "#2a1d18";
+    const rnd = (() => { let a = 11; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, 1024, 698); x.strokeStyle = x.fillStyle = ink; x.lineCap = "round";
+    const line = (x0, y0, x1, y1, w) => { x.lineWidth = w; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); };
+    const G = 9;   // the space between two staff lines
+    const clef = (cx, y) => { x.lineWidth = 3; x.beginPath(); x.moveTo(cx + 3, y + 3 * G); x.bezierCurveTo(cx - 9, y + 2.8 * G, cx - 7, y + 1.7 * G, cx + 3, y + 2 * G); x.bezierCurveTo(cx + 14, y + 2.2 * G, cx + 13, y + 4.1 * G, cx, y + 4 * G);
+      x.bezierCurveTo(cx - 18, y + 3.8 * G, cx - 14, y + 1.7 * G, cx - 1, y + 0.8 * G); x.bezierCurveTo(cx + 11, y - 0.2 * G, cx + 7, y - 1.9 * G, cx + 2, y - 1.1 * G); x.bezierCurveTo(cx - 5, y, cx + 3, y + 3 * G, cx + 5, y + 5 * G); x.bezierCurveTo(cx + 5, y + 6 * G, cx - 4, y + 6 * G, cx - 5, y + 5.2 * G); x.stroke(); };
+    for (let pg = 0; pg < 2; pg++) {   // two facing pages
+      const L = 44 + pg * 500, R = L + 436;
+      for (let s = 0; s < 6; s++) {
+        const y = 62 + s * 104; for (let l = 0; l < 5; l++) line(L, y + l * G, R, y + l * G, 1.3);
+        clef(L + 18, y); line(L, y, L, y + 4 * G, 2);
+        const bars = 3, x0 = L + 44, bw = (R - x0) / bars; let p = 4 + Math.floor(rnd() * 3);
+        for (let b = 0; b < bars; b++) {
+          const bx = x0 + b * bw; line(bx + bw, y, bx + bw, y + 4 * G, b === bars - 1 && s === 5 && pg ? 5 : 2);
+          const kind = rnd(), n = kind < 0.35 ? 8 : kind < 0.8 ? 4 : 2, dx = (bw - 18) / n, notes = [];
+          for (let k = 0; k < n; k++) { p = Math.max(0, Math.min(8, p + Math.round((rnd() - 0.5) * 4))); notes.push([bx + 14 + k * dx, y + p * G / 2]); }
+          const group = n === 8 ? 4 : 1;
+          for (let g = 0; g < n; g += group) {
+            const set = notes.slice(g, g + group), up = set.reduce((a, q) => a + q[1], 0) / set.length > y + 2 * G, sx = up ? 5 : -5, dir = up ? -1 : 1;
+            const end = up ? Math.min(...set.map(q => q[1])) - 27 : Math.max(...set.map(q => q[1])) + 27;
+            for (const [nx, ny] of set) { x.save(); x.translate(nx, ny); x.rotate(-0.35); x.beginPath(); x.ellipse(0, 0, 6, 4.2, 0, 0, 7); if (n === 2) { x.lineWidth = 2; x.stroke(); } else x.fill(); x.restore(); line(nx + sx, ny, nx + sx, group > 1 ? end : ny + dir * 29, 1.6); }
+            if (group > 1) { x.lineCap = "butt"; line(set[0][0] + sx, end, set[group - 1][0] + sx, end, 5); x.lineCap = "round"; }
+          }
+          if (rnd() < 0.45) { const a = notes[0], z = notes[n - 1], t = Math.min(a[1], z[1], y) - 12; x.lineWidth = 1.8; x.beginPath(); x.moveTo(a[0], t); x.quadraticCurveTo((a[0] + z[0]) / 2, t - 14, z[0], t); x.stroke(); }
+        }
+      }
+    }
+    const fold = x.createLinearGradient(482, 0, 542, 0); fold.addColorStop(0, "rgba(60,40,30,0)"); fold.addColorStop(0.5, "rgba(60,40,30,.28)"); fold.addColorStop(1, "rgba(60,40,30,0)"); x.fillStyle = fold; x.fillRect(482, 0, 60, 698);
+    const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
   })();
   const NOISE_GLSL = `
     float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -237,15 +262,20 @@
   function bow(part, a, b) { seg(part, a, b, 0.004, "ebony", false); seg(part, a.clone().add(V(0, -0.015, 0)), b.clone().add(V(0, -0.015, 0)), 0.002, "ivory", false); }
 
   // Refined strings for the real-person musicians: one carved outline at cello size, scaled for violin, viola and double bass.
-  const CELLO_BODY = (() => {
-    const e = (y, cy, ry, rx) => rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / ry) ** 2));
-    const w = y => Math.max(e(y, -0.165, 0.21, 0.22), e(y, 0.19, 0.185, 0.17), 0.012);
-    const pts = [], N = 60;
-    for (let i = 0; i <= N; i++) { const y = -0.375 + 0.75 * i / N; pts.push(V(w(y), y, 0)); }
-    for (let i = N; i >= 0; i--) { const y = -0.375 + 0.75 * i / N; pts.push(V(-w(y), y, 0)); }
+  const CELLO_BODY = (() => {   // half widths from the bottom to the neck: the two bouts, the waist and the corners between them
+    const run = pts => new THREE.CatmullRomCurve3(pts.map(([w, y]) => V(w, y, 0))).getPoints(pts.length * 3).map(p => [Math.max(0.004, p.x), p.y]);
+    const half = [...run([[0.004, -0.375], [0.09, -0.368], [0.165, -0.33], [0.209, -0.262], [0.219, -0.195], [0.2, -0.125], [0.17, -0.075], [0.172, -0.052]]),
+      ...run([[0.15, -0.044], [0.124, -0.01], [0.114, 0.035], [0.119, 0.08], [0.139, 0.112]]), ...run([[0.153, 0.121], [0.146, 0.142], [0.158, 0.19], [0.168, 0.245], [0.155, 0.31], [0.105, 0.355], [0.03, 0.374]])];
+    const pts = [...half.map(([w, y]) => V(w, y, 0)), ...half.reverse().map(([w, y]) => V(-w, y, 0))];
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: 0.11, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.008, bevelSegments: 3, curveSegments: 8 });
-    g.translate(0, 0, -0.055); return g;
+    g.translate(0, 0, -0.055); return smoothEdges(g, 0.72);
   })();
+  function smoothEdges(g, minDot) {   // round sides instead of flat strips: normals averaged where faces meet at a small angle (minDot = cosine), sharp corners stay
+    const p = g.attributes.position, n = g.attributes.normal, at = new Map(), out = new Float32Array(n.count * 3), a = V(0, 0, 0), b = V(0, 0, 0), sum = V(0, 0, 0);
+    for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(q => Math.round(q * 1e4)).join(); at.has(k) ? at.get(k).push(i) : at.set(k, [i]); }
+    for (const l of at.values()) for (const i of l) { a.fromBufferAttribute(n, i); sum.set(0, 0, 0); for (const j of l) { b.fromBufferAttribute(n, j); if (a.dot(b) > minDot) sum.add(b); } sum.normalize().toArray(out, i * 3); }
+    g.setAttribute("normal", new THREE.BufferAttribute(out, 3)); return g;
+  }
   // base: bottom edge of the body, d: long axis toward the scroll, zHint: where the top plate faces, k: size (cello 1).
   function refinedString(ins, base, d, zHint, k, endpin) {
     d = d.clone().normalize();
@@ -273,13 +303,15 @@
     const X = new THREE.Vector3().setFromMatrixColumn(B, 0).normalize(), Z = new THREE.Vector3().setFromMatrixColumn(B, 2).normalize();
     return { at, neck: at(0, 0.46, top + 0.03), string: at(0, 0.1, top + 0.06), X, Z, d };
   }
+  const BOW = { name: "Strijkstok" };   // the bow keeps its own material name: on the site it moves with the right arm (story.js, "the orchestra is alive")
   function refinedBow(ins, frog, tip) {
+    ins.bow = { frog: frog.clone(), dir: tip.clone().sub(frog).normalize() };
     const mid = frog.clone().lerp(tip, 0.5).add(V(0, 0.012, 0));
-    ins.add(new THREE.CylinderGeometry(0.0045, 0.0055, frog.distanceTo(mid), 6), "ebony", along(frog, mid));
-    ins.add(new THREE.CylinderGeometry(0.0035, 0.0045, mid.distanceTo(tip), 6), "ebony", along(mid, tip));
+    ins.add(new THREE.CylinderGeometry(0.0045, 0.0055, frog.distanceTo(mid), 6), "ebony", along(frog, mid), BOW);
+    ins.add(new THREE.CylinderGeometry(0.0035, 0.0045, mid.distanceTo(tip), 6), "ebony", along(mid, tip), BOW);
     const hf = frog.clone().add(V(0, -0.022, 0)), ht = tip.clone().add(V(0, -0.008, 0));
-    ins.add(new THREE.BoxGeometry(0.008, hf.distanceTo(ht), 0.001), "ivory", along(hf, ht));
-    ins.add(new THREE.BoxGeometry(0.012, 0.04, 0.026), "ebony", along(frog.clone().add(V(0, -0.012, 0)), frog.clone().lerp(tip, 0.06).add(V(0, -0.012, 0))));
+    ins.add(new THREE.BoxGeometry(0.008, hf.distanceTo(ht), 0.001), "ivory", along(hf, ht), BOW);
+    ins.add(new THREE.BoxGeometry(0.012, 0.04, 0.026), "ebony", along(frog.clone().add(V(0, -0.012, 0)), frog.clone().lerp(tip, 0.06).add(V(0, -0.012, 0))), BOW);
   }
   function twoBone(sh, target, L1, L2, pole) {   // elbow / knee position for a two-segment chain
     const d = target.clone().sub(sh), dist = Math.min(d.length(), L1 + L2 - 0.005), n = d.normalize();
@@ -433,7 +465,9 @@
     const base = V(jaw.x * 0.6 + clav.x * 0.4, jaw.y - 0.04 - lower, jaw.z * 0.6 + clav.z * 0.4), d = V(0.85, 0.1, 1).normalize(), c = refinedString(ins, base, d, V(-0.55, 1, 0.05), k);
     const S = c.at(0, -0.02, 0.13), frog = S.clone().add(c.X.clone().multiplyScalar(0.34)).add(c.Z.clone().multiplyScalar(0.01)), tip = S.clone().add(c.X.clone().multiplyScalar(-0.38));
     refinedBow(ins, frog, tip);
-    return { L: { t: c.at(-0.02, 0.5, -0.04).add(c.Z.clone().multiplyScalar(-0.03)), dir: c.Z.clone().multiplyScalar(0.7).add(c.d.clone().multiplyScalar(0.25)).add(c.X.clone().multiplyScalar(-0.5)), palm: c.X.clone().multiplyScalar(-0.7).add(c.Z.clone().multiplyScalar(0.5)), curl: 0.8, pole: V(-0.1, -1, 0.1) },
+    // the left hand comes up from below on the E-string side: the knuckles beside the neck, the fingers over it onto the strings, the thumb on the other side
+    const X = c.X, Z = c.Z, mix = (a, b, e = 0) => X.clone().multiplyScalar(a).add(Z.clone().multiplyScalar(b)).add(c.d.clone().multiplyScalar(e)), knuckle = c.at(0, 0.62, 0).add(mix(0.036, 0.072 * k)), up = mix(0.12, 1, 0.12).normalize();
+    return { L: { t: knuckle.clone().sub(up.clone().multiplyScalar(0.095)), dir: up, palm: mix(-1, 0.12), curl: 0.95, pole: V(-0.1, -1, 0.1), thumb: [mix(-0.75, 0.6, 0.35), mix(-0.25, 1, 0.15)] },
              R: { t: frog.clone().add(c.Z.clone().multiplyScalar(0.05)).add(c.X.clone().multiplyScalar(0.06)), dir: c.Z.clone().multiplyScalar(-0.6).add(c.X.clone().multiplyScalar(-0.75)), palm: c.Z.clone().multiplyScalar(-1).add(c.X.clone().multiplyScalar(0.2)), curl: 0.7, pole: V(-1, -0.5, -0.2) },
              legs: { spread: 0.06, footZ: 0.48 }, head: VIOLIN_HEAD };
   }
@@ -861,7 +895,7 @@
         else { const hands = INSTR[part](ins, h); pose = poseFor(part, hands); ins.build(mir); }
         const body = new Part("Lichaam"); seatedFigure(body, h, v, poseForV1(pose)); const stand = body.build(mir); stand.userData.standIn = true;
         m.position.set(x, y, z); m.rotation.y = Math.atan2(cx0 - x, cz0 - z);
-        MUS.push({ m, part, h, v, vi: vi - 1, pose, standIn: stand });
+        MUS.push({ m, part, h, v, vi: vi - 1, pose, bow: ins.bow, standIn: stand });
         standSets[sk].members.push({ m, x, y, z, bx, by, part });
       }
     });
@@ -969,7 +1003,7 @@
       else { const hands = INSTR[part](ins, h); pose = poseFor(part, hands); ins.build(mir); }
       const body = new Part("Lichaam"); seatedFigure(body, h, v, poseForV1(pose)); const stand = body.build(mir); stand.userData.standIn = true;
       m.position.set(x, gy, z); m.rotation.y = Math.atan2(rx - x, rz - z);
-      MUS.push({ m, part, h, v, vi: vi - 1, pose, standIn: stand, outfit: "repetitie" });
+      MUS.push({ m, part, h, v, vi: vi - 1, pose, bow: ins.bow, standIn: stand, outfit: "repetitie" });
       if (part !== "piano") { const ry = m.rotation.y, d = 0.95;   // each player has their own stand in rehearsal
         standObj(m, "Lessenaar", [m.name], 0, d, 0, Math.PI, {}); }
       else standObj(m, "Lessenaar", [m.name], 0, 0.42, 0.95, Math.PI, { h: 0.2, noPole: true });

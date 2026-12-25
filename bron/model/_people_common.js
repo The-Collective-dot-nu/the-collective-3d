@@ -76,10 +76,24 @@
         sm.position.copy(o.position); sm.quaternion.copy(o.quaternion); sm.scale.copy(o.scale); o.parent.add(sm); sm.bind(o.skeleton, o.bindMatrix); }
       o.removeFromParent(); });
     const b = n => body.getObjectByName(ue2rb(n));
-    { body.updateWorldMatrix(true, true); const pel = body.getObjectByName("Bip01_Pelvis"), pp = wpos(pel);   // long red coat to the knee (AD)
-      const g = new THREE.CylinderGeometry(0.2, 0.29, 0.66, 28, 1, true); g.scale(1, 1, 0.78);
-      const coat = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(0xB02832).convertSRGBToLinear(), roughness: 0.9, side: THREE.DoubleSide, envMapIntensity: 0.2 })); coat.name = "Jas";
-      coat.position.set(pp.x, pp.y + 0.1 - 0.33, pp.z); coat.castShadow = true; scene.add(coat); coat.updateMatrixWorld(); pel.attach(coat); }
+    { refresh(body); const pel = body.getObjectByName("Bip01_Pelvis"), pp = wpos(pel);   // long red coat to the knee (AD): the lower half grows out of the jacket, so there is no seam at the waist
+      const SEG = 48, ROWS = 16, top = 0.16, len = 0.72, p = V(0, 0, 0), pts = [];
+      body.traverse(o => { if (!o.isSkinnedMesh) return; const n = o.geometry.attributes.position.count;
+        for (let k = 0; k < n; k++) { if (/Arm|arm|Hand|Finger|Clav/.test(dominant(o, k))) continue; skinned(o, k, p); const y = p.y - pp.y; if (y > -0.2 && y < 0.3) pts.push([Math.atan2(p.z - pp.z, p.x - pp.x), Math.hypot(p.x - pp.x, p.z - pp.z), y]); } });
+      const around = y => {   // how far the jacket reaches in every direction at height y
+        const r = new Float32Array(SEG); for (const [a, d, h] of pts) { if (Math.abs(h - y) > 0.045) continue; const q = ((a / (2 * Math.PI) * SEG) % SEG + SEG) % SEG; for (const j of [Math.floor(q), Math.ceil(q)]) r[j % SEG] = Math.max(r[j % SEG], d); }
+        for (let pass = 0; pass < SEG && r.some(v => !v); pass++) { const c = r.slice(); for (let j = 0; j < SEG; j++) if (!c[j]) { const u = c[(j + SEG - 1) % SEG], w = c[(j + 1) % SEG]; r[j] = u && w ? (u + w) / 2 : u || w; } }
+        for (let pass = 0; pass < 2; pass++) { const c = r.slice(); for (let j = 0; j < SEG; j++) r[j] = Math.max(c[j], (c[(j + SEG - 1) % SEG] + c[j] * 2 + c[(j + 1) % SEG]) / 4); }
+        return r; };
+      const waist = around(top), pos = [], idx = [];
+      for (let i = 0; i <= ROWS; i++) { const k = i / ROWS, y = top - len * k, own = y > -0.12 ? around(y) : null, e = k * (0.55 + 0.45 * k);
+        for (let j = 0; j <= SEG; j++) { const a = j / SEG * 2 * Math.PI, hem = 1 / Math.hypot(Math.cos(a) / 0.29, Math.sin(a) / 0.235), fold = 0.007 * k * k * Math.sin(a * 7 + 1);
+          const r = Math.max(waist[j % SEG] + 0.003 + (hem - waist[j % SEG]) * e, own ? own[j % SEG] + 0.004 : 0) + fold; pos.push(pp.x + Math.cos(a) * r, pp.y + y, pp.z + Math.sin(a) * r); } }
+      for (let i = 0; i < ROWS; i++) for (let j = 0; j < SEG; j++) { const a = i * (SEG + 1) + j, b = a + SEG + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      { const n = g.attributes.normal, u = V(0, 0, 0), w = V(0, 0, 0); for (let i = 0; i <= ROWS; i++) { const a = i * (SEG + 1), b = a + SEG; u.fromBufferAttribute(n, a).add(w.fromBufferAttribute(n, b)).normalize(); n.setXYZ(a, u.x, u.y, u.z); n.setXYZ(b, u.x, u.y, u.z); } }   // closed all round
+      const coat = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(0xCC272E).convertSRGBToLinear(), roughness: 0.82, side: THREE.DoubleSide, envMapIntensity: 0.25 })); coat.name = "Jas";   // the jacket's own red, from its texture
+      coat.castShadow = true; scene.add(coat); coat.updateMatrixWorld(); pel.attach(coat); }
     const rest = []; body.traverse(o => { if (o.isBone) rest.push([o, o.quaternion.clone()]); });
     return { body, b, rest };
   }
@@ -90,9 +104,9 @@
     poseConductor(0);
     return body;
   }
-  function poseConductor(t) {
+  function poseConductor(t, up = 0) {   // up: both hands raised (m), for the upbeat
     const beat = Math.sin(t * 2.2), sway = Math.sin(t * 1.1);
-    poseArms(conductor, dir, { l: V(0.32, 1.32 + Math.sin(t * 2.2 + 1) * 0.05, 0.36), r: V(-0.34 + sway * 0.06, 1.36 + beat * 0.1, 0.4) }, beat, { l: 0.25, r: 0.75 }, V(0, 1, 0.1));
+    poseArms(conductor, dir, { l: V(0.32, 1.32 + Math.sin(t * 2.2 + 1) * 0.05 + up, 0.36), r: V(-0.34 + sway * 0.06, 1.36 + beat * 0.1 + up, 0.4) }, beat, { l: 0.25, r: 0.75 }, V(0, 1, 0.1));
     poseBaton();
   }
   function poseArms(cd, frame, hands, beat, curls, look) {   // spine upright, arms by two-bone IK to the given hand points (frame-local)
@@ -119,5 +133,5 @@
       baton.applyMatrix4(along(p0, p1)); scene.add(baton); baton.updateMatrixWorld(); hr.attach(baton); conductor.attached = true;
     }
   }
-  function tickPeople(t) { if (conductor && !reduceMotion) poseConductor(t); }
+  function tickPeople(t, up) { if (conductor && !reduceMotion) poseConductor(t, up); }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;

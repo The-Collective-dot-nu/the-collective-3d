@@ -6,6 +6,30 @@ Let op: deze repo is publiek. Geen klantnamen, prijzen, wachtwoorden of prospect
 
 ---
 
+## v1.18 (voorstel, nog niet live) – 25 december 2026 – Kai
+
+**Wat is veranderd**
+- Het orkest beweegt: iedereen ademt en wiegt licht, de strijkstokken gaan op en neer met de rechterarm. Uit bij "minder beweging" op het apparaat.
+- Het orkest speelt het verhaal mee: stil bij de opening, een opmaat en inzet bij de eerste stap (of zodra het geluid aan gaat), en de strijkers vallen stil als het koper wegdraait.
+- Violisten en altviolisten houden de hals vast; iedere musicus heeft een iets andere houding.
+- Jas van de dirigent: geen naad bij de taille, één kleur rood. De vorm is gelijk.
+- Strijkinstrumenten met ronde vorm en taille, bruinere lak; jurken matter; echte bladmuziek op de lessenaars.
+
+**Waarom**
+- Alleen de dirigent bewoog, en van dichtbij klopten de handen en de jas niet (Kai).
+
+**Hoe bekijk je het**
+- Branch `claude/project-thread-5fkdl3`. Kijk naar de opening en de eerste stap, "When one part is off", Blueprint (de partituur) en Orchestration.
+
+**Wat is nog open**
+- Tekenopdrachten en driehoeken zijn vrijwel gelijk aan v1.17; op een echte telefoon en met een videokaart is de snelheid nog niet gemeten.
+- De beweging loopt op een vast tempo, niet op de maat van de muziek.
+
+**Volgende stap voor de ander**
+- Eerst akkoord van Kai, daarna pull request en review door Maarten.
+
+---
+
 ## v1.17 – 7 december 2026 – Maarten
 
 **Wat is veranderd**

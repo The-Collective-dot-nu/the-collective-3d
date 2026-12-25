@@ -141,7 +141,7 @@
   function prePass(m, on) {   // the depth of a fading figure, drawn after the land and the stage and before every figure (renderOrder -0.5)
     let p = m.userData.pre;
     if (!p) { if (!on || m.isSkinnedMesh || m.isInstancedMesh || Array.isArray(m.material) || (m.material.isMeshBasicMaterial && m.material.alphaMap)) return;   // contact shadows and live conductors: none
-      const mat = m.material.alphaTest > 0 ? Object.assign(PRE_MAT.clone(), { map: m.material.map, alphaMap: m.material.alphaMap, alphaTest: m.material.alphaTest, side: m.material.side }) : PRE_MAT;   // hair cards: their cut-out shape
+      const mat = m.material.alphaTest > 0 ? Object.assign(PRE_MAT.clone(), { map: m.material.map, alphaMap: m.material.alphaMap, alphaTest: m.material.alphaTest, side: m.material.side }) : PRE_MAT; if (mat !== PRE_MAT && m.material.userData.live) liveMaterial(mat);   // hair cards: their cut-out shape
       p = m.userData.pre = new THREE.Mesh(m.geometry, mat); p.renderOrder = -0.5; p.castShadow = p.receiveShadow = false; p.frustumCulled = m.frustumCulled; p.userData.prePass = true; m.add(p); }
     p.visible = on;
   }
@@ -505,7 +505,7 @@
     $("[data-sound-yes]").addEventListener("click", () => answer(true));
     $("[data-sound-no]").addEventListener("click", () => answer(false));
     document.addEventListener("visibilitychange", () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });   // quiet in a background tab
-    return { tick: (S, since, moving) => { if (!fx || !on || S.id !== "t2") return; let n = moving ? -1 : Math.floor((since - 0.3) / SECTION_STEP); if (n > 3) n = 4; if (n === lastSec) return; lastSec = n; shape(n >= 0 && n < 4 ? SECTION_SOUND[SECT[n]] : {}, 0.08); }, probe: () => fx && { lp: Math.round(fx.lp.frequency.value), pg: +fx.peak.gain.value.toFixed(1), l: +fx.gl.gain.value.toFixed(2), r: +fx.gr.gain.value.toFixed(2), out: +fx.out.gain.value.toFixed(2), state: ctx.state }, sync: i => { want = want0(i); play(want); setSour(!!STOPS[i].off); lastI = i; if (on) fxFor(i); }, ask: () => { if (!on && document.body.classList.contains("is-intro")) { ask.classList.add("is-on"); if (innerWidth > 720) cue.classList.add("is-on"); } } };   // desktop: the arrow down comes with Sound on? (phones: it takes its place after the answer)
+    return { on: () => on, tick: (S, since, moving) => { if (!fx || !on || S.id !== "t2") return; let n = moving ? -1 : Math.floor((since - 0.3) / SECTION_STEP); if (n > 3) n = 4; if (n === lastSec) return; lastSec = n; shape(n >= 0 && n < 4 ? SECTION_SOUND[SECT[n]] : {}, 0.08); }, probe: () => fx && { lp: Math.round(fx.lp.frequency.value), pg: +fx.peak.gain.value.toFixed(1), l: +fx.gl.gain.value.toFixed(2), r: +fx.gr.gain.value.toFixed(2), out: +fx.out.gain.value.toFixed(2), state: ctx.state }, sync: i => { want = want0(i); play(want); setSour(!!STOPS[i].off); lastI = i; if (on) fxFor(i); }, ask: () => { if (!on && document.body.classList.contains("is-intro")) { ask.classList.add("is-on"); if (innerWidth > 720) cue.classList.add("is-on"); } } };   // desktop: the arrow down comes with Sound on? (phones: it takes its place after the answer)
   })();
   function setPaused(v) {   // only the screenshot scripts pause a sequence (__story.pause)
     paused = v;
@@ -941,8 +941,8 @@
       n.rotation.y = n.userData.ry + turn * (i % 2 ? 2.7 : -2.5); n.rotation.x = n.userData.rx + play * 0.035; n.position.y = n.userData.y0 + Math.max(0, play) * 0.02; });
     // the conductor lowers the baton once the brass has turned away
     if (typeof conductor !== "undefined" && conductor && conductor.attached && !reduceMQ.matches) {
-      const k = smoother(clamp((offT - 2.0) / 1.2, 0, 1)) * offK, beat = Math.sin(now * 2.2) * (1 - k), sway = Math.sin(now * 1.1) * (1 - k);
-      if (k > 0.001) poseArms(conductor, dir, { l: V(lerp(0.32, 0.24, k), lerp(1.32 + Math.sin(now * 2.2 + 1) * 0.05, 0.9, k), lerp(0.36, 0.1, k)), r: V(lerp(-0.34 + sway * 0.06, -0.24, k), lerp(1.36 + beat * 0.1, 0.92, k), lerp(0.4, 0.14, k)) }, beat, { l: 0.25, r: 0.75 }, V(0.25 * k, 1, 0.1 + 0.15 * k));
+      const k = smoother(clamp((offT - 2.0) / 1.2, 0, 1)) * offK, beat = Math.sin(ENS.clock * 2.2) * (1 - k), sway = Math.sin(ENS.clock * 1.1) * (1 - k);
+      if (k > 0.001) poseArms(conductor, dir, { l: V(lerp(0.32, 0.24, k), lerp(1.32 + Math.sin(ENS.clock * 2.2 + 1) * 0.05, 0.9, k), lerp(0.36, 0.1, k)), r: V(lerp(-0.34 + sway * 0.06, -0.24, k), lerp(1.36 + beat * 0.1, 0.92, k), lerp(0.4, 0.14, k)) }, beat, { l: 0.25, r: 0.75 }, V(0.25 * k, 1, 0.1 + 0.15 * k));
     }
   }
   /* ---------- fewer draw calls: meshes that always fade together are merged per material (site only; the model page keeps every part clickable) ---------- */
@@ -972,6 +972,59 @@
     if (M.determinant() < 0) for (let i = 0; i < idx.length; i += 3) { const t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; }
     out.setIndex(idx); out.applyMatrix4(M); return out;
   }
+  /* ---------- the orchestra is alive: everyone breathes and sways a little, the bows go up and down (site only) ---------- */
+  // Done on the graphics card: when the meshes are merged, every vertex gets how far it moves (LIVE_SWAY: sideways direction x reach, phase; LIVE_BOW:
+  // bow direction x reach, phase). The reach follows the height above the seat, so a body, its instrument and its hands move as one; chairs, feet and
+  // instruments that stand on the floor stay put. The right arm goes along with the bow (ANAT: elbow and wrist from the bake). One clock (windU), the
+  // conductor's tempo. The shadow map uses the same movement (LIVE_DEPTH). No movement with prefers-reduced-motion.
+  const LIVE = { sway: 0.034, bow: 0.1, tempo: 1.1 }, LIVE_MAX = 0.12, STILL = /^(piano|harp|pauken|grote trom|xylofoon)$/, liveOn = { value: reduceMQ.matches ? 0 : 1 };
+  // The orchestra plays the story: it waits, bows on the strings, at the opening; with the first step (or the music) comes the upbeat, conductor and bows
+  // up together, and everyone starts; when the brass goes its own way (t5) the strings stop, and they start again at the next step.
+  const ENS = { play: false, t0: 0, clock: 0, speed: 0, up: 0 }, beatU = { value: 0 }, upU = { value: 0 }, calmU = { value: 0.4 }, UPBEAT = 0.55;   // clock: the time played, it stands still when they do
+  function ensemble(now, dt) {
+    const off = STOPS[at].off && offT > 1.1, play = (at > 0 || music.on()) && !off;
+    if (play !== ENS.play) { ENS.play = play; ENS.t0 = now; }
+    const s = now - ENS.t0, up = play ? (s < UPBEAT ? 1 : 0) : off ? 0.4 : 0, speed = play ? smoother(clamp((s - UPBEAT) / 0.7, 0, 1)) : 0;
+    ENS.up += (up - ENS.up) * (1 - Math.exp(-dt * 7)); ENS.speed += (speed - ENS.speed) * (1 - Math.exp(-dt * (play ? 9 : 4))); ENS.clock += dt * ENS.speed;
+    beatU.value = ENS.clock; upU.value = ENS.up; calmU.value = 0.4 + 0.6 * ENS.speed;
+  }
+  reduceMQ.addEventListener?.("change", () => { liveOn.value = reduceMQ.matches ? 0 : 1; });
+  const LIVE_GLSL = `
+    { float lt = wind * ${LIVE.tempo.toFixed(2)}, p1 = liveSway.z * 3.14159, p2 = liveBow.w * 3.14159; vec2 sw = liveSway.xy * ${LIVE_MAX.toFixed(2)} * liveOn * calm;
+      float sd = 0.7 * sin(lt + p1) + 0.3 * sin(lt * 0.63 + p1 * 2.7), fw = 0.55 * sin(lt * 0.81 + p1 * 1.9), br = sin(lt * 1.37 + p1 * 3.1);   // side to side, to and fro, breathing
+      transformed.xz += sw * sd + vec2(-sw.y, sw.x) * fw; transformed.y += length(sw) * 0.12 * br;
+      float st = sin(beat * ${LIVE.tempo.toFixed(2)} + p2); transformed.y += length(liveBow.xyz) * ${(LIVE_MAX * 0.6).toFixed(3)} * liveOn * up; transformed += liveBow.xyz * ${LIVE_MAX.toFixed(2)} * liveOn * st * (1.25 - 0.25 * st * st); }`;   // bow strokes: steady in the middle, a soft turn at the ends
+  function liveMaterial(mat) {   // adds the movement to a material, on top of any hook it already has
+    if (mat.userData.live) return mat; mat.userData.live = true;
+    const hook = mat.onBeforeCompile, key = mat.customProgramCacheKey();
+    mat.onBeforeCompile = (sh, r) => { hook.call(mat, sh, r); sh.uniforms.wind = windU; Object.assign(sh.uniforms, { liveOn, beat: beatU, up: upU, calm: calmU });
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\n attribute vec4 liveSway; attribute vec4 liveBow; uniform float wind, liveOn, beat, up, calm;").replace("#include <begin_vertex>", "#include <begin_vertex>" + LIVE_GLSL); };
+    mat.customProgramCacheKey = () => key + "|live"; mat.needsUpdate = true; return mat;
+  }
+  const liveDepth = () => { const d = liveMaterial(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); d.clone = liveDepth; return d; };   // three.js clones it for cut-out hair
+  const LIVE_DEPTH = liveDepth(); liveMaterial(PRE_MAT);
+  const personOf = new Map(); let anatOf = null;
+  function liveVertices(o, toRoot, geo) {   // the two attributes for one mesh; geo holds its vertices in the unit's space
+    if (!anatOf) { anatOf = new Map(MUS.map((c, i) => [c, ANAT[i]])); MUS.forEach(c => personOf.set(c.m, c)); AUD.forEach(c => personOf.set(c.m, c)); }
+    let c = null, kind = ""; for (let n = o; n && !c; n = n.parent) { c = personOf.get(n); kind = kind || KIND[n.name] || ""; }
+    if (!c || !(kind === "Lichaam" || kind === "Instrument" && !STILL.test(c.part)) || o.userData.noShadow) return false;
+    const toUnit = toRoot.clone().multiply(c.m.matrixWorld), inv = toUnit.clone().invert(), side = V(1, 0, 0).transformDirection(toUnit), pos = geo.attributes.position, n = pos.count, p = V(0, 0, 0);
+    const r = Math.abs(Math.sin(c.vi * 12.9898) * 43758.5453) % 1, aud = !c.part, a = anatOf.get(c), bow = c.bow, reach = LIVE.sway * (aud ? 0.3 : bow ? 1 : 0.7) * (0.75 + 0.5 * r);
+    const S = new Int8Array(n * 4), Q = bow ? new Int8Array(n * 4) : null, i8 = (v, m) => Math.round(Math.max(-1, Math.min(1, v / m)) * 127);
+    const dir = bow && bow.dir.clone().transformDirection(toUnit), stroke = LIVE.bow * (/cello|contrabas/.test(c.part) ? 0.85 : 1), isBow = o.material.name === "Strijkstok", line = new THREE.Line3(), q = V(0, 0, 0);
+    const arm = bow && a && a.rwr ? [[V(...a.rsh), V(...a.rel), 0, 0.42], [V(...a.rel), V(...a.rwr), 0.42, 1], [V(...a.rwr), bow.frog.clone(), 1, 1]] : null;
+    for (let i = 0; i < n; i++) { p.fromBufferAttribute(pos, i).applyMatrix4(inv);
+      const h = Math.max(0, Math.min(1.5, (p.y - c.h - 0.08) / 0.5)), w = h * h * (1.5 - h / 3) / 1.5 * reach * 1.25;   // nothing at the seat, most at the head
+      S[i * 4] = i8(side.x * w, LIVE_MAX); S[i * 4 + 1] = i8(side.z * w, LIVE_MAX); S[i * 4 + 2] = i8(r * 0.9 - 0.45, 1);
+      if (!bow) continue; let b = isBow ? 1 : 0;
+      if (!isBow && kind === "Lichaam" && arm) { let best = 1e9; for (const [A, B, k0, k1] of arm) { line.set(A, B); const u = line.closestPointToPointParameter(p, true); line.at(u, q); const d = q.distanceTo(p); if (d < best) { best = d; b = k0 + (k1 - k0) * u; } }
+        b *= 1 - Math.min(1, Math.max(0, (best - 0.085) / 0.045)); }
+      for (let k = 0; k < 3; k++) Q[i * 4 + k] = i8(dir.getComponent(k) * b * stroke, LIVE_MAX);
+      Q[i * 4 + 3] = i8((/viool/.test(c.part) ? 0 : /cello/.test(c.part) ? 0.18 : 0.3) + (r - 0.5) * 0.09, 1); }   // a section bows together, never exactly at once
+    geo.setAttribute("liveSway", new THREE.BufferAttribute(S, 4, true)); if (Q) geo.setAttribute("liveBow", new THREE.BufferAttribute(Q, 4, true));
+    return true;
+  }
+  const fillLive = (geo, name) => { if (!geo.attributes[name]) geo.setAttribute(name, new THREE.BufferAttribute(new Int8Array(geo.attributes.position.count * 4), 4, true)); };
   function mergeUnit(root, skip) {
     root.updateMatrixWorld(true); const inMeshes = new Set(meshes), groups = new Map(), toRoot = root.matrixWorld.clone().invert();
     root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material) || !inMeshes.has(o) || (skip && skip(o))) return;
@@ -979,14 +1032,17 @@
       const key = kind + "|" + matKey(o); if (!groups.has(key)) groups.set(key, { kind, list: [] }); groups.get(key).list.push(o); });
     const gone = new Set();
     for (const { kind, list } of groups.values()) {
-      if (list.length < 2) continue;
       const mat = list[0].material, tinted = !!mat.userData.tint;
-      const geo = THREE.BufferGeometryUtils.mergeBufferGeometries(list.map(o => flatGeometry(o, toRoot.clone().multiply(o.matrixWorld), tinted && o.material.userData.tint)), false);
+      if (list.length < 2 && kind !== "Lichaam" && kind !== "Instrument") continue;   // a single part of a person still gets its movement
+      const parts = list.map(o => flatGeometry(o, toRoot.clone().multiply(o.matrixWorld), tinted && o.material.userData.tint)), moves = list.map((o, i) => liveVertices(o, toRoot, parts[i])).some(Boolean);
+      for (const name of ["liveSway", "liveBow"]) if (parts.some(g => g.attributes[name])) parts.forEach(g => fillLive(g, name));
+      const geo = THREE.BufferGeometryUtils.mergeBufferGeometries(parts, false);
       if (!geo) continue;
       if (tinted) tintPerVertex(mat);
+      if (moves) liveMaterial(mat);
       const c = V(0, 0, 0); list.forEach(o => c.add(V(0, 0, 0).setFromMatrixPosition(o.matrixWorld))); c.divideScalar(list.length).applyMatrix4(toRoot);   // transparent meshes are sorted by their position: keep the parts' average,
       geo.translate(-c.x, -c.y, -c.z);                                                                                                                       // so the merged mesh is drawn in the same order (faded players behind the floor)
-      const me = new THREE.Mesh(geo, mat); me.position.copy(c); me.name = (kind || root.name) + " · samengevoegd"; me.castShadow = list[0].castShadow; me.receiveShadow = true; me.renderOrder = list[0].renderOrder; me.visible = list[0].visible;
+      const me = new THREE.Mesh(geo, mat); me.position.copy(c); me.name = (kind || root.name) + " · samengevoegd"; me.castShadow = list[0].castShadow; me.receiveShadow = true; me.renderOrder = list[0].renderOrder; me.visible = list[0].visible; if (moves) me.customDepthMaterial = LIVE_DEPTH;
       let holder = root; if (kind) { holder = root.children.find(c => c.name === kind && c.userData.merged) || Object.assign(new THREE.Group(), { name: kind }); holder.userData.merged = true; if (!holder.parent) root.add(holder); }
       holder.add(me); meshes.push(me); if (list[0].userData.ownMat) me.userData.ownMat = true;   // the glow already keeps this material's own colours (glowMats)
       list.forEach(o => { gone.add(o); o.removeFromParent(); if (o.geometry !== BLOB_GEO) o.geometry.dispose(); if (o.material !== mat) { glowMats.delete(o.material); o.material.dispose(); } });
@@ -1062,7 +1118,7 @@
     }
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, vw, vh);
     drawMelody(now, dt); drawChaos(now, dt); glowTick(dt); placeBeats(); arcTick(now);
-    windU.value = now; tickPeople(now); tension(now, dt);
+    windU.value = now; ensemble(now, dt); tickPeople(ENS.clock, ENS.up * 0.13 + 0.008 * Math.sin(now * 0.9)); tension(now, dt);
     if (document.body.classList.contains("is-loading") && now - (frameLoop.drawn || -1) < 0.25) return;   // behind the loader nobody sees the scene: draw it 4 times a second, so slow devices load sooner
     mergeTick(); frameLoop.drawn = now; shadowTick(now); film.render();
   }

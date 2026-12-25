@@ -37,7 +37,8 @@
         for (const j of [1, 2, 3]) { ang += [0.45, 0.85, 0.75][j - 1] * sp.curl + 0.15; const nx = fb(fin, j + 1); if (nx) aim(fb(fin, j), nx, f.clone().applyAxisAngle(axis, ang)); }
       }
       const thumbDir = f.clone().multiplyScalar(0.6).add(n.clone().multiplyScalar(0.5)).add(axis.clone().multiplyScalar(-0.3 * x));
-      aim(fb("thumb", 1), fb("thumb", 2), thumbDir); aim(fb("thumb", 2), fb("thumb", 3), thumbDir.clone().add(n.clone().multiplyScalar(0.4)));
+      if (sp.thumb) { aim(fb("thumb", 1), fb("thumb", 2), G(sp.thumb[0])); aim(fb("thumb", 2), fb("thumb", 3), G(sp.thumb[1])); }   // a thumb placed by the instrument (violin, viola: against the neck)
+      else { aim(fb("thumb", 1), fb("thumb", 2), thumbDir); aim(fb("thumb", 2), fb("thumb", 3), thumbDir.clone().add(n.clone().multiplyScalar(0.4))); }
     }
   }
 
@@ -167,7 +168,7 @@
     if (long) rings.push({ c: knee.clone().add(V(0, -0.15, 0.075)), rx: half + 0.11, rz: 0.1, f: 0.025, v: 0.24 },   // from the knee the dress falls nearly straight to the floor
                          { c: V(knee.x, 0.02, knee.z + 0.085), rx: half + 0.15, rz: 0.15, f: 0.045, v: 0.12 });
     else rings.push({ c: knee.clone().add(V(0, -0.17, 0.09)), rx: half + 0.12, rz: 0.11, f: 0.035, v: 0.2 });
-    const me = new THREE.Mesh(loft(rings), new THREE.MeshStandardMaterial({ ...CLOTH, roughness: long ? 0.66 : 0.68, ...(color ? { color: new THREE.Color(color).convertSRGBToLinear() } : {}) }));   // the long dress has a soft satin sheen
+    const me = new THREE.Mesh(loft(rings), new THREE.MeshStandardMaterial({ ...CLOTH, roughness: long ? 0.84 : 0.8, ...(color ? { color: new THREE.Color(color).convertSRGBToLinear() } : {}) }));   // matte crepe: with a satin sheen the low sun turned a knee into a gold spot
     me.material.envMapIntensity = long ? 0.3 : 0.25; me.name = long ? "Avondjurk" : "Rok"; parent.add(me);
   }
   function tailsFor(m, h, parent) {   // the two tails of the tailcoat, through the gap under the chair back and down behind the seat
@@ -196,7 +197,8 @@
   function anatomyOf(body, m, face) {
     const loc = o => m.worldToLocal(wpos(o)), r3 = q => [q.x, q.y, q.z].map(x => Math.round(x * 1000) / 1000), head = body.getObjectByName("Bip01_Head");
     return { mouth: r3(m.worldToLocal(head.localToWorld(face.mouth.clone()))), chin: r3(m.worldToLocal(head.localToWorld(face.chin.clone()))),
-      lsh: r3(loc(body.getObjectByName("Bip01_L_UpperArm"))), rsh: r3(loc(body.getObjectByName("Bip01_R_UpperArm"))), neck: r3(loc(body.getObjectByName("Bip01_Neck"))) };
+      lsh: r3(loc(body.getObjectByName("Bip01_L_UpperArm"))), rsh: r3(loc(body.getObjectByName("Bip01_R_UpperArm"))), neck: r3(loc(body.getObjectByName("Bip01_Neck"))),
+      rel: r3(loc(body.getObjectByName("Bip01_R_Forearm"))), rwr: r3(loc(body.getObjectByName("Bip01_R_Hand"))) };   // the right arm: on the site it moves the bow
   }
   let womenSeen = 0;
   // audience and rehearsal colours (sRGB): the audience in black (Maarten, Dec 2026; was dark evening wear in colour), only a hair of variation so it does not read flat; the rehearsal in dark charcoal
@@ -220,7 +222,10 @@
     let sm0 = null; body.traverse(o => { if (o.isSkinnedMesh && !sm0) sm0 = o; });
     const swapped = look.h && HEADS[look.h] ? headMesh(look.h, sm0) : null;
     const face = c.outfit === "publiek" ? null : faceInHead(body, m);
-    poseSeated(body, m, h, pose, A); refresh(body);
+    if (c.outfit === "publiek") poseSeated(body, m, h, pose, A);
+    else { const r = k => { const x = Math.sin(vi * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; }, [dn, tl, yw] = pose.head || [0.2, 0, 0], q = /viool/.test(c.part) ? 0.5 : 1;   // no two alike: a little more or less lean, nod, tilt and turn (the instrument follows the measured mouth and jaw)
+      poseSeated(body, m, h, { ...pose, lean: 0.06 + r(1) * 0.09, head: [dn + r(2) * 0.16 * q, tl + r(3) * 0.12 * q, yw + r(4) * 0.3 * q] }, A); }
+    refresh(body);
     if (face) c.anat = anatomyOf(body, m, face);
     const baked = new THREE.Group(); baked.name = "Lichaam"; m.add(baked); m.updateWorldMatrix(true, true);
     const inv = m.matrixWorld.clone().invert();
